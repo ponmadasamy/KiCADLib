@@ -1,0 +1,273 @@
+(footprint "Maxim_WLP-20_2.05x1.85mm_Layout5x4_P0.4mm"
+	(version 20241229)
+	(generator "kicadlib_gen")
+	(generator_version "1.0")
+	(layer "F.Cu")
+	(descr "Wafer-level package, 20 bumps named 1A..5D (number along X, letter along Y), 0.4 mm pitch, NSMD pad 0.25 mm (MAX86141). PROVISIONAL land pattern: verify pad geometry against the manufacturer drawing before fabrication.")
+	(tags "WLP 20 0.4mm MAX86141")
+	(property "Reference" "REF**"
+		(at 0 -1.98 0)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Maxim_WLP-20_2.05x1.85mm_Layout5x4_P0.4mm"
+		(at 0 1.98 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "https://www.analog.com/en/products/max86141.html"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "Wafer-level package, 20 bumps named 1A..5D (number along X, letter along Y), 0.4 mm pitch, NSMD pad 0.25 mm (MAX86141). PROVISIONAL land pattern: verify pad geometry against the manufacturer drawing before fabrication."
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -1.135 -1.035)
+		(end 1.135 -1.035)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start 1.135 -1.035)
+		(end 1.135 1.035)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -1.135 1.035)
+		(end 1.135 1.035)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -1.135 -1.035)
+		(end -1.135 1.035)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_circle
+		(center -1.485 -0.6)
+		(end -1.365 -0.6)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -1.025 -0.463)
+		(end -0.562 -0.925)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -0.562 -0.925)
+		(end 1.025 -0.925)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start 1.025 -0.925)
+		(end 1.025 0.925)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start 1.025 0.925)
+		(end -1.025 0.925)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -1.025 0.925)
+		(end -1.025 -0.463)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_rect
+		(start -1.86 -1.18)
+		(end 1.28 1.18)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 0.46 0.46)
+				(thickness 0.069)
+			)
+		)
+	)
+	(fp_text user "VERIFY LAND PATTERN"
+		(at 0 2.98 0)
+		(layer "Cmts.User")
+		(effects
+			(font
+				(size 0.5 0.5)
+				(thickness 0.075)
+			)
+		)
+	)
+	(pad "1A" smd circle
+		(at -0.8 -0.6)
+		(size 0.25 0.25)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "2A" smd circle
+		(at -0.4 -0.6)
+		(size 0.25 0.25)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "3A" smd circle
+		(at 0 -0.6)
+		(size 0.25 0.25)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "4A" smd circle
+		(at 0.4 -0.6)
+		(size 0.25 0.25)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "5A" smd circle
+		(at 0.8 -0.6)
+		(size 0.25 0.25)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "1B" smd circle
+		(at -0.8 -0.2)
+		(size 0.25 0.25)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "2B" smd circle
+		(at -0.4 -0.2)
+		(size 0.25 0.25)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "3B" smd circle
+		(at 0 -0.2)
+		(size 0.25 0.25)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "4B" smd circle
+		(at 0.4 -0.2)
+		(size 0.25 0.25)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "5B" smd circle
+		(at 0.8 -0.2)
+		(size 0.25 0.25)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "1C" smd circle
+		(at -0.8 0.2)
+		(size 0.25 0.25)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "2C" smd circle
+		(at -0.4 0.2)
+		(size 0.25 0.25)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "3C" smd circle
+		(at 0 0.2)
+		(size 0.25 0.25)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "4C" smd circle
+		(at 0.4 0.2)
+		(size 0.25 0.25)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "5C" smd circle
+		(at 0.8 0.2)
+		(size 0.25 0.25)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "1D" smd circle
+		(at -0.8 0.6)
+		(size 0.25 0.25)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "2D" smd circle
+		(at -0.4 0.6)
+		(size 0.25 0.25)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "3D" smd circle
+		(at 0 0.6)
+		(size 0.25 0.25)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "4D" smd circle
+		(at 0.4 0.6)
+		(size 0.25 0.25)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "5D" smd circle
+		(at 0.8 0.6)
+		(size 0.25 0.25)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(embedded_fonts no)
+)

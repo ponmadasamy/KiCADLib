@@ -1,0 +1,11 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "KiCADLib_MCU_RF")(type "KiCad")(uri "${KICADLIB_DIR}/symbols/KiCADLib_MCU_RF.kicad_sym")(options "")(descr "Microcontroller and RF modules"))
+	(lib (name "KiCADLib_Power_PMIC")(type "KiCad")(uri "${KICADLIB_DIR}/symbols/KiCADLib_Power_PMIC.kicad_sym")(options "")(descr "PMICs, chargers and regulators"))
+	(lib (name "KiCADLib_Sensors")(type "KiCad")(uri "${KICADLIB_DIR}/symbols/KiCADLib_Sensors.kicad_sym")(options "")(descr "Biometric, optical, temperature, proximity and motion sensors"))
+	(lib (name "KiCADLib_Analog")(type "KiCad")(uri "${KICADLIB_DIR}/symbols/KiCADLib_Analog.kicad_sym")(options "")(descr "Op amps, instrumentation amplifiers and level translators"))
+	(lib (name "KiCADLib_Memory_RTC")(type "KiCad")(uri "${KICADLIB_DIR}/symbols/KiCADLib_Memory_RTC.kicad_sym")(options "")(descr "Serial memory and real-time clocks"))
+	(lib (name "KiCADLib_Opto_Audio")(type "KiCad")(uri "${KICADLIB_DIR}/symbols/KiCADLib_Opto_Audio.kicad_sym")(options "")(descr "LEDs, photodiodes, optical modules and buzzers"))
+	(lib (name "KiCADLib_Connectors")(type "KiCad")(uri "${KICADLIB_DIR}/symbols/KiCADLib_Connectors.kicad_sym")(options "")(descr "Board-to-board, USB, FPC and battery connectors"))
+	(lib (name "KiCADLib_Discrete")(type "KiCad")(uri "${KICADLIB_DIR}/symbols/KiCADLib_Discrete.kicad_sym")(options "")(descr "Transistors, MOSFETs, ESD diodes and switches"))
+)
