@@ -1,0 +1,7 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "KiCADLib_Modules")(type "KiCad")(uri "${KICADLIB_DIR}/footprints/KiCADLib_Modules.pretty")(options "")(descr "RF modules and custom IC packages (WLP, UQFN)"))
+	(lib (name "KiCADLib_Sensors")(type "KiCad")(uri "${KICADLIB_DIR}/footprints/KiCADLib_Sensors.pretty")(options "")(descr "Sensor packages (WLP, OESIP, LGA)"))
+	(lib (name "KiCADLib_Connectors")(type "KiCad")(uri "${KICADLIB_DIR}/footprints/KiCADLib_Connectors.pretty")(options "")(descr "Connectors and electromechanical parts"))
+	(lib (name "KiCADLib_Opto_Audio")(type "KiCad")(uri "${KICADLIB_DIR}/footprints/KiCADLib_Opto_Audio.pretty")(options "")(descr "LED, photodiode, optical module and buzzer packages"))
+)
