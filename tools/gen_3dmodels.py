@@ -111,7 +111,7 @@ def build(name, path):
     W, L = x1 - x0, y1 - y0
     if st == 'module':
         a.add(box(x0, y0, x1, y1, 0, 0.8), name='substrate', color=cq.Color(*C['pcb']))
-        shy1 = y1 - (3.6 if 'mdbt50q' in name.lower() else 0.4)  # MDBT50Q: antenna end (y- in footprint = +y here) not shielded
+        shy1 = y1 - (3.6 if 'mdbt50q' in name.lower() else 5.6)  # antenna end (y- in footprint = +y here) not shielded
         a.add(box(x0 + 0.4, y0 + 0.4, x1 - 0.4, shy1, 0.8, H), name='shield', color=cq.Color(*C['metal']))
     elif st == 'usbc':
         shell = cq.Workplane('XY').box(W, L, H, centered=False).edges('|Y').fillet(min(H, W) * 0.45).translate((x0, y0, 0))
