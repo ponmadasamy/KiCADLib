@@ -1,10 +1,10 @@
-(footprint "Maxim_WLP-16_1.6x1.6mm_Layout4x4_P0.4mm"
+(footprint "Maxim_WLP-16_1.6x1.6mm_Layout4x4_P0.35mm"
 	(version 20241229)
 	(generator "kicadlib_gen")
 	(generator_version "1.0")
 	(layer "F.Cu")
-	(descr "Wafer-level package, 16 bumps A1..D4, 0.4 mm pitch, NSMD pad 0.25 mm (MAX32664). PROVISIONAL land pattern: verify pad geometry against the manufacturer drawing before fabrication.")
-	(tags "WLP 16 0.4mm MAX32664")
+	(descr "Wafer-level package, 16 bumps A1..D4, 0.35 mm pitch, 1.6x1.6 mm (MAX32664), 0.216 mm pads. Land pattern: pad geometry transcribed from a proven, fabricated production layout.")
+	(tags "WLP 16 0.35mm MAX32664")
 	(property "Reference" "REF**"
 		(at 0 -1.85 0)
 		(layer "F.SilkS")
@@ -15,7 +15,7 @@
 			)
 		)
 	)
-	(property "Value" "Maxim_WLP-16_1.6x1.6mm_Layout4x4_P0.4mm"
+	(property "Value" "Maxim_WLP-16_1.6x1.6mm_Layout4x4_P0.35mm"
 		(at 0 1.85 0)
 		(layer "F.Fab")
 		(effects
@@ -36,7 +36,7 @@
 			)
 		)
 	)
-	(property "Description" "Wafer-level package, 16 bumps A1..D4, 0.4 mm pitch, NSMD pad 0.25 mm (MAX32664). PROVISIONAL land pattern: verify pad geometry against the manufacturer drawing before fabrication."
+	(property "Description" "Wafer-level package, 16 bumps A1..D4, 0.35 mm pitch, 1.6x1.6 mm (MAX32664), 0.216 mm pads. Land pattern: pad geometry transcribed from a proven, fabricated production layout."
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
@@ -48,9 +48,45 @@
 		)
 	)
 	(attr smd)
+	(fp_line
+		(start -0.91 -0.91)
+		(end 0.91 -0.91)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start 0.91 -0.91)
+		(end 0.91 0.91)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -0.91 0.91)
+		(end 0.91 0.91)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -0.91 -0.91)
+		(end -0.91 0.91)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
 	(fp_circle
-		(center -1.26 -0.6)
-		(end -1.14 -0.6)
+		(center -1.26 -0.525)
+		(end -1.14 -0.525)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -123,95 +159,96 @@
 			)
 		)
 	)
-	(fp_text user "VERIFY LAND PATTERN"
-		(at 0 2.85 0)
-		(layer "Cmts.User")
-		(effects
-			(font
-				(size 0.5 0.5)
-				(thickness 0.075)
-			)
-		)
-	)
 	(pad "A1" smd circle
-		(at -0.6 -0.6)
-		(size 0.25 0.25)
+		(at -0.525 -0.525)
+		(size 0.216 0.216)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 	)
 	(pad "A2" smd circle
-		(at -0.2 -0.6)
-		(size 0.25 0.25)
+		(at -0.175 -0.525)
+		(size 0.216 0.216)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 	)
 	(pad "A3" smd circle
-		(at 0.2 -0.6)
-		(size 0.25 0.25)
+		(at 0.175 -0.525)
+		(size 0.216 0.216)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 	)
 	(pad "A4" smd circle
-		(at 0.6 -0.6)
-		(size 0.25 0.25)
+		(at 0.525 -0.525)
+		(size 0.216 0.216)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 	)
 	(pad "B1" smd circle
-		(at -0.6 -0.2)
-		(size 0.25 0.25)
+		(at -0.525 -0.175)
+		(size 0.216 0.216)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 	)
 	(pad "B2" smd circle
-		(at -0.2 -0.2)
-		(size 0.25 0.25)
+		(at -0.175 -0.175)
+		(size 0.216 0.216)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 	)
 	(pad "B3" smd circle
-		(at 0.2 -0.2)
-		(size 0.25 0.25)
+		(at 0.175 -0.175)
+		(size 0.216 0.216)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 	)
 	(pad "B4" smd circle
-		(at 0.6 -0.2)
-		(size 0.25 0.25)
+		(at 0.525 -0.175)
+		(size 0.216 0.216)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 	)
 	(pad "C1" smd circle
-		(at -0.6 0.2)
-		(size 0.25 0.25)
+		(at -0.525 0.175)
+		(size 0.216 0.216)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 	)
 	(pad "C2" smd circle
-		(at -0.2 0.2)
-		(size 0.25 0.25)
+		(at -0.175 0.175)
+		(size 0.216 0.216)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 	)
 	(pad "C3" smd circle
-		(at 0.2 0.2)
-		(size 0.25 0.25)
+		(at 0.175 0.175)
+		(size 0.216 0.216)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 	)
 	(pad "C4" smd circle
-		(at 0.6 0.2)
-		(size 0.25 0.25)
+		(at 0.525 0.175)
+		(size 0.216 0.216)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 	)
 	(pad "D1" smd circle
-		(at -0.6 0.6)
-		(size 0.25 0.25)
+		(at -0.525 0.525)
+		(size 0.216 0.216)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 	)
 	(pad "D2" smd circle
-		(at -0.2 0.6)
-		(size 0.25 0.25)
+		(at -0.175 0.525)
+		(size 0.216 0.216)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 	)
 	(pad "D3" smd circle
-		(at 0.2 0.6)
-		(size 0.25 0.25)
+		(at 0.175 0.525)
+		(size 0.216 0.216)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 	)
 	(pad "D4" smd circle
-		(at 0.6 0.6)
-		(size 0.25 0.25)
+		(at 0.525 0.525)
+		(size 0.216 0.216)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 	)
 	(embedded_fonts no)
+	(model "${KICADLIB_DIR}/3dmodels/KiCADLib_Sensors.3dshapes/Maxim_WLP-16_1.6x1.6mm_Layout4x4_P0.35mm.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

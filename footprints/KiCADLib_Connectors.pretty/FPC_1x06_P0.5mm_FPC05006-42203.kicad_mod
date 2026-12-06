@@ -3,10 +3,10 @@
 	(generator "kicadlib_gen")
 	(generator_version "1.0")
 	(layer "F.Cu")
-	(descr "FPC/FFC connector 6 contacts, 0.5 mm pitch, SMT, 2 mechanical pads (MP). PROVISIONAL land pattern: verify pad geometry against the manufacturer drawing before fabrication.")
-	(tags "FPC FFC 0.5mm connector")
+	(descr "FPC/FFC connector 6 contacts, 0.5 mm pitch, SMT (FPC05006-42203): contacts 1.4x0.3 mm, 2 mechanical pads (MP). Body outline/height approximate. Land pattern: pad geometry transcribed from a proven, fabricated production layout.")
+	(tags "FPC FFC 0.5mm connector 6P")
 	(property "Reference" "REF**"
-		(at 0 -3.44 0)
+		(at 0 -4.85 0)
 		(layer "F.SilkS")
 		(effects
 			(font
@@ -16,7 +16,7 @@
 		)
 	)
 	(property "Value" "FPC_1x06_P0.5mm_FPC05006-42203"
-		(at 0 2.95 0)
+		(at 0 4.85 0)
 		(layer "F.Fab")
 		(effects
 			(font
@@ -36,7 +36,7 @@
 			)
 		)
 	)
-	(property "Description" "FPC/FFC connector 6 contacts, 0.5 mm pitch, SMT, 2 mechanical pads (MP). PROVISIONAL land pattern: verify pad geometry against the manufacturer drawing before fabrication."
+	(property "Description" "FPC/FFC connector 6 contacts, 0.5 mm pitch, SMT (FPC05006-42203): contacts 1.4x0.3 mm, 2 mechanical pads (MP). Body outline/height approximate. Land pattern: pad geometry transcribed from a proven, fabricated production layout."
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
@@ -49,8 +49,8 @@
 	)
 	(attr smd)
 	(fp_line
-		(start -2.86 -1.91)
-		(end -1.6 -1.91)
+		(start -0.1 -3.01)
+		(end 1.91 -3.01)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -58,8 +58,8 @@
 		(layer "F.SilkS")
 	)
 	(fp_line
-		(start 1.6 -1.91)
-		(end 2.86 -1.91)
+		(start 1.91 -3.01)
+		(end 1.91 -1.6)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -67,8 +67,8 @@
 		(layer "F.SilkS")
 	)
 	(fp_line
-		(start 2.86 -1.91)
-		(end 2.86 -0.3)
+		(start 1.91 1.6)
+		(end 1.91 3.01)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -76,8 +76,8 @@
 		(layer "F.SilkS")
 	)
 	(fp_line
-		(start -1.75 1.91)
-		(end 1.75 1.91)
+		(start -0.1 3.01)
+		(end 1.91 3.01)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -85,8 +85,8 @@
 		(layer "F.SilkS")
 	)
 	(fp_line
-		(start -2.86 -1.91)
-		(end -2.86 -0.3)
+		(start -1.91 -1.8)
+		(end -1.91 1.8)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -94,8 +94,8 @@
 		(layer "F.SilkS")
 	)
 	(fp_circle
-		(center -1.25 -2.26)
-		(end -1.13 -2.26)
+		(center 2.26 1.25)
+		(end 2.38 1.25)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -104,8 +104,8 @@
 		(layer "F.SilkS")
 	)
 	(fp_line
-		(start -2.75 -0.9)
-		(end -1.85 -1.8)
+		(start -1.8 -2.9)
+		(end 1.8 -2.9)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -113,8 +113,8 @@
 		(layer "F.Fab")
 	)
 	(fp_line
-		(start -1.85 -1.8)
-		(end 2.75 -1.8)
+		(start 1.8 -2.9)
+		(end 1.8 2)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -122,8 +122,8 @@
 		(layer "F.Fab")
 	)
 	(fp_line
-		(start 2.75 -1.8)
-		(end 2.75 1.8)
+		(start 1.8 2)
+		(end 0.9 2.9)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -131,8 +131,8 @@
 		(layer "F.Fab")
 	)
 	(fp_line
-		(start 2.75 1.8)
-		(end -2.75 1.8)
+		(start 0.9 2.9)
+		(end -1.8 2.9)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -140,8 +140,8 @@
 		(layer "F.Fab")
 	)
 	(fp_line
-		(start -2.75 1.8)
-		(end -2.75 -0.9)
+		(start -1.8 2.9)
+		(end -1.8 -2.9)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -149,8 +149,8 @@
 		(layer "F.Fab")
 	)
 	(fp_rect
-		(start -4 -2.64)
-		(end 4 2.15)
+		(start -2.16 -4.05)
+		(end 2.64 4.05)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -168,63 +168,56 @@
 			)
 		)
 	)
-	(fp_text user "VERIFY LAND PATTERN"
-		(at 0 3.95 0)
-		(layer "Cmts.User")
-		(effects
-			(font
-				(size 0.5 0.5)
-				(thickness 0.075)
-			)
-		)
-	)
-	(pad "1" smd roundrect
-		(at -1.25 -1.4)
-		(size 0.3 1.2)
+	(pad "1" smd rect
+		(at 1.1 1.25)
+		(size 1.4 0.3)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(roundrect_rratio 0.25)
 	)
-	(pad "2" smd roundrect
-		(at -0.75 -1.4)
-		(size 0.3 1.2)
+	(pad "2" smd rect
+		(at 1.1 0.75)
+		(size 1.4 0.3)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(roundrect_rratio 0.25)
 	)
-	(pad "3" smd roundrect
-		(at -0.25 -1.4)
-		(size 0.3 1.2)
+	(pad "3" smd rect
+		(at 1.1 0.25)
+		(size 1.4 0.3)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(roundrect_rratio 0.25)
 	)
-	(pad "4" smd roundrect
-		(at 0.25 -1.4)
-		(size 0.3 1.2)
+	(pad "4" smd rect
+		(at 1.1 -0.25)
+		(size 1.4 0.3)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(roundrect_rratio 0.25)
 	)
-	(pad "5" smd roundrect
-		(at 0.75 -1.4)
-		(size 0.3 1.2)
+	(pad "5" smd rect
+		(at 1.1 -0.75)
+		(size 1.4 0.3)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(roundrect_rratio 0.25)
 	)
-	(pad "6" smd roundrect
-		(at 1.25 -1.4)
-		(size 0.3 1.2)
+	(pad "6" smd rect
+		(at 1.1 -1.25)
+		(size 1.4 0.3)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(roundrect_rratio 0.25)
 	)
-	(pad "MP" smd roundrect
-		(at -2.85 0.9)
-		(size 1.8 2)
+	(pad "MP" smd rect
+		(at -1.1 -2.9 90)
+		(size 1.8 1.6)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(roundrect_rratio 0.25)
 	)
-	(pad "MP" smd roundrect
-		(at 2.85 0.9)
-		(size 1.8 2)
+	(pad "MP" smd rect
+		(at -1.1 2.9 90)
+		(size 1.8 1.6)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(roundrect_rratio 0.25)
 	)
 	(embedded_fonts no)
+	(model "${KICADLIB_DIR}/3dmodels/KiCADLib_Connectors.3dshapes/FPC_1x06_P0.5mm_FPC05006-42203.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

@@ -3,10 +3,10 @@
 	(generator "kicadlib_gen")
 	(generator_version "1.0")
 	(layer "F.Cu")
-	(descr "WE10 Wi-Fi module, 30 pads. PLACEHOLDER geometry (13x18 mm envelope) with pad numbering 1-30 matching the KiCADLib WE10 symbol; replace with the module vendor land pattern before layout. PROVISIONAL land pattern: verify pad geometry against the manufacturer drawing before fabrication.")
+	(descr "WE10 Wi-Fi module, 30 castellated pads 1.5x0.9 mm at 1.27 mm pitch (1-10 left, 11-18 bottom, 19-30 right). Module envelope/height approximate (no vendor drawing available); pin 29 = RF in. Land pattern: pad geometry transcribed from a proven, fabricated production layout.")
 	(tags "WiFi module WLAN WE10")
 	(property "Reference" "REF**"
-		(at 0 -10.05 0)
+		(at 0 -9.86 0)
 		(layer "F.SilkS")
 		(effects
 			(font
@@ -16,7 +16,7 @@
 		)
 	)
 	(property "Value" "WiFi_Module_WE10_30P"
-		(at 0 10.05 0)
+		(at 0 9.86 0)
 		(layer "F.Fab")
 		(effects
 			(font
@@ -36,7 +36,7 @@
 			)
 		)
 	)
-	(property "Description" "WE10 Wi-Fi module, 30 pads. PLACEHOLDER geometry (13x18 mm envelope) with pad numbering 1-30 matching the KiCADLib WE10 symbol; replace with the module vendor land pattern before layout. PROVISIONAL land pattern: verify pad geometry against the manufacturer drawing before fabrication."
+	(property "Description" "WE10 Wi-Fi module, 30 castellated pads 1.5x0.9 mm at 1.27 mm pitch (1-10 left, 11-18 bottom, 19-30 right). Module envelope/height approximate (no vendor drawing available); pin 29 = RF in. Land pattern: pad geometry transcribed from a proven, fabricated production layout."
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
@@ -49,8 +49,8 @@
 	)
 	(attr smd)
 	(fp_line
-		(start -6.61 -9.11)
-		(end 6.61 -9.11)
+		(start -8.11 -8.91)
+		(end 8.11 -8.91)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -58,8 +58,8 @@
 		(layer "F.SilkS")
 	)
 	(fp_line
-		(start 6.61 -9.11)
-		(end 6.61 -6.55)
+		(start 8.11 -8.91)
+		(end 8.11 8.91)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -67,8 +67,8 @@
 		(layer "F.SilkS")
 	)
 	(fp_line
-		(start 6.61 6.55)
-		(end 6.61 9.11)
+		(start -8.11 8.91)
+		(end 8.11 8.91)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -76,35 +76,8 @@
 		(layer "F.SilkS")
 	)
 	(fp_line
-		(start -6.61 9.11)
-		(end -3.25 9.11)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(layer "F.SilkS")
-	)
-	(fp_line
-		(start 3.25 9.11)
-		(end 6.61 9.11)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(layer "F.SilkS")
-	)
-	(fp_line
-		(start -6.61 -9.11)
-		(end -6.61 -6.55)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(layer "F.SilkS")
-	)
-	(fp_line
-		(start -6.61 6.55)
-		(end -6.61 9.11)
+		(start -8.11 -8.91)
+		(end -8.11 8.91)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -112,8 +85,8 @@
 		(layer "F.SilkS")
 	)
 	(fp_circle
-		(center -6.96 -6.05)
-		(end -6.84 -6.05)
+		(center -8.46 -5.23)
+		(end -8.34 -5.23)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -122,8 +95,8 @@
 		(layer "F.SilkS")
 	)
 	(fp_line
-		(start -6.5 -8)
-		(end -5.5 -9)
+		(start -8 -7.8)
+		(end -7 -8.8)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -131,8 +104,8 @@
 		(layer "F.Fab")
 	)
 	(fp_line
-		(start -5.5 -9)
-		(end 6.5 -9)
+		(start -7 -8.8)
+		(end 8 -8.8)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -140,8 +113,8 @@
 		(layer "F.Fab")
 	)
 	(fp_line
-		(start 6.5 -9)
-		(end 6.5 9)
+		(start 8 -8.8)
+		(end 8 8.8)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -149,8 +122,8 @@
 		(layer "F.Fab")
 	)
 	(fp_line
-		(start 6.5 9)
-		(end -6.5 9)
+		(start 8 8.8)
+		(end -8 8.8)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -158,8 +131,8 @@
 		(layer "F.Fab")
 	)
 	(fp_line
-		(start -6.5 9)
-		(end -6.5 -8)
+		(start -8 8.8)
+		(end -8 -7.8)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -167,8 +140,8 @@
 		(layer "F.Fab")
 	)
 	(fp_rect
-		(start -7.33 -9.25)
-		(end 6.75 9.25)
+		(start -8.83 -9.06)
+		(end 8.25 9.06)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -186,195 +159,166 @@
 			)
 		)
 	)
-	(fp_text user "VERIFY LAND PATTERN"
-		(at 0 11.05 0)
-		(layer "Cmts.User")
-		(effects
-			(font
-				(size 0.5 0.5)
-				(thickness 0.075)
-			)
-		)
-	)
-	(pad "1" smd roundrect
-		(at -6 -6.05)
-		(size 1 0.6)
+	(pad "1" smd rect
+		(at -7 -5.23)
+		(size 1.5 0.9)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(roundrect_rratio 0.25)
 	)
-	(pad "2" smd roundrect
-		(at -6 -4.95)
-		(size 1 0.6)
+	(pad "2" smd rect
+		(at -7 -3.96)
+		(size 1.5 0.9)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(roundrect_rratio 0.25)
 	)
-	(pad "3" smd roundrect
-		(at -6 -3.85)
-		(size 1 0.6)
+	(pad "3" smd rect
+		(at -7 -2.69)
+		(size 1.5 0.9)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(roundrect_rratio 0.25)
 	)
-	(pad "4" smd roundrect
-		(at -6 -2.75)
-		(size 1 0.6)
+	(pad "4" smd rect
+		(at -7 -1.42)
+		(size 1.5 0.9)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(roundrect_rratio 0.25)
 	)
-	(pad "5" smd roundrect
-		(at -6 -1.65)
-		(size 1 0.6)
+	(pad "5" smd rect
+		(at -7 -0.15)
+		(size 1.5 0.9)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(roundrect_rratio 0.25)
 	)
-	(pad "6" smd roundrect
-		(at -6 -0.55)
-		(size 1 0.6)
+	(pad "6" smd rect
+		(at -7 1.12)
+		(size 1.5 0.9)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(roundrect_rratio 0.25)
 	)
-	(pad "7" smd roundrect
-		(at -6 0.55)
-		(size 1 0.6)
+	(pad "7" smd rect
+		(at -7 2.39)
+		(size 1.5 0.9)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(roundrect_rratio 0.25)
 	)
-	(pad "8" smd roundrect
-		(at -6 1.65)
-		(size 1 0.6)
+	(pad "8" smd rect
+		(at -7 3.66)
+		(size 1.5 0.9)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(roundrect_rratio 0.25)
 	)
-	(pad "9" smd roundrect
-		(at -6 2.75)
-		(size 1 0.6)
+	(pad "9" smd rect
+		(at -7 4.93)
+		(size 1.5 0.9)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(roundrect_rratio 0.25)
 	)
-	(pad "10" smd roundrect
-		(at -6 3.85)
-		(size 1 0.6)
+	(pad "10" smd rect
+		(at -7 6.2)
+		(size 1.5 0.9)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(roundrect_rratio 0.25)
 	)
-	(pad "11" smd roundrect
-		(at -6 4.95)
-		(size 1 0.6)
+	(pad "11" smd rect
+		(at -5.73 7.47 90)
+		(size 1.5 0.9)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(roundrect_rratio 0.25)
 	)
-	(pad "12" smd roundrect
-		(at -6 6.05)
-		(size 1 0.6)
+	(pad "12" smd rect
+		(at -4.46 7.47 90)
+		(size 1.5 0.9)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(roundrect_rratio 0.25)
 	)
-	(pad "13" smd roundrect
-		(at -2.75 8.5)
-		(size 0.6 1)
+	(pad "13" smd rect
+		(at -3.19 7.47 90)
+		(size 1.5 0.9)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(roundrect_rratio 0.25)
 	)
-	(pad "14" smd roundrect
-		(at -1.65 8.5)
-		(size 0.6 1)
+	(pad "14" smd rect
+		(at -1.92 7.47 90)
+		(size 1.5 0.9)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(roundrect_rratio 0.25)
 	)
-	(pad "15" smd roundrect
-		(at -0.55 8.5)
-		(size 0.6 1)
+	(pad "15" smd rect
+		(at 1.89 7.47 90)
+		(size 1.5 0.9)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(roundrect_rratio 0.25)
 	)
-	(pad "16" smd roundrect
-		(at 0.55 8.5)
-		(size 0.6 1)
+	(pad "16" smd rect
+		(at 3.16 7.47 270)
+		(size 1.5 0.9)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(roundrect_rratio 0.25)
 	)
-	(pad "17" smd roundrect
-		(at 1.65 8.5)
-		(size 0.6 1)
+	(pad "17" smd rect
+		(at 4.43 7.47 270)
+		(size 1.5 0.9)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(roundrect_rratio 0.25)
 	)
-	(pad "18" smd roundrect
-		(at 2.75 8.5)
-		(size 0.6 1)
+	(pad "18" smd rect
+		(at 5.7 7.47 270)
+		(size 1.5 0.9)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(roundrect_rratio 0.25)
 	)
-	(pad "19" smd roundrect
-		(at 6 6.05)
-		(size 1 0.6)
+	(pad "19" smd rect
+		(at 7 6.2)
+		(size 1.5 0.9)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(roundrect_rratio 0.25)
 	)
-	(pad "20" smd roundrect
-		(at 6 4.95)
-		(size 1 0.6)
+	(pad "20" smd rect
+		(at 7 4.93)
+		(size 1.5 0.9)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(roundrect_rratio 0.25)
 	)
-	(pad "21" smd roundrect
-		(at 6 3.85)
-		(size 1 0.6)
+	(pad "21" smd rect
+		(at 7 3.66)
+		(size 1.5 0.9)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(roundrect_rratio 0.25)
 	)
-	(pad "22" smd roundrect
-		(at 6 2.75)
-		(size 1 0.6)
+	(pad "22" smd rect
+		(at 7 2.39)
+		(size 1.5 0.9)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(roundrect_rratio 0.25)
 	)
-	(pad "23" smd roundrect
-		(at 6 1.65)
-		(size 1 0.6)
+	(pad "23" smd rect
+		(at 7 1.12)
+		(size 1.5 0.9)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(roundrect_rratio 0.25)
 	)
-	(pad "24" smd roundrect
-		(at 6 0.55)
-		(size 1 0.6)
+	(pad "24" smd rect
+		(at 7 -0.15)
+		(size 1.5 0.9)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(roundrect_rratio 0.25)
 	)
-	(pad "25" smd roundrect
-		(at 6 -0.55)
-		(size 1 0.6)
+	(pad "25" smd rect
+		(at 7 -1.42)
+		(size 1.5 0.9)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(roundrect_rratio 0.25)
 	)
-	(pad "26" smd roundrect
-		(at 6 -1.65)
-		(size 1 0.6)
+	(pad "26" smd rect
+		(at 7 -2.69)
+		(size 1.5 0.9)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(roundrect_rratio 0.25)
 	)
-	(pad "27" smd roundrect
-		(at 6 -2.75)
-		(size 1 0.6)
+	(pad "27" smd rect
+		(at 7 -3.96)
+		(size 1.5 0.9)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(roundrect_rratio 0.25)
 	)
-	(pad "28" smd roundrect
-		(at 6 -3.85)
-		(size 1 0.6)
+	(pad "28" smd rect
+		(at 7 -5.23)
+		(size 1.5 0.9)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(roundrect_rratio 0.25)
 	)
-	(pad "29" smd roundrect
-		(at 6 -4.95)
-		(size 1 0.6)
+	(pad "29" smd rect
+		(at 7 -6.5)
+		(size 1.5 0.9)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(roundrect_rratio 0.25)
 	)
-	(pad "30" smd roundrect
-		(at 6 -6.05)
-		(size 1 0.6)
+	(pad "30" smd rect
+		(at 7 -7.77)
+		(size 1.5 0.9)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(roundrect_rratio 0.25)
 	)
 	(embedded_fonts no)
+	(model "${KICADLIB_DIR}/3dmodels/KiCADLib_Modules.3dshapes/WiFi_Module_WE10_30P.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )
