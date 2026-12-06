@@ -175,8 +175,22 @@ def build(name, path):
     open(out, 'w', encoding='utf-8', newline='\n').write(txt)
     return out
 
+def fallback_models():
+    """Models for stock KiCad footprints that ship without a 3D model (KiCad 10.0.x)."""
+    out = os.path.join(ROOT, '3dmodels', 'KiCADLib_Fallback.3dshapes', 'Crystal_SMD_2012-2Pin_2.0x1.2mm.step')
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    a = cq.Assembly(name='Crystal_SMD_2012-2Pin_2.0x1.2mm')
+    a.add(box(-1.0, -0.6, 1.0, 0.6, 0.0, 0.2), name='base', color=cq.Color(*C['ceramic']))
+    a.add(box(-0.9, -0.5, 0.9, 0.5, 0.2, 0.6), name='lid', color=cq.Color(*C['metal']))
+    for i, x in enumerate((-0.7, 0.7)):
+        a.add(box(x - 0.3, -0.45, x + 0.3, 0.45, -0.001, 0.05), name='t%d' % i, color=cq.Color(*C['gold']))
+    a.save(out, exportType='STEP')
+    return out
+
 def main():
     only = set(sys.argv[1:])
+    if only == {'--fallback'}:
+        print(fallback_models()); return
     n = 0
     for d in sorted(os.listdir(os.path.join(ROOT, 'footprints'))):
         for f in sorted(os.listdir(os.path.join(ROOT, 'footprints', d))):
