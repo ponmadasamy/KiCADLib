@@ -3,10 +3,10 @@
 	(generator "kicadlib_gen")
 	(generator_version "1.0")
 	(layer "F.Cu")
-	(descr "Battery connector 3 positions, SMT, 2 mechanical pads (MP). PROVISIONAL land pattern: verify pad geometry against the manufacturer drawing before fabrication.")
-	(tags "battery connector 3P")
+	(descr "Battery connector 3 positions, 3.0 mm contact pitch, SMT (BT25001-003): contacts 1.4x1.6 mm, 2 mechanical pads (MP). Body outline/height approximate. Land pattern: pad geometry transcribed from a proven, fabricated production layout.")
+	(tags "battery connector 3P 3.0mm SMT")
 	(property "Reference" "REF**"
-		(at 0 -3.63 0)
+		(at 0 -4.2 0)
 		(layer "F.SilkS")
 		(effects
 			(font
@@ -16,7 +16,7 @@
 		)
 	)
 	(property "Value" "Battery_BT25001-003_1x03"
-		(at 0 3.45 0)
+		(at 0 4.2 0)
 		(layer "F.Fab")
 		(effects
 			(font
@@ -36,7 +36,7 @@
 			)
 		)
 	)
-	(property "Description" "Battery connector 3 positions, SMT, 2 mechanical pads (MP). PROVISIONAL land pattern: verify pad geometry against the manufacturer drawing before fabrication."
+	(property "Description" "Battery connector 3 positions, 3.0 mm contact pitch, SMT (BT25001-003): contacts 1.4x1.6 mm, 2 mechanical pads (MP). Body outline/height approximate. Land pattern: pad geometry transcribed from a proven, fabricated production layout."
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
@@ -50,7 +50,7 @@
 	(attr smd)
 	(fp_line
 		(start -4.11 -2.11)
-		(end -3.2 -2.11)
+		(end -3.9 -2.11)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -58,8 +58,8 @@
 		(layer "F.SilkS")
 	)
 	(fp_line
-		(start -1.8 -2.11)
-		(end -0.7 -2.11)
+		(start -2.1 -2.11)
+		(end -0.9 -2.11)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -67,8 +67,8 @@
 		(layer "F.SilkS")
 	)
 	(fp_line
-		(start 0.7 -2.11)
-		(end 1.8 -2.11)
+		(start 0.9 -2.11)
+		(end 2.1 -2.11)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -76,7 +76,7 @@
 		(layer "F.SilkS")
 	)
 	(fp_line
-		(start 3.2 -2.11)
+		(start 3.9 -2.11)
 		(end 4.11 -2.11)
 		(stroke
 			(width 0.12)
@@ -86,7 +86,7 @@
 	)
 	(fp_line
 		(start 4.11 -2.11)
-		(end 4.11 -0.2)
+		(end 4.11 2.11)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -94,8 +94,26 @@
 		(layer "F.SilkS")
 	)
 	(fp_line
-		(start -3.7 2.11)
-		(end 3.7 2.11)
+		(start -4.11 2.11)
+		(end -2.15 2.11)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -0.35 2.11)
+		(end 0.35 2.11)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start 2.15 2.11)
+		(end 4.11 2.11)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -104,7 +122,7 @@
 	)
 	(fp_line
 		(start -4.11 -2.11)
-		(end -4.11 -0.2)
+		(end -4.11 2.11)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -112,8 +130,8 @@
 		(layer "F.SilkS")
 	)
 	(fp_circle
-		(center -2.5 -2.46)
-		(end -2.38 -2.46)
+		(center -4.46 -2.345)
+		(end -4.34 -2.345)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -167,8 +185,8 @@
 		(layer "F.Fab")
 	)
 	(fp_rect
-		(start -5.55 -2.83)
-		(end 5.55 2.65)
+		(start -4.83 -3.4)
+		(end 4.25 3.4)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -186,45 +204,41 @@
 			)
 		)
 	)
-	(fp_text user "VERIFY LAND PATTERN"
-		(at 0 4.45 0)
-		(layer "Cmts.User")
-		(effects
-			(font
-				(size 0.5 0.5)
-				(thickness 0.075)
-			)
-		)
-	)
-	(pad "1" smd roundrect
-		(at -2.5 -1)
-		(size 1 2)
+	(pad "1" smd rect
+		(at -3 -2.345)
+		(size 1.4 1.6)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(roundrect_rratio 0.25)
 	)
-	(pad "2" smd roundrect
-		(at 0 -1)
-		(size 1 2)
+	(pad "2" smd rect
+		(at 0 -2.345)
+		(size 1.4 1.6)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(roundrect_rratio 0.25)
 	)
-	(pad "3" smd roundrect
-		(at 2.5 -1)
-		(size 1 2)
+	(pad "3" smd rect
+		(at 3 -2.345)
+		(size 1.4 1.6)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(roundrect_rratio 0.25)
 	)
-	(pad "MP" smd roundrect
-		(at -4.6 1.2)
-		(size 1.4 2.4)
+	(pad "MP" smd rect
+		(at -1.25 2.345 180)
+		(size 1.4 1.6)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(roundrect_rratio 0.25)
 	)
-	(pad "MP" smd roundrect
-		(at 4.6 1.2)
-		(size 1.4 2.4)
+	(pad "MP" smd rect
+		(at 1.25 2.345)
+		(size 1.4 1.6)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(roundrect_rratio 0.25)
 	)
 	(embedded_fonts no)
+	(model "${KICADLIB_DIR}/3dmodels/KiCADLib_Connectors.3dshapes/Battery_BT25001-003_1x03.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

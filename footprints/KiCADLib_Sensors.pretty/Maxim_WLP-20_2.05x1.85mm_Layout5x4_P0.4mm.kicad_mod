@@ -3,7 +3,7 @@
 	(generator "kicadlib_gen")
 	(generator_version "1.0")
 	(layer "F.Cu")
-	(descr "Wafer-level package, 20 bumps named 1A..5D (number along X, letter along Y), 0.4 mm pitch, NSMD pad 0.25 mm (MAX86141). PROVISIONAL land pattern: verify pad geometry against the manufacturer drawing before fabrication.")
+	(descr "Wafer-level package, 20 bumps named 1A..5D (number along X, letter along Y), 0.4 mm pitch, NSMD pad 0.25 mm (MAX86141). Pad positions and numbering confirmed against a proven, fabricated production layout.")
 	(tags "WLP 20 0.4mm MAX86141")
 	(property "Reference" "REF**"
 		(at 0 -1.98 0)
@@ -36,7 +36,7 @@
 			)
 		)
 	)
-	(property "Description" "Wafer-level package, 20 bumps named 1A..5D (number along X, letter along Y), 0.4 mm pitch, NSMD pad 0.25 mm (MAX86141). PROVISIONAL land pattern: verify pad geometry against the manufacturer drawing before fabrication."
+	(property "Description" "Wafer-level package, 20 bumps named 1A..5D (number along X, letter along Y), 0.4 mm pitch, NSMD pad 0.25 mm (MAX86141). Pad positions and numbering confirmed against a proven, fabricated production layout."
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
@@ -159,16 +159,6 @@
 			)
 		)
 	)
-	(fp_text user "VERIFY LAND PATTERN"
-		(at 0 2.98 0)
-		(layer "Cmts.User")
-		(effects
-			(font
-				(size 0.5 0.5)
-				(thickness 0.075)
-			)
-		)
-	)
 	(pad "1A" smd circle
 		(at -0.8 -0.6)
 		(size 0.25 0.25)
@@ -270,4 +260,9 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 	)
 	(embedded_fonts no)
+	(model "${KICADLIB_DIR}/3dmodels/KiCADLib_Sensors.3dshapes/Maxim_WLP-20_2.05x1.85mm_Layout5x4_P0.4mm.step"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
 )
