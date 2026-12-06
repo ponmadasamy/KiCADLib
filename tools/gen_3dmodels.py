@@ -169,6 +169,10 @@ def build(name, path):
     out = os.path.join(ROOT, '3dmodels', lib + '.3dshapes', name + '.step')
     os.makedirs(os.path.dirname(out), exist_ok=True)
     a.save(out, exportType='STEP')
+    # reproducible output: fixed timestamp in the STEP header
+    txt = open(out, encoding='utf-8', errors='replace').read()
+    txt = re.sub(r"(FILE_NAME\('[^']*',)'[^']*'", r"\1'2026-01-01T00:00:00'", txt, count=1)
+    open(out, 'w', encoding='utf-8', newline='\n').write(txt)
     return out
 
 def main():
@@ -178,6 +182,8 @@ def main():
         for f in sorted(os.listdir(os.path.join(ROOT, 'footprints', d))):
             name = f[:-len('.kicad_mod')]
             if only and name not in only: continue
+            if '${KICADLIB_DIR}' not in open(os.path.join(ROOT, 'footprints', d, f)).read():
+                continue  # no model, or a stock KiCad model is referenced
             if name not in HEIGHTS:
                 print('no height for', name); continue
             print(build(name, os.path.join(ROOT, 'footprints', d, f))); n += 1
