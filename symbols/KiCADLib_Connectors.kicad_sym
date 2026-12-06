@@ -26,7 +26,7 @@
 				)
 			)
 		)
-		(property "Footprint" "KiCADLib_Connectors:BTB_2x12_P0.5mm_BTB050024"
+		(property "Footprint" "KiCADLib_Connectors:BTB_2x12_P0.5mm_BTB050024_Receptacle"
 			(at 0 0 0)
 			(hide yes)
 			(effects
@@ -44,7 +44,7 @@
 				)
 			)
 		)
-		(property "Description" "Board-to-board connector, 24 pins (2x12), 0.5 mm pitch, BTB050024-F1D series (full suffix / plug vs receptacle and pin-1 mirroring for mated pairs: VERIFY)."
+		(property "Description" "Board-to-board connector, 24 pins (2x12), 0.5 mm pitch, BTB050024-F1D series. Use footprint ..._Receptacle on one board and the mirrored ..._Plug on the mating board so pin 1 mates with pin 1 face-to-face (full ordering suffix / mated height: VERIFY with vendor)."
 			(at 0 0 0)
 			(hide yes)
 			(effects
@@ -579,7 +579,7 @@
 				)
 			)
 		)
-		(property "Footprint" "KiCADLib_Connectors:CUI_UJ31-CH-G1-SMT_USB-C_24P"
+		(property "Footprint" "KiCADLib_Connectors:USB-C_Receptacle_24P_Hybrid_SMD-THT"
 			(at 0 0 0)
 			(hide yes)
 			(effects
@@ -597,7 +597,7 @@
 				)
 			)
 		)
-		(property "Description" "USB Type-C receptacle, 24 pins (full USB 3.x pin-out) + shell, SMT (Same Sky / CUI Devices)."
+		(property "Description" "USB Type-C receptacle, 24 pins (full USB 3.x pin-out) + shell (Same Sky / CUI Devices). Default footprint is the hybrid SMD/THT UJ31-CH-3-SMT style land pattern; check it against the exact ordered variant."
 			(at 0 0 0)
 			(hide yes)
 			(effects
