@@ -1,0 +1,381 @@
+(footprint "USB-C_Receptacle_24P_Hybrid_SMD-THT"
+	(version 20241229)
+	(generator "kicadlib_gen")
+	(generator_version "1.0")
+	(layer "F.Cu")
+	(descr "USB Type-C 24-pin receptacle, hybrid mount: A1-A12 SMD row (0.5 mm pitch, 0.32x0.7 mm), B1-B12 two staggered THT rows (0.4 mm drill), 6 THT shell legs, 2 NPTH pegs (UJ31-CH-3-SMT style). Body height per Same Sky UJ31 family (3.26 mm). Land pattern: pad geometry transcribed from a proven, fabricated production layout.")
+	(tags "USB Type-C receptacle 24P hybrid SMD THT")
+	(property "Reference" "REF**"
+		(at 0 -5.31 0)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "USB-C_Receptacle_24P_Hybrid_SMD-THT"
+		(at 0 5.38 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "https://www.sameskydevices.com/"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "USB Type-C 24-pin receptacle, hybrid mount: A1-A12 SMD row (0.5 mm pitch, 0.32x0.7 mm), B1-B12 two staggered THT rows (0.4 mm drill), 6 THT shell legs, 2 NPTH pegs (UJ31-CH-3-SMT style). Body height per Same Sky UJ31 family (3.26 mm). Land pattern: pad geometry transcribed from a proven, fabricated production layout."
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_line
+		(start -4.58 -3.785)
+		(end -3.11 -3.785)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start 3.11 -3.785)
+		(end 4.58 -3.785)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start 4.58 -3.785)
+		(end 4.58 -2.62)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start 4.58 -0.22)
+		(end 4.58 2.13)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -3.58 3.785)
+		(end 3.58 3.785)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -4.58 -3.785)
+		(end -4.58 -2.62)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -4.58 -0.22)
+		(end -4.58 2.13)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_circle
+		(center -2.75 -4.135)
+		(end -2.63 -4.135)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -4.47 -2.675)
+		(end -3.47 -3.675)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -3.47 -3.675)
+		(end 4.47 -3.675)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start 4.47 -3.675)
+		(end 4.47 3.675)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start 4.47 3.675)
+		(end -4.47 3.675)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -4.47 3.675)
+		(end -4.47 -2.675)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_rect
+		(start -5.13 -4.51)
+		(end 5.13 4.58)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "" np_thru_hole circle
+		(at -3.6 -2.67)
+		(size 0.85 0.85)
+		(drill 0.85)
+		(layers "*.Cu" "*.Mask")
+	)
+	(pad "" np_thru_hole circle
+		(at 3.6 -2.67)
+		(size 0.85 0.85)
+		(drill 0.85)
+		(layers "*.Cu" "*.Mask")
+	)
+	(pad "A1" smd rect
+		(at -2.75 -3.33)
+		(size 0.32 0.7)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "A2" smd rect
+		(at -2.25 -3.33)
+		(size 0.32 0.7)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "A3" smd rect
+		(at -1.75 -3.33)
+		(size 0.32 0.7)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "A4" smd rect
+		(at -1.25 -3.33)
+		(size 0.32 0.7)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "A5" smd rect
+		(at -0.75 -3.33)
+		(size 0.32 0.7)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "A6" smd rect
+		(at -0.25 -3.33)
+		(size 0.32 0.7)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "A7" smd rect
+		(at 0.25 -3.33)
+		(size 0.32 0.7)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "A8" smd rect
+		(at 0.75 -3.33)
+		(size 0.32 0.7)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "A9" smd rect
+		(at 1.25 -3.33)
+		(size 0.32 0.7)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "A10" smd rect
+		(at 1.75 -3.33)
+		(size 0.32 0.7)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "A11" smd rect
+		(at 2.25 -3.33)
+		(size 0.32 0.7)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "A12" smd rect
+		(at 2.75 -3.33)
+		(size 0.32 0.7)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "B1" thru_hole circle
+		(at 2.8 -2.02)
+		(size 0.6 0.6)
+		(drill 0.4)
+		(layers "*.Cu" "*.Mask")
+	)
+	(pad "B2" thru_hole circle
+		(at 2.4 -1.32)
+		(size 0.6 0.6)
+		(drill 0.4)
+		(layers "*.Cu" "*.Mask")
+	)
+	(pad "B3" thru_hole circle
+		(at 1.6 -1.32)
+		(size 0.6 0.6)
+		(drill 0.4)
+		(layers "*.Cu" "*.Mask")
+	)
+	(pad "B4" thru_hole circle
+		(at 1.2 -2.02)
+		(size 0.6 0.6)
+		(drill 0.4)
+		(layers "*.Cu" "*.Mask")
+	)
+	(pad "B5" thru_hole circle
+		(at 0.8 -1.32)
+		(size 0.6 0.6)
+		(drill 0.4)
+		(layers "*.Cu" "*.Mask")
+	)
+	(pad "B6" thru_hole circle
+		(at 0.4 -2.02)
+		(size 0.6 0.6)
+		(drill 0.4)
+		(layers "*.Cu" "*.Mask")
+	)
+	(pad "B7" thru_hole circle
+		(at -0.4 -2.02)
+		(size 0.6 0.6)
+		(drill 0.4)
+		(layers "*.Cu" "*.Mask")
+	)
+	(pad "B8" thru_hole circle
+		(at -0.8 -1.32)
+		(size 0.6 0.6)
+		(drill 0.4)
+		(layers "*.Cu" "*.Mask")
+	)
+	(pad "B9" thru_hole circle
+		(at -1.2 -2.02)
+		(size 0.6 0.6)
+		(drill 0.4)
+		(layers "*.Cu" "*.Mask")
+	)
+	(pad "B10" thru_hole circle
+		(at -1.6 -1.32)
+		(size 0.6 0.6)
+		(drill 0.4)
+		(layers "*.Cu" "*.Mask")
+	)
+	(pad "B11" thru_hole circle
+		(at -2.4 -1.32)
+		(size 0.6 0.6)
+		(drill 0.4)
+		(layers "*.Cu" "*.Mask")
+	)
+	(pad "B12" thru_hole circle
+		(at -2.8 -2.02)
+		(size 0.6 0.6)
+		(drill 0.4)
+		(layers "*.Cu" "*.Mask")
+	)
+	(pad "SH1" thru_hole oval
+		(at -4.005 -1.67 180)
+		(size 1.6 0.9)
+		(drill oval 1.2 0.6)
+		(layers "*.Cu" "*.Mask")
+	)
+	(pad "SH2" thru_hole oval
+		(at 4.005 -1.67 180)
+		(size 1.6 0.9)
+		(drill oval 1.2 0.6)
+		(layers "*.Cu" "*.Mask")
+	)
+	(pad "SH3" thru_hole oval
+		(at -4.33 -1.42 90)
+		(size 2 1.1)
+		(drill oval 1.4 0.6)
+		(layers "*.Cu" "*.Mask")
+	)
+	(pad "SH4" thru_hole oval
+		(at 4.33 -1.42 90)
+		(size 2 1.1)
+		(drill oval 1.4 0.6)
+		(layers "*.Cu" "*.Mask")
+	)
+	(pad "SH5" thru_hole oval
+		(at -4.33 3.33 90)
+		(size 2 1.1)
+		(drill oval 1.4 0.6)
+		(layers "*.Cu" "*.Mask")
+	)
+	(pad "SH6" thru_hole oval
+		(at 4.33 3.33 90)
+		(size 2 1.1)
+		(drill oval 1.4 0.6)
+		(layers "*.Cu" "*.Mask")
+	)
+	(embedded_fonts no)
+	(model "${KICADLIB_DIR}/3dmodels/KiCADLib_Connectors.3dshapes/USB-C_Receptacle_24P_Hybrid_SMD-THT.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)
