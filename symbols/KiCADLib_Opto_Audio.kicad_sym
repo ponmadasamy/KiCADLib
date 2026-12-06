@@ -568,7 +568,7 @@
 				)
 			)
 		)
-		(property "Footprint" "KiCADLib_Opto_Audio:Osram_SFH7074_7.2x2.5mm"
+		(property "Footprint" "KiCADLib_Opto_Audio:Osram_SFH7074_12.0x4.1mm"
 			(at 0 0 0)
 			(hide yes)
 			(effects
