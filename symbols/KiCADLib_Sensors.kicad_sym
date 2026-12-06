@@ -879,7 +879,7 @@
 				)
 			)
 		)
-		(property "Footprint" "KiCADLib_Sensors:Maxim_WLP-16_1.6x1.6mm_Layout4x4_P0.4mm"
+		(property "Footprint" "KiCADLib_Sensors:Maxim_WLP-16_1.6x1.6mm_Layout4x4_P0.35mm"
 			(at 0 0 0)
 			(hide yes)
 			(effects
@@ -897,7 +897,7 @@
 				)
 			)
 		)
-		(property "Description" "MAX32664GWEC+ biometric sensor hub (ultra-low-power MCU with pre-loaded algorithm firmware), I2C slave host interface; 16-bump WLP 0.4 mm. Version C: SPI master for an optical AFE and accelerometer."
+		(property "Description" "MAX32664GWEC+ biometric sensor hub (ultra-low-power MCU with pre-loaded algorithm firmware), I2C slave host interface; 16-bump WLP 1.6x1.6 mm, 0.35 mm pitch. Version C: SPI master for an optical AFE and accelerometer."
 			(at 0 0 0)
 			(hide yes)
 			(effects
@@ -1288,7 +1288,7 @@
 				)
 			)
 		)
-		(property "Footprint" "KiCADLib_Sensors:Maxim_WLP-16_1.6x1.6mm_Layout4x4_P0.4mm"
+		(property "Footprint" "KiCADLib_Sensors:Maxim_WLP-16_1.6x1.6mm_Layout4x4_P0.35mm"
 			(at 0 0 0)
 			(hide yes)
 			(effects
@@ -1306,7 +1306,7 @@
 				)
 			)
 		)
-		(property "Description" "MAX32664GWED+ biometric sensor hub (ultra-low-power MCU with pre-loaded algorithm firmware), I2C slave host interface; 16-bump WLP 0.4 mm. Version D: I2C master for an optical sensor module."
+		(property "Description" "MAX32664GWED+ biometric sensor hub (ultra-low-power MCU with pre-loaded algorithm firmware), I2C slave host interface; 16-bump WLP 1.6x1.6 mm, 0.35 mm pitch. Version D: I2C master for an optical sensor module."
 			(at 0 0 0)
 			(hide yes)
 			(effects

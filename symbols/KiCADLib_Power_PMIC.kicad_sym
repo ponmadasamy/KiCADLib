@@ -25,7 +25,7 @@
 				)
 			)
 		)
-		(property "Footprint" "KiCADLib_Modules:Maxim_WLP-72_3.9x3.5mm_Layout9x8_P0.4mm"
+		(property "Footprint" "KiCADLib_Modules:Maxim_WLP-72_4.88x4.19mm_Layout9x8_P0.5mm"
 			(at 0 0 0)
 			(hide yes)
 			(effects
@@ -43,7 +43,7 @@
 				)
 			)
 		)
-		(property "Description" "MAX20360 ultra-low-power PMIC: Li-ion charger, fuel gauge, 3 bucks, buck-boost, boost, 2 LDOs, 2 load switches, haptic driver, 3 LED drivers; 72-bump WLP 0.4 mm. Ball map transcribed from a reference schematic symbol; verify against the MAX20360 datasheet ball table."
+		(property "Description" "MAX20360 ultra-low-power PMIC: Li-ion charger, fuel gauge, 3 bucks, buck-boost, boost, 2 LDOs, 2 load switches, haptic driver, 3 LED drivers; 72-bump 0.5 mm-pitch WLP 4.88x4.19 mm. Ball map transcribed from a reference schematic symbol and confirmed against a proven, fabricated production layout."
 			(at 0 0 0)
 			(hide yes)
 			(effects
