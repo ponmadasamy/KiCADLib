@@ -24,7 +24,8 @@ KiCADLib/
 │   ├── KiCADLib_Sensors.pretty      # sensor packages (WLP, OESIP, LGA)
 │   ├── KiCADLib_Connectors.pretty   # connectors and electromechanical parts
 │   └── KiCADLib_Opto_Audio.pretty   # LEDs, photodiodes, optical modules, buzzers
-├── 3dmodels/                    # STEP/WRL models (KiCADLib_<lib>.3dshapes/...)
+├── 3dmodels/                    # STEP models (KiCADLib_<lib>.3dshapes/...), generated
+├── tools/gen_3dmodels.py        # CadQuery generator for the simplified STEP models
 ├── templates/
 │   ├── industrial_A4.kicad_wks
 │   └── industrial_A3.kicad_wks
@@ -74,7 +75,7 @@ Pin the submodule to a tag for every hardware release (`git -C libs/KiCADLib che
 | Symbol library | `KiCADLib_<Category>` | `KiCADLib_Sensors` |
 | Symbol name | Manufacturer base part number; `/` replaced by `_` | `MCP7940N-E_MS` (Value `MCP7940N-E/MS`) |
 | Footprint library | `KiCADLib_<Category>.pretty` | `KiCADLib_Modules.pretty` |
-| Footprint name | `<Mfr>_<Package>-<Pins>_<Body>mm[_Layout][_P<pitch>mm]` (KLC style) | `Maxim_WLP-16_1.6x1.6mm_Layout4x4_P0.4mm` |
+| Footprint name | `<Mfr>_<Package>-<Pins>_<Body>mm[_Layout][_P<pitch>mm]` (KLC style) | `Maxim_WLP-16_1.6x1.6mm_Layout4x4_P0.35mm` |
 | 3D model | `3dmodels/<FootprintLib>.3dshapes/<Footprint>.step` | |
 | Pin names | Exactly as in the manufacturer datasheet; active-low uses `~{NAME}` | `~{CS}`, `~{RESET}` |
 
@@ -87,6 +88,17 @@ Footprints whose land pattern could not yet be checked against a manufacturer dr
 **PROVISIONAL** in their description and carry a `VERIFY LAND PATTERN` note on `Cmts.User`. Pad numbering
 always matches the symbol, so schematics and netlists are correct; replace pad geometry from the vendor
 drawing before releasing a PCB for fabrication.
+
+Footprints whose pads were transcribed from a proven, fabricated production layout and cross-checked
+against the manufacturer datasheet say so at the end of their description; they are not provisional.
+
+## 3D models
+
+Every `KiCADLib_*` footprint references `${KICADLIB_DIR}/3dmodels/<FootprintLib>.3dshapes/<Footprint>.step`.
+These are simplified, coloured envelopes (body from the F.Fab outline, height from the datasheet or the
+approximation stated in the footprint description, terminals and a pin-1 dot), good enough for
+mechanical/collision checks and assembly renders. Regenerate with `python tools/gen_3dmodels.py`
+(CadQuery 2.4+). Replace a file with the vendor STEP when one becomes available; keep the file name.
 
 ## Contributing
 
