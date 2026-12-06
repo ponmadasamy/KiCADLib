@@ -100,6 +100,9 @@ approximation stated in the footprint description, terminals and a pin-1 dot), g
 mechanical/collision checks and assembly renders. Regenerate with `python tools/gen_3dmodels.py`
 (CadQuery 2.4+). Replace a file with the vendor STEP when one becomes available; keep the file name.
 
+`3dmodels/KiCADLib_Fallback.3dshapes/` holds models for stock KiCad footprints that ship without one
+(`python tools/gen_3dmodels.py --fallback`); boards reference them as a per-footprint model override.
+
 ## Contributing
 
 * One logical change per commit, [Conventional Commits](https://www.conventionalcommits.org/) messages
