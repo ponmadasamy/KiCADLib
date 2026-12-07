@@ -1,0 +1,165 @@
+(footprint "SOT-363_SC-70-6_R2land"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "SC-70-6 (OPA358 DCK) with the R2 production land 0.8992x0.3988 mm, rows 2.1996 mm apart")
+	(tags "SC70 SOT-363 R2 land")
+	(property "Reference" "REF**"
+		(at 0 -1.8 0)
+		(layer "F.SilkS")
+		(uuid "0af33b0a-bd44-4ccc-8977-5daffa9b26f8")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "SOT-363_SC-70-6_R2land"
+		(at 0 1.8 0)
+		(layer "F.Fab")
+		(uuid "36cc6f8f-cb90-40ba-aa08-92f9a9e21837")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "23272162-703d-4a36-95f3-74adfd517529")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "129cf8e5-c8b8-4010-a8a7-5b3a89e2e356")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "KiLib_Generator" "package/gullwing"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "6ff76073-cae6-4206-813a-a9f89006f1cf")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_poly
+		(pts
+			(xy -1.18 -1.09) (xy -1.32 -1.28) (xy -1.04 -1.28)
+		)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "6e0b9ba0-6d14-4cbb-9e63-456052aae7a9")
+	)
+	(fp_poly
+		(pts
+			(xy -0.3125 -1) (xy 0.625 -1) (xy 0.625 1) (xy -0.625 1) (xy -0.625 -0.6875)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "ee7016fe-547f-40b0-a535-e025cdbe92db")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 90)
+		(layer "F.Fab")
+		(uuid "4d80085b-f391-4bb0-97bf-e88085e3ee78")
+		(effects
+			(font
+				(size 0.5 0.5)
+				(thickness 0.08)
+			)
+		)
+	)
+	(fp_rect
+		(start -1.799 -1.099)
+		(end 1.799 1.099)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+	)
+	(pad "1" smd roundrect
+		(at -1.0998 -0.65)
+		(size 0.8992 0.3988)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "1451a6df-b4b8-4ec5-8a4c-8f55ffe70351")
+	)
+	(pad "2" smd roundrect
+		(at -1.0998 0)
+		(size 0.8992 0.3988)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "d195ff96-8947-4c11-868e-cf9ae82fddf7")
+	)
+	(pad "3" smd roundrect
+		(at -1.0998 0.65)
+		(size 0.8992 0.3988)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "f06b6b8a-46b1-453f-b320-613ee2ef6008")
+	)
+	(pad "4" smd roundrect
+		(at 1.0998 0.65)
+		(size 0.8992 0.3988)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "609dbedf-74df-46ab-9c2b-217458b02143")
+	)
+	(pad "5" smd roundrect
+		(at 1.0998 0)
+		(size 0.8992 0.3988)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "2cd938aa-d9ef-49b4-a38b-bdb0e4ac900a")
+	)
+	(pad "6" smd roundrect
+		(at 1.0998 -0.65)
+		(size 0.8992 0.3988)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "48bc5131-21c7-4232-8916-9572596ec525")
+	)
+	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-363_SC-70-6.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)
