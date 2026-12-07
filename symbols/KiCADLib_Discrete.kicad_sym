@@ -847,7 +847,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(symbol "TPD1E01B04DPLR"
+	(symbol "TPD1E01B04DPYR"
 		(pin_names
 			(offset 0)
 			(hide yes)
@@ -864,7 +864,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "TPD1E01B04DPLR"
+		(property "Value" "TPD1E01B04DPYR"
 			(at 0 -2.54 0)
 			(effects
 				(font
@@ -873,7 +873,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Diode_SMD:D_0201_0603Metric"
+		(property "Footprint" "KiCADLib_Modules:Texas_X1SON-2_DPY_1.0x0.6mm_P0.65mm"
 			(at 0 0 0)
 			(hide yes)
 			(effects
@@ -891,7 +891,7 @@
 				)
 			)
 		)
-		(property "Description" "Single-channel bidirectional ESD protection diode, 0.2 pF, X2SON-2 0.6x0.3 mm (DPL); symmetric, pins 1/2 = IO (connect one to GND). Footprint: 0201 land pattern, VERIFY with TI DPL recommended land pattern."
+		(property "Description" "Single-channel bidirectional ESD protection diode, 0.2 pF, X1SON-2 (DPY) 1.0x0.6 mm (SOD-882 footprint); symmetric, pins 1/2 = IO (connect one to GND)."
 			(at 0 0 0)
 			(hide yes)
 			(effects
@@ -909,7 +909,7 @@
 				)
 			)
 		)
-		(property "MPN" "TPD1E01B04DPLR"
+		(property "MPN" "TPD1E01B04DPYR"
 			(at 0 0 0)
 			(hide yes)
 			(effects
@@ -954,7 +954,7 @@
 				)
 			)
 		)
-		(symbol "TPD1E01B04DPLR_0_1"
+		(symbol "TPD1E01B04DPYR_0_1"
 			(polyline
 				(pts
 					(xy -2.54 1.27)
@@ -1001,7 +1001,7 @@
 				)
 			)
 		)
-		(symbol "TPD1E01B04DPLR_1_1"
+		(symbol "TPD1E01B04DPYR_1_1"
 			(pin passive line
 				(at -5.08 0 0)
 				(length 2.54)
