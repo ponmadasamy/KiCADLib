@@ -3,8 +3,8 @@
 	(generator "pcbnew")
 	(generator_version "10.0")
 	(layer "F.Cu")
-	(descr "1.27 mm 1x02 header with the R2 hole 0.7 mm and 1.4x1.0 mm oval pads")
-	(tags "pin header R2")
+	(descr "1.27 mm 1x02 header with the Rev A hole 0.7 mm and 1.4x1.0 mm oval pads")
+	(tags "pin header Rev A")
 	(property "Reference" "REF**"
 		(at 0 -1.745 0)
 		(layer "F.SilkS")

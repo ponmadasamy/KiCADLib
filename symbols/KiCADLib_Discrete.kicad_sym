@@ -1085,7 +1085,7 @@
 				)
 			)
 		)
-		(property "Description" "SMT right-angle tactile switch, SPST-NO. R2 copper leaves pads 3, 4 and 5 unconnected; pad 3 is not tied to pad 1 or to GND."
+		(property "Description" "SMT right-angle tactile switch, SPST-NO. Rev A copper leaves pads 3, 4 and 5 unconnected; pad 3 is not tied to pad 1 or to GND."
 			(at 0 0 0)
 			(hide yes)
 			(effects

@@ -3,8 +3,8 @@
 	(generator "pcbnew")
 	(generator_version "10.0")
 	(layer "F.Cu")
-	(descr "Capacitor 0402, R2 production land 0.6096 mm square @ 1.0 mm")
-	(tags "R2 Allegro land")
+	(descr "Capacitor 0402, Rev A production land 0.6096 mm square @ 1.0 mm")
+	(tags "Rev A Allegro land")
 	(property "Reference" "REF**"
 		(at 0 -1.16 0)
 		(layer "F.SilkS")

@@ -3,8 +3,8 @@
 	(generator "pcbnew")
 	(generator_version "10.0")
 	(layer "F.Cu")
-	(descr "Capacitor 0805, R2 production land 1.4986 (along pitch) x 1.0998 mm @ 2.2047 mm (stock IPC land is 1.0x1.45 @ 1.9)")
-	(tags "R2 Allegro land")
+	(descr "Capacitor 0805, Rev A production land 1.4986 (along pitch) x 1.0998 mm @ 2.2047 mm (stock IPC land is 1.0x1.45 @ 1.9)")
+	(tags "Rev A Allegro land")
 	(property "Reference" "REF**"
 		(at 0 -1.68 0)
 		(layer "F.SilkS")

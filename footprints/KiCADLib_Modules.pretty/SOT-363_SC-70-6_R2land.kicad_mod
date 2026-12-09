@@ -3,8 +3,8 @@
 	(generator "pcbnew")
 	(generator_version "10.0")
 	(layer "F.Cu")
-	(descr "SC-70-6 (OPA358 DCK) with the R2 production land 0.8992x0.3988 mm, rows 2.1996 mm apart")
-	(tags "SC70 SOT-363 R2 land")
+	(descr "SC-70-6 (OPA358 DCK) with the Rev A production land 0.8992x0.3988 mm, rows 2.1996 mm apart")
+	(tags "SC70 SOT-363 Rev A land")
 	(property "Reference" "REF**"
 		(at 0 -1.8 0)
 		(layer "F.SilkS")

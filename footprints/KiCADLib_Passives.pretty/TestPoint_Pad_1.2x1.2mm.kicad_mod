@@ -3,7 +3,7 @@
 	(generator "pcbnew")
 	(generator_version "10.0")
 	(layer "F.Cu")
-	(descr "SMD test point 1.2x1.2 mm square pad (R2 production land)")
+	(descr "SMD test point 1.2x1.2 mm square pad (Rev A production land)")
 	(tags "test point")
 	(property "Reference" "REF**"
 		(at 0 -1.448 0)
