@@ -3,8 +3,8 @@
 	(generator "pcbnew")
 	(generator_version "10.0")
 	(layer "F.Cu")
-	(descr "NTC thermistor 0402, R2 production land 0.635 mm square @ 0.914 mm")
-	(tags "R2 Allegro land")
+	(descr "NTC thermistor 0402, Rev A production land 0.635 mm square @ 0.914 mm")
+	(tags "Rev A Allegro land")
 	(property "Reference" "REF**"
 		(at 0 -1.17 0)
 		(layer "F.SilkS")
