@@ -175,7 +175,7 @@
 		(size 2 2)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 	)
-	(pad "MP" smd rect
+	(pad "3" smd rect
 		(at -2.25 -1.9 90)
 		(size 2 2)
 		(layers "F.Cu" "F.Mask" "F.Paste")

@@ -3,7 +3,7 @@
 	(generator "kicadlib_gen")
 	(generator_version "1.0")
 	(layer "F.Cu")
-	(descr "E-Switch TL3340 SMT right-angle tactile switch: terminals 1-2-3 (1 and 3 internally common, 2 = switched contact; datasheet schematic), 2 bracket pads (MP), 2x NPTH 0.9 mm locating holes 4.25 mm apart. Keep traces out of the area between the bracket pads. Land pattern: pad geometry transcribed from a proven, fabricated production layout.")
+	(descr "E-Switch TL3340 SMT right-angle tactile switch: terminals 1 (common), 2 (switched) and 3 (electrically separate on the R2 board; not tied to pad 1), bracket pads 4 and 5, 2x NPTH 0.9 mm locating holes 4.25 mm apart. Keep traces out of the area between the bracket pads. Land pattern: pad geometry transcribed from a proven, fabricated production layout.")
 	(tags "switch tactile SMT right angle E-Switch TL3340")
 	(property "Reference" "REF**"
 		(at 0 -3.33 0)
@@ -36,7 +36,7 @@
 			)
 		)
 	)
-	(property "Description" "E-Switch TL3340 SMT right-angle tactile switch: terminals 1-2-3 (1 and 3 internally common, 2 = switched contact; datasheet schematic), 2 bracket pads (MP), 2x NPTH 0.9 mm locating holes 4.25 mm apart. Keep traces out of the area between the bracket pads. Land pattern: pad geometry transcribed from a proven, fabricated production layout."
+	(property "Description" "E-Switch TL3340 SMT right-angle tactile switch: terminals 1 (common), 2 (switched) and 3 (electrically separate on the R2 board; not tied to pad 1), bracket pads 4 and 5, 2x NPTH 0.9 mm locating holes 4.25 mm apart. Keep traces out of the area between the bracket pads. Land pattern: pad geometry transcribed from a proven, fabricated production layout."
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
@@ -213,12 +213,12 @@
 		(size 0.6 1.8)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 	)
-	(pad "MP" smd rect
+	(pad "4" smd rect
 		(at -1.85 0.975 180)
 		(size 1.3 0.9)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 	)
-	(pad "MP" smd rect
+	(pad "5" smd rect
 		(at 1.85 0.975 180)
 		(size 1.3 0.9)
 		(layers "F.Cu" "F.Mask" "F.Paste")
