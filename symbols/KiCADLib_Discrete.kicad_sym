@@ -1085,7 +1085,7 @@
 				)
 			)
 		)
-		(property "Description" "SMT right-angle tactile switch, SPST-NO, 3 terminals per E-Switch datasheet schematic: 1 and 3 internally common, 2 = switched contact (pin 3 is stacked on pin 1)."
+		(property "Description" "SMT right-angle tactile switch, SPST-NO. R2 copper leaves pads 3, 4 and 5 unconnected; pad 3 is not tied to pad 1 or to GND."
 			(at 0 0 0)
 			(hide yes)
 			(effects
@@ -1231,9 +1231,8 @@
 				)
 			)
 			(pin passive line
-				(at -5.08 0 0)
+				(at -7.62 2.54 0)
 				(length 2.54)
-				(hide yes)
 				(name "3"
 					(effects
 						(font
@@ -1260,6 +1259,42 @@
 					)
 				)
 				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -7.62 5.08 0)
+				(length 2.54)
+				(name "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -7.62 7.62 0)
+				(length 2.54)
+				(name "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
 					(effects
 						(font
 							(size 1.27 1.27)

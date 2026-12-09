@@ -252,7 +252,7 @@
 				(name "LED1_DRV"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.85 0.85)
 						)
 					)
 				)
@@ -270,7 +270,7 @@
 				(name "LED2_DRV"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.85 0.85)
 						)
 					)
 				)
@@ -288,7 +288,7 @@
 				(name "LED3_DRV"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.85 0.85)
 						)
 					)
 				)
@@ -378,7 +378,7 @@
 				(name "VLED"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 1.0 1.0)
 						)
 					)
 				)
@@ -392,11 +392,11 @@
 			)
 			(pin power_in line
 				(at 0 22.86 270)
-				(length 2.54)
+				(length 5.08)
 				(name "VDD_ANA"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 1.0 1.0)
 						)
 					)
 				)
@@ -410,11 +410,11 @@
 			)
 			(pin power_in line
 				(at 2.54 22.86 270)
-				(length 2.54)
+				(length 7.62)
 				(name "VDD_DIG"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 1.0 1.0)
 						)
 					)
 				)
@@ -432,7 +432,7 @@
 				(name "GND_ANA"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 1.0 1.0)
 						)
 					)
 				)
@@ -446,11 +446,11 @@
 			)
 			(pin power_in line
 				(at 0 -22.86 90)
-				(length 2.54)
+				(length 5.08)
 				(name "GND_DIG"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 1.0 1.0)
 						)
 					)
 				)
@@ -464,11 +464,11 @@
 			)
 			(pin power_in line
 				(at 2.54 -22.86 90)
-				(length 2.54)
+				(length 7.62)
 				(name "PGND"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 1.0 1.0)
 						)
 					)
 				)
@@ -769,7 +769,7 @@
 				(name "VLED+"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 1.0 1.0)
 						)
 					)
 				)
@@ -783,11 +783,11 @@
 			)
 			(pin power_in line
 				(at 0 17.78 270)
-				(length 2.54)
+				(length 5.08)
 				(name "VLED+"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 1.0 1.0)
 						)
 					)
 				)
@@ -801,7 +801,7 @@
 			)
 			(pin power_in line
 				(at 2.54 17.78 270)
-				(length 2.54)
+				(length 7.62)
 				(name "VDD"
 					(effects
 						(font
@@ -837,11 +837,11 @@
 			)
 			(pin power_in line
 				(at 2.54 -17.78 90)
-				(length 2.54)
+				(length 5.08)
 				(name "PGND"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 1.0 1.0)
 						)
 					)
 				)
@@ -980,7 +980,7 @@
 				(name "SLAVE_SCL"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.85 0.85)
 						)
 					)
 				)
@@ -998,7 +998,7 @@
 				(name "SLAVE_SDA"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.85 0.85)
 						)
 					)
 				)
@@ -1088,7 +1088,7 @@
 				(name "SENSOR_SCK"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.85 0.85)
 						)
 					)
 				)
@@ -1106,7 +1106,7 @@
 				(name "SENSOR_MOSI"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.85 0.85)
 						)
 					)
 				)
@@ -1124,7 +1124,7 @@
 				(name "SENSOR_MISO"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.85 0.85)
 						)
 					)
 				)
@@ -1178,7 +1178,7 @@
 				(name "ACCEL_CS"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.85 0.85)
 						)
 					)
 				)
@@ -1196,7 +1196,7 @@
 				(name "ACCEL_INT"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.85 0.85)
 						)
 					)
 				)
@@ -1228,11 +1228,11 @@
 			)
 			(pin passive line
 				(at 2.54 17.78 270)
-				(length 2.54)
+				(length 5.08)
 				(name "VCORE"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 1.0 1.0)
 						)
 					)
 				)
@@ -1389,7 +1389,7 @@
 				(name "SLAVE_SCL"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.85 0.85)
 						)
 					)
 				)
@@ -1407,7 +1407,7 @@
 				(name "SLAVE_SDA"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.85 0.85)
 						)
 					)
 				)
@@ -1497,7 +1497,7 @@
 				(name "SENSOR_SCL"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.85 0.85)
 						)
 					)
 				)
@@ -1515,7 +1515,7 @@
 				(name "SENSOR_SDA"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.85 0.85)
 						)
 					)
 				)
@@ -1551,7 +1551,7 @@
 				(name "ACCEL_INT"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.85 0.85)
 						)
 					)
 				)
@@ -1637,11 +1637,11 @@
 			)
 			(pin passive line
 				(at 2.54 17.78 270)
-				(length 2.54)
+				(length 5.08)
 				(name "VCORE"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 1.0 1.0)
 						)
 					)
 				)
@@ -1816,7 +1816,7 @@
 				(name "SDA/SDI/SDO"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.85 0.85)
 						)
 					)
 				)
@@ -1920,11 +1920,11 @@
 			)
 			(pin power_in line
 				(at 0 12.7 270)
-				(length 2.54)
+				(length 5.08)
 				(name "VDD"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.8 0.8)
 						)
 					)
 				)
@@ -1938,11 +1938,11 @@
 			)
 			(pin power_in line
 				(at 2.54 12.7 270)
-				(length 2.54)
+				(length 5.08)
 				(name "VDD_IO"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.8 0.8)
 						)
 					)
 				)
@@ -1956,11 +1956,11 @@
 			)
 			(pin power_in line
 				(at -2.54 -12.7 90)
-				(length 2.54)
+				(length 5.08)
 				(name "GND"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.8 0.8)
 						)
 					)
 				)
@@ -1974,11 +1974,11 @@
 			)
 			(pin power_in line
 				(at 0 -12.7 90)
-				(length 2.54)
+				(length 5.08)
 				(name "GND"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.8 0.8)
 						)
 					)
 				)
@@ -1992,11 +1992,11 @@
 			)
 			(pin passive line
 				(at 2.54 -12.7 90)
-				(length 2.54)
+				(length 5.08)
 				(name "RES"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.8 0.8)
 						)
 					)
 				)
@@ -2275,7 +2275,7 @@
 			)
 			(pin passive line
 				(at 2.54 -15.24 90)
-				(length 2.54)
+				(length 5.08)
 				(name "EP"
 					(effects
 						(font
@@ -2454,7 +2454,7 @@
 				(name "GPIO1"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.75 0.75)
 						)
 					)
 				)
@@ -2472,7 +2472,7 @@
 				(name "GPIO0"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.75 0.75)
 						)
 					)
 				)
@@ -2486,11 +2486,11 @@
 			)
 			(pin power_in line
 				(at -2.54 10.16 270)
-				(length 2.54)
+				(length 4.06)
 				(name "VDD"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.75 0.75)
 						)
 					)
 				)
@@ -2504,11 +2504,11 @@
 			)
 			(pin power_in line
 				(at 0 10.16 270)
-				(length 2.54)
+				(length 4.06)
 				(name "VDD"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.75 0.75)
 						)
 					)
 				)
@@ -2522,11 +2522,11 @@
 			)
 			(pin power_in line
 				(at 2.54 10.16 270)
-				(length 2.54)
+				(length 4.06)
 				(name "VDD"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.75 0.75)
 						)
 					)
 				)
@@ -2540,11 +2540,11 @@
 			)
 			(pin power_in line
 				(at -2.54 -10.16 90)
-				(length 2.54)
+				(length 4.06)
 				(name "GND"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.75 0.75)
 						)
 					)
 				)
@@ -2558,11 +2558,11 @@
 			)
 			(pin power_in line
 				(at 0 -10.16 90)
-				(length 2.54)
+				(length 4.06)
 				(name "GND"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.75 0.75)
 						)
 					)
 				)
@@ -2576,11 +2576,11 @@
 			)
 			(pin power_in line
 				(at 2.54 -10.16 90)
-				(length 2.54)
+				(length 4.06)
 				(name "GND"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.75 0.75)
 						)
 					)
 				)

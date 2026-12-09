@@ -198,7 +198,7 @@
 				(name "~{WP}/SIO2"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.85 0.85)
 						)
 					)
 				)
@@ -216,7 +216,7 @@
 				(name "~{RESET}/~{HOLD}/SIO3"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.85 0.85)
 						)
 					)
 				)
@@ -266,7 +266,7 @@
 			)
 			(pin passive line
 				(at 2.54 -15.24 90)
-				(length 2.54)
+				(length 5.08)
 				(name "EP"
 					(effects
 						(font
@@ -796,11 +796,11 @@
 			)
 			(pin power_in line
 				(at 0 -12.7 90)
-				(length 2.54)
+				(length 5.08)
 				(name "VSS"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.8 0.8)
 						)
 					)
 				)
@@ -814,11 +814,11 @@
 			)
 			(pin passive line
 				(at 2.54 -12.7 90)
-				(length 2.54)
+				(length 5.08)
 				(name "EP"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.8 0.8)
 						)
 					)
 				)

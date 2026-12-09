@@ -126,7 +126,7 @@
 				(name "P0.00/XL1"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.85 0.85)
 						)
 					)
 				)
@@ -144,7 +144,7 @@
 				(name "P0.01/XL2"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.85 0.85)
 						)
 					)
 				)
@@ -162,7 +162,7 @@
 				(name "P0.02/AIN0"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.85 0.85)
 						)
 					)
 				)
@@ -180,7 +180,7 @@
 				(name "P0.03/AIN1"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.85 0.85)
 						)
 					)
 				)
@@ -198,7 +198,7 @@
 				(name "P0.04/AIN2"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.85 0.85)
 						)
 					)
 				)
@@ -216,7 +216,7 @@
 				(name "P0.05/AIN3"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.85 0.85)
 						)
 					)
 				)
@@ -288,7 +288,7 @@
 				(name "P0.09/NFC1"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.85 0.85)
 						)
 					)
 				)
@@ -306,7 +306,7 @@
 				(name "P0.10/NFC2"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.85 0.85)
 						)
 					)
 				)
@@ -450,7 +450,7 @@
 				(name "P0.18/~{RESET}"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.85 0.85)
 						)
 					)
 				)
@@ -630,7 +630,7 @@
 				(name "P0.28/AIN4"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.85 0.85)
 						)
 					)
 				)
@@ -648,7 +648,7 @@
 				(name "P0.29/AIN5"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.85 0.85)
 						)
 					)
 				)
@@ -666,7 +666,7 @@
 				(name "P0.30/AIN6"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.85 0.85)
 						)
 					)
 				)
@@ -684,7 +684,7 @@
 				(name "P0.31/AIN7"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.85 0.85)
 						)
 					)
 				)
@@ -1062,7 +1062,7 @@
 				(name "VBUS"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 1.0 1.0)
 						)
 					)
 				)
@@ -1076,11 +1076,11 @@
 			)
 			(pin power_in line
 				(at 0 48.26 270)
-				(length 2.54)
+				(length 5.08)
 				(name "VDDH"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 1.0 1.0)
 						)
 					)
 				)
@@ -1094,7 +1094,7 @@
 			)
 			(pin power_in line
 				(at 2.54 48.26 270)
-				(length 2.54)
+				(length 7.62)
 				(name "VDD"
 					(effects
 						(font
@@ -1116,7 +1116,7 @@
 				(name "DCCH"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 1.0 1.0)
 						)
 					)
 				)
@@ -1148,7 +1148,7 @@
 			)
 			(pin power_in line
 				(at -2.54 -48.26 90)
-				(length 2.54)
+				(length 5.08)
 				(name "GND"
 					(effects
 						(font
@@ -1166,7 +1166,7 @@
 			)
 			(pin power_in line
 				(at 0 -48.26 90)
-				(length 2.54)
+				(length 7.62)
 				(name "GND"
 					(effects
 						(font
@@ -1202,7 +1202,7 @@
 			)
 			(pin power_in line
 				(at 5.08 -48.26 90)
-				(length 2.54)
+				(length 5.08)
 				(name "GND"
 					(effects
 						(font
@@ -1507,7 +1507,7 @@
 				(name "GPIOA_10"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.85 0.85)
 						)
 					)
 				)
@@ -1525,7 +1525,7 @@
 				(name "GPIOA_11"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.85 0.85)
 						)
 					)
 				)
@@ -1543,7 +1543,7 @@
 				(name "GPIOA_12"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.85 0.85)
 						)
 					)
 				)
@@ -1561,7 +1561,7 @@
 				(name "GPIOA_13"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.85 0.85)
 						)
 					)
 				)
@@ -1579,7 +1579,7 @@
 				(name "GPIOA_14"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.85 0.85)
 						)
 					)
 				)
@@ -1597,7 +1597,7 @@
 				(name "GPIOA_15"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.85 0.85)
 						)
 					)
 				)
@@ -1615,7 +1615,7 @@
 				(name "GPIOA_16"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.85 0.85)
 						)
 					)
 				)
@@ -1633,7 +1633,7 @@
 				(name "GPIOA_17"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.85 0.85)
 						)
 					)
 				)
@@ -1651,7 +1651,7 @@
 				(name "GPIOA_18"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.85 0.85)
 						)
 					)
 				)
@@ -1669,7 +1669,7 @@
 				(name "GPIOA_19"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.85 0.85)
 						)
 					)
 				)
@@ -1687,7 +1687,7 @@
 				(name "GPIOA_20"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.85 0.85)
 						)
 					)
 				)
@@ -1705,7 +1705,7 @@
 				(name "GPIOA_23"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.85 0.85)
 						)
 					)
 				)
@@ -1723,7 +1723,7 @@
 				(name "RFIN"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.8 0.8)
 						)
 					)
 				)
@@ -1755,11 +1755,11 @@
 			)
 			(pin power_in line
 				(at 2.54 22.86 270)
-				(length 2.54)
+				(length 5.08)
 				(name "VD33"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 1.0 1.0)
 						)
 					)
 				)
@@ -1791,7 +1791,7 @@
 			)
 			(pin power_in line
 				(at -2.54 -22.86 90)
-				(length 2.54)
+				(length 5.08)
 				(name "GND"
 					(effects
 						(font
@@ -1809,7 +1809,7 @@
 			)
 			(pin power_in line
 				(at 0 -22.86 90)
-				(length 2.54)
+				(length 7.62)
 				(name "GND"
 					(effects
 						(font
@@ -1845,7 +1845,7 @@
 			)
 			(pin power_in line
 				(at 5.08 -22.86 90)
-				(length 2.54)
+				(length 5.08)
 				(name "GND"
 					(effects
 						(font
@@ -1863,7 +1863,7 @@
 			)
 			(pin power_in line
 				(at 7.62 -22.86 90)
-				(length 2.54)
+				(length 7.62)
 				(name "GND"
 					(effects
 						(font
