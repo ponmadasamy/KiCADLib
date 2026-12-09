@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate footprint variants whose lands/drills follow the R2 Allegro production layout
+"""Generate footprint variants whose lands/drills follow the Rev A (customer R2) Allegro production layout
 (WEARABLE_MB-V2-R2 / WEARABLE-SNR-V2_R2) instead of the stock KiCad IPC lands.
 
 Run with KiCad's python (pcbnew), e.g.
@@ -83,44 +83,44 @@ def two_pad(lib, stock, name, pitch, w, h, descr, shapeargs=None):
     for n, s in (('1', -1), ('2', 1)):
         p = pad(fp, n); p.SetPosition(V(M(s * pitch / 2), 0)); p.SetSize(V(M(w), M(h)))
     strip_silk(fp); courtyard(fp)
-    save('KiCADLib_Passives', fp, name, descr, 'R2 Allegro land')
+    save('KiCADLib_Passives', fp, name, descr, 'Rev A Allegro land')
 
-# --- passives with the R2 land -------------------------------------------------------------
+# --- passives with the Rev A land -------------------------------------------------------------
 two_pad('Capacitor_SMD', 'C_0805_2012Metric', 'C_0805_2012Metric_R2land', 2.2047, 1.4986, 1.0998,
-        'Capacitor 0805, R2 production land 1.4986 (along pitch) x 1.0998 mm @ 2.2047 mm (stock IPC land is 1.0x1.45 @ 1.9)')
+        'Capacitor 0805, Rev A production land 1.4986 (along pitch) x 1.0998 mm @ 2.2047 mm (stock IPC land is 1.0x1.45 @ 1.9)')
 two_pad('Capacitor_SMD', 'C_0603_1608Metric', 'C_0603_1608Metric_R2land', 1.6, 0.9982, 1.1989,
-        'Capacitor 0603, R2 production land 0.9982x1.1989 mm @ 1.6 mm')
+        'Capacitor 0603, Rev A production land 0.9982x1.1989 mm @ 1.6 mm')
 two_pad('Capacitor_SMD', 'C_0402_1005Metric', 'C_0402_1005Metric_R2land', 1.0, 0.6096, 0.6096,
-        'Capacitor 0402, R2 production land 0.6096 mm square @ 1.0 mm')
+        'Capacitor 0402, Rev A production land 0.6096 mm square @ 1.0 mm')
 two_pad('Resistor_SMD', 'R_0402_1005Metric', 'R_0402_1005Metric_NTC_R2land', 0.914, 0.635, 0.635,
-        'NTC thermistor 0402, R2 production land 0.635 mm square @ 0.914 mm')
+        'NTC thermistor 0402, Rev A production land 0.635 mm square @ 0.914 mm')
 
 fp = load('TestPoint', 'TestPoint_Pad_1.0x1.0mm')
 p = pad(fp, 1); p.SetSize(V(M(1.2), M(1.2)))
 courtyard(fp, 0.25)
-save('KiCADLib_Passives', fp, 'TestPoint_Pad_1.2x1.2mm', 'SMD test point 1.2x1.2 mm square pad (R2 production land)', 'test point')
+save('KiCADLib_Passives', fp, 'TestPoint_Pad_1.2x1.2mm', 'SMD test point 1.2x1.2 mm square pad (Rev A production land)', 'test point')
 
-# --- SOT-363 / SC-70-6 with the R2 land ----------------------------------------------------
+# --- SOT-363 / SC-70-6 with the Rev A land ----------------------------------------------------
 fp = load('Package_TO_SOT_SMD', 'SOT-363_SC-70-6')
 for n, (x, y) in {'1': (-1, -1), '2': (-1, 0), '3': (-1, 1), '4': (1, 1), '5': (1, 0), '6': (1, -1)}.items():
     p = pad(fp, n); p.SetPosition(V(M(x * 1.0998), M(y * 0.65))); p.SetSize(V(M(0.8992), M(0.3988)))
 courtyard(fp, 0.25)
 strip_silk(fp)
 save('KiCADLib_Modules', fp, 'SOT-363_SC-70-6_R2land',
-     'SC-70-6 (OPA358 DCK) with the R2 production land 0.8992x0.3988 mm, rows 2.1996 mm apart', 'SC70 SOT-363 R2 land')
+     'SC-70-6 (OPA358 DCK) with the Rev A production land 0.8992x0.3988 mm, rows 2.1996 mm apart', 'SC70 SOT-363 Rev A land')
 
-# --- pin headers: hole / pad as drawn on R2 -----------------------------------------------------
+# --- pin headers: hole / pad as drawn on Rev A -----------------------------------------------------
 def header(stock, name, drill, w, h, shape, descr, sq_first=True):
     fp = load('Connector_PinHeader_2.54mm' if '2.54' in stock else 'Connector_PinHeader_1.27mm', stock)
     for p in fp.Pads():
         p.SetDrillSize(V(M(drill), M(drill))); p.SetSize(V(M(w), M(h))); p.SetShape(shape)
-    save('KiCADLib_Connectors', fp, name, descr, 'pin header R2')
+    save('KiCADLib_Connectors', fp, name, descr, 'pin header Rev A')
 
 header('PinHeader_1x02_P2.54mm_Vertical', 'PinHeader_1x02_P2.54mm_Vertical_D1.016', 1.016, 2.032, 2.032, pcbnew.PAD_SHAPE_CIRCLE,
-       '2.54 mm 1x02 header with the R2 hole (40 mil) and pad (2.032 mm); pad 1 square')
+       '2.54 mm 1x02 header with the Rev A hole (40 mil) and pad (2.032 mm); pad 1 square')
 fp = pcbnew.FootprintLoad(str(OUT / 'KiCADLib_Connectors.pretty'), 'PinHeader_1x02_P2.54mm_Vertical_D1.016')
 pad(fp, 1).SetShape(pcbnew.PAD_SHAPE_RECT)
 _IO.FootprintSave(str(OUT / 'KiCADLib_Connectors.pretty'), fp)
 for n in (2, 4):
     header(f'PinHeader_1x0{n}_P1.27mm_Vertical', f'PinHeader_1x0{n}_P1.27mm_Vertical_D0.7', 0.7, 1.4, 1.0, pcbnew.PAD_SHAPE_OVAL,
-           f'1.27 mm 1x0{n} header with the R2 hole 0.7 mm and 1.4x1.0 mm oval pads')
+           f'1.27 mm 1x0{n} header with the Rev A hole 0.7 mm and 1.4x1.0 mm oval pads')
