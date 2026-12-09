@@ -782,7 +782,7 @@
 				(name "VCCA"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.75 0.75)
 						)
 					)
 				)
@@ -796,11 +796,11 @@
 			)
 			(pin power_in line
 				(at 2.54 15.24 270)
-				(length 2.54)
+				(length 5.08)
 				(name "VCCB"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.75 0.75)
 						)
 					)
 				)
