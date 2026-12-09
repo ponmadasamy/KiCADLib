@@ -3,8 +3,8 @@
 	(generator "pcbnew")
 	(generator_version "10.0")
 	(layer "F.Cu")
-	(descr "Allegro R2 land SMD0402SM: 0.635 x 0.635 mm rectangle, pitch 0.9144 mm, mask +0.0381 mm/side; with paste. NiSense R2 v1, copied from the customer padstack.")
-	(tags "R2 Allegro land")
+	(descr "Allegro Rev A land SMD0402SM: 0.635 x 0.635 mm rectangle, pitch 0.9144 mm, mask +0.0381 mm/side; with paste. NiSense Rev A, copied from the customer padstack.")
+	(tags "Rev A Allegro land")
 	(property "Reference" "REF**"
 		(at 0 -0.87 0)
 		(layer "F.SilkS")
