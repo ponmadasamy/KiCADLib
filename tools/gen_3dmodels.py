@@ -6,6 +6,14 @@ outline, the height from HEIGHTS below (datasheet values, or a stated approximat
 the footprint description), plus terminals at the pad locations and a pin-1 dot.
 They are meant for collision checks and assembly renders, not for photo-real output.
 
+The footprint stores a path relative to its .pretty directory:
+
+    ../../3dmodels/<FootprintLib>.3dshapes/<Footprint>.step
+
+KiCad resolves that from the footprint library named in the library table, so the
+model is found for a submodule checkout and for a fixed checkout registered with
+KICADLIB_DIR. The model path itself does not use KICADLIB_DIR.
+
 Usage (needs CadQuery >= 2.4):
     python tools/gen_3dmodels.py            # writes 3dmodels/<lib>.3dshapes/<footprint>.step
 """
@@ -173,6 +181,7 @@ def build(name, path):
     txt = open(out, encoding='utf-8', errors='replace').read()
     txt = re.sub(r"(FILE_NAME\('[^']*',)'[^']*'", r"\1'2026-01-01T00:00:00'", txt, count=1)
     open(out, 'w', encoding='utf-8', newline='\n').write(txt)
+    write_model_path(path, footprint_model_path(lib, name + '.step'))
     return out
 
 def fallback_models():
@@ -185,7 +194,27 @@ def fallback_models():
     for i, x in enumerate((-0.7, 0.7)):
         a.add(box(x - 0.3, -0.45, x + 0.3, 0.45, -0.001, 0.05), name='t%d' % i, color=cq.Color(*C['gold']))
     a.save(out, exportType='STEP')
+    fp = os.path.join(ROOT, 'footprints', 'KiCADLib_Passives.pretty', 'CM8V32768TA020125.kicad_mod')
+    if os.path.exists(fp):
+        write_model_path(fp, footprint_model_path('KiCADLib_Fallback', 'Crystal_SMD_2012-2Pin_2.0x1.2mm.step'))
     return out
+
+def footprint_model_path(shapes_lib, filename):
+    """Model path stored on the footprint, relative to the .pretty directory."""
+    return '../../3dmodels/%s.3dshapes/%s' % (shapes_lib, filename)
+
+def write_model_path(fp_path, rel):
+    """Point the footprint's KiCADLib model at ``rel``. Stock KiCad models are left alone."""
+    text = open(fp_path, encoding='utf-8').read()
+    def repl(m):
+        return m.group(1) + rel + m.group(2)
+    new, n = re.subn(
+        r'(\(model\s+")(?:\$\{KICADLIB_DIR\}/3dmodels/|\.\./\.\./3dmodels/)[^"]+(")',
+        repl, text, count=1)
+    if n != 1:
+        raise SystemExit('model path not updated in %s' % fp_path)
+    if new != text:
+        open(fp_path, 'w', encoding='utf-8', newline='\n').write(new)
 
 def main():
     only = set(sys.argv[1:])
@@ -196,7 +225,8 @@ def main():
         for f in sorted(os.listdir(os.path.join(ROOT, 'footprints', d))):
             name = f[:-len('.kicad_mod')]
             if only and name not in only: continue
-            if '${KICADLIB_DIR}' not in open(os.path.join(ROOT, 'footprints', d, f)).read():
+            text = open(os.path.join(ROOT, 'footprints', d, f), encoding='utf-8').read()
+            if '${KICADLIB_DIR}/3dmodels/' not in text and '../../3dmodels/' not in text:
                 continue  # no model, or a stock KiCad model is referenced
             if name not in HEIGHTS:
                 print('no height for', name); continue

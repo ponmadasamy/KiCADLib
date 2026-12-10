@@ -346,7 +346,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 	)
 	(embedded_fonts no)
-	(model "${KICADLIB_DIR}/3dmodels/KiCADLib_Modules.3dshapes/WiFi_Module_WE10_30P.step"
+	(model "../../3dmodels/KiCADLib_Modules.3dshapes/WiFi_Module_WE10_30P.step"
 		(offset
 			(xyz 0 0 0)
 		)
