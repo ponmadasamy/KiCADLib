@@ -244,7 +244,7 @@
 		(roundrect_rratio 0.25)
 	)
 	(embedded_fonts no)
-	(model "${KICADLIB_DIR}/3dmodels/KiCADLib_Sensors.3dshapes/Vishay_VCNL3040_4.0x2.0mm.step"
+	(model "../../3dmodels/KiCADLib_Sensors.3dshapes/Vishay_VCNL3040_4.0x2.0mm.step"
 		(offset (xyz 0 0 0))
 		(scale (xyz 1 1 1))
 		(rotate (xyz 0 0 0))

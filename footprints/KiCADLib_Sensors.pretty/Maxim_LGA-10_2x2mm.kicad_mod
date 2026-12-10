@@ -210,7 +210,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 	)
 	(embedded_fonts no)
-	(model "${KICADLIB_DIR}/3dmodels/KiCADLib_Sensors.3dshapes/Maxim_LGA-10_2x2mm.step"
+	(model "../../3dmodels/KiCADLib_Sensors.3dshapes/Maxim_LGA-10_2x2mm.step"
 		(offset
 			(xyz 0 0 0)
 		)

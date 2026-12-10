@@ -162,7 +162,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 	)
 	(embedded_fonts no)
-	(model "${KICADLIB_DIR}/3dmodels/KiCADLib_Opto_Audio.3dshapes/Osram_SFH7013_4P.step"
+	(model "../../3dmodels/KiCADLib_Opto_Audio.3dshapes/Osram_SFH7013_4P.step"
 		(offset
 			(xyz 0 0 0)
 		)

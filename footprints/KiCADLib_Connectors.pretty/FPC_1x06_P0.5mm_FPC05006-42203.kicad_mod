@@ -209,7 +209,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 	)
 	(embedded_fonts no)
-	(model "${KICADLIB_DIR}/3dmodels/KiCADLib_Connectors.3dshapes/FPC_1x06_P0.5mm_FPC05006-42203.step"
+	(model "../../3dmodels/KiCADLib_Connectors.3dshapes/FPC_1x06_P0.5mm_FPC05006-42203.step"
 		(offset
 			(xyz 0 0 0)
 		)

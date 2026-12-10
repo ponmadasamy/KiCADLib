@@ -260,7 +260,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 	)
 	(embedded_fonts no)
-	(model "${KICADLIB_DIR}/3dmodels/KiCADLib_Sensors.3dshapes/Maxim_WLP-20_2.05x1.85mm_Layout5x4_P0.4mm.step"
+	(model "../../3dmodels/KiCADLib_Sensors.3dshapes/Maxim_WLP-20_2.05x1.85mm_Layout5x4_P0.4mm.step"
 		(offset (xyz 0 0 0))
 		(scale (xyz 1 1 1))
 		(rotate (xyz 0 0 0))

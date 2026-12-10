@@ -537,7 +537,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 	)
 	(embedded_fonts no)
-	(model "${KICADLIB_DIR}/3dmodels/KiCADLib_Modules.3dshapes/Raytac_MDBT50Q_10.0x15.0mm.step"
+	(model "../../3dmodels/KiCADLib_Modules.3dshapes/Raytac_MDBT50Q_10.0x15.0mm.step"
 		(offset
 			(xyz 0 0 0)
 		)

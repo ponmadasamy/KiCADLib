@@ -139,7 +139,7 @@
 		(uuid "349e1db6-6459-46ef-a493-8c8bcbc3afbf")
 	)
 	(embedded_fonts no)
-	(model "${KICADLIB_DIR}/3dmodels/KiCADLib_Fallback.3dshapes/Crystal_SMD_2012-2Pin_2.0x1.2mm.step"
+	(model "../../3dmodels/KiCADLib_Fallback.3dshapes/Crystal_SMD_2012-2Pin_2.0x1.2mm.step"
 		(offset (xyz 0 0 0))
 		(scale (xyz 1 1 1))
 		(rotate (xyz 0 0 0))

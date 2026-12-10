@@ -205,7 +205,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 	)
 	(embedded_fonts no)
-	(model "${KICADLIB_DIR}/3dmodels/KiCADLib_Modules.3dshapes/Microchip_TDFN-8-1EP_2x3mm_P0.5mm.step"
+	(model "../../3dmodels/KiCADLib_Modules.3dshapes/Microchip_TDFN-8-1EP_2x3mm_P0.5mm.step"
 		(offset
 			(xyz 0 0 0)
 		)
