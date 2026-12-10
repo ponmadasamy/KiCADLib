@@ -96,6 +96,9 @@ Plot PDFs in colour; they must stay readable when printed in greyscale.
 * Pad numbers identical to symbol pin numbers. Mechanical pads use `MP`.
 * Provisional footprints are labelled in the description and on `Cmts.User`; they must be checked
   against the manufacturer drawing before fabrication.
+* A custom 3D model is one `(model "../../3dmodels/<FootprintLib>.3dshapes/<Footprint>.step" ...)`
+  entry, relative to the `.pretty` directory. Do not put `${KICADLIB_DIR}` in the model path.
+  Stock KiCad models, including `*_R2land` footprints, keep `${KICAD10_3DMODEL_DIR}`.
 
 ## 6. Schematic drawing rules
 

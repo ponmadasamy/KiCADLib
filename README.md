@@ -94,14 +94,29 @@ against the manufacturer datasheet say so at the end of their description; they 
 
 ## 3D models
 
-Every `KiCADLib_*` footprint references `${KICADLIB_DIR}/3dmodels/<FootprintLib>.3dshapes/<Footprint>.step`.
+Custom footprints reference their STEP file with a path relative to the footprint library:
+
+```
+../../3dmodels/<FootprintLib>.3dshapes/<Footprint>.step
+```
+
+KiCad resolves that path from the `.pretty` directory in the footprint library table, after the project
+directory. Placing or updating the footprint therefore finds the model whether the table points at a
+vendored checkout (`${KIPRJMOD}/../../lib/KiCADLib/footprints/...`, with `KICADLIB_DIR` unset) or at a
+fixed checkout (`${KICADLIB_DIR}/footprints/...`, for example `E:\KiCadLib`). The model path does not
+contain `KICADLIB_DIR`, so Update Footprint from Library does not copy that variable onto the board.
+`KICADLIB_DIR` is still how Option A registers the symbol and footprint libraries. Stock KiCad models
+(`${KICAD10_3DMODEL_DIR}/...`, including the `*_R2land` footprints) are unchanged. A file that already
+exists at the same relative path from the project directory is found first and hides the library model.
+
 These are simplified, coloured envelopes (body from the F.Fab outline, height from the datasheet or the
 approximation stated in the footprint description, terminals and a pin-1 dot), good enough for
 mechanical/collision checks and assembly renders. Regenerate with `python tools/gen_3dmodels.py`
 (CadQuery 2.4+). Replace a file with the vendor STEP when one becomes available; keep the file name.
 
 `3dmodels/KiCADLib_Fallback.3dshapes/` holds models for stock KiCad footprints that ship without one
-(`python tools/gen_3dmodels.py --fallback`); boards reference them as a per-footprint model override.
+(`python tools/gen_3dmodels.py --fallback`). `CM8V32768TA020125` references the crystal model the same
+way, relative to its footprint library.
 
 ## Contributing
 

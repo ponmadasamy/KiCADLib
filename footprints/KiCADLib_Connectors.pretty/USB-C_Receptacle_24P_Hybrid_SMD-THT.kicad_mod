@@ -367,7 +367,7 @@
 		(layers "*.Cu" "*.Mask")
 	)
 	(embedded_fonts no)
-	(model "${KICADLIB_DIR}/3dmodels/KiCADLib_Connectors.3dshapes/USB-C_Receptacle_24P_Hybrid_SMD-THT.step"
+	(model "../../3dmodels/KiCADLib_Connectors.3dshapes/USB-C_Receptacle_24P_Hybrid_SMD-THT.step"
 		(offset
 			(xyz 0 0 0)
 		)

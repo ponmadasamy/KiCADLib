@@ -292,7 +292,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 	)
 	(embedded_fonts no)
-	(model "${KICADLIB_DIR}/3dmodels/KiCADLib_Connectors.3dshapes/BTB_2x12_P0.5mm_BTB050024_Plug.step"
+	(model "../../3dmodels/KiCADLib_Connectors.3dshapes/BTB_2x12_P0.5mm_BTB050024_Plug.step"
 		(offset
 			(xyz 0 0 0)
 		)
