@@ -212,15 +212,15 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 	)
 	(embedded_fonts no)
-	(model "../../3dmodels/KiCADLib_Sensors.3dshapes/Maxim_OESIP-14_5.6x3.3mm_P0.8mm.step"
-		(offset
-			(xyz 0 0 0)
+	(model "../../3dmodels/KiCADLib_Sensors.3dshapes/MAX30101EFD-T.step"
+			(offset
+				(xyz 0 0 0.23)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 0)
+			)
 		)
-		(scale
-			(xyz 1 1 1)
-		)
-		(rotate
-			(xyz 0 0 0)
-		)
-	)
 )

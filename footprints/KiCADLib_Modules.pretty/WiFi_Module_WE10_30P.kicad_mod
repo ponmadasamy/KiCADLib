@@ -3,8 +3,8 @@
 	(generator "kicadlib_gen")
 	(generator_version "1.0")
 	(layer "F.Cu")
-	(descr "WE10 Wi-Fi module, 30 castellated pads 1.5x0.9 mm at 1.27 mm pitch (1-10 left, 11-18 bottom, 19-30 right). Module envelope 14.0x21.0 mm taken from the production assembly outline, origin at the module centre, unshielded antenna end at the top (y-); height approximate (no vendor drawing available); pin 29 = RF in. Land pattern: pad geometry transcribed from a proven, fabricated production layout.")
-	(tags "WiFi module WLAN WE10")
+	(descr "Celium WE10 Wi-Fi module (RTL8710CF), 21x14x2.2 mm, 30 castellations. Pads 1.5x0.9 @ 1.27 mm (1-10 left, 11-18 bottom, 19-30 right). Antenna end at y- (chip antenna + u.FL). Land from Allegro Rev A; form factor from Celium product summary. Pin 29 = RFIN.")
+	(tags "WiFi module WLAN WE10 Celium")
 	(property "Reference" "REF**"
 		(at 0 -11.55 0)
 		(layer "F.SilkS")
@@ -25,7 +25,7 @@
 			)
 		)
 	)
-	(property "Datasheet" ""
+	(property "Datasheet" "https://www.celiumdevices.chromosis.com/web_assets/product-pdf/WE10%20Product%20summary%20-%20Celium%20Devices.pdf"
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
@@ -36,7 +36,7 @@
 			)
 		)
 	)
-	(property "Description" "WE10 Wi-Fi module, 30 castellated pads 1.5x0.9 mm at 1.27 mm pitch (1-10 left, 11-18 bottom, 19-30 right). Module envelope 14.0x21.0 mm taken from the production assembly outline, origin at the module centre, unshielded antenna end at the top (y-); height approximate (no vendor drawing available); pin 29 = RF in. Land pattern: pad geometry transcribed from a proven, fabricated production layout."
+	(property "Description" "Celium WE10 Wi-Fi module (RTL8710CF), 21x14x2.2 mm, 30 castellations. Pads 1.5x0.9 @ 1.27 mm (1-10 left, 11-18 bottom, 19-30 right). Antenna end at y- (chip antenna + u.FL). Land from Allegro Rev A; form factor from Celium product summary. Pin 29 = RFIN."
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
@@ -175,9 +175,28 @@
 		)
 		(layer "F.Fab")
 	)
+	(fp_line
+		(start -7 -4)
+		(end 7 -4)
+		(stroke
+			(width 0.1)
+			(type dash)
+		)
+		(layer "F.Fab")
+	)
+	(fp_text user "ANT"
+		(at 0 -7.5 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
 	(fp_rect
-		(start -8.43 -10.75)
-		(end 8 11.5)
+		(start -8.25 -11.25)
+		(end 8.25 11.25)
 		(stroke
 			(width 0.05)
 			(type solid)

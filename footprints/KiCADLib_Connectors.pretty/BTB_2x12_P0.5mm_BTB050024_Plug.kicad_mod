@@ -3,7 +3,7 @@
 	(generator "kicadlib_gen")
 	(generator_version "1.0")
 	(layer "F.Cu")
-	(descr "Board-to-board connector 2x12, 0.5 mm pitch, PLUG side (BTB050024 series): pads 2.0x0.3 mm, row centres 4.2 mm apart, 2x NPTH 0.8 mm alignment pegs 7.4 mm apart. Mirror of the _Receptacle footprint so that pin 1 mates with pin 1 face-to-face. Body outline/height are an assumption (vendor drawing not available; 3D model sized for a 1.5 mm mated stack). Land pattern: pad geometry transcribed from a proven, fabricated production layout.")
+	(descr "Morecrafts B0513G04-M24RP land (Allegro BTB copper). Male plug, 0.5 mm, 2x12, H=1.3 mm.")
 	(tags "B2B board-to-board 2x12 0.5mm plug")
 	(property "Reference" "REF**"
 		(at 0 -5.25 0)
@@ -36,7 +36,7 @@
 			)
 		)
 	)
-	(property "Description" "Board-to-board connector 2x12, 0.5 mm pitch, PLUG side (BTB050024 series): pads 2.0x0.3 mm, row centres 4.2 mm apart, 2x NPTH 0.8 mm alignment pegs 7.4 mm apart. Mirror of the _Receptacle footprint so that pin 1 mates with pin 1 face-to-face. Body outline/height are an assumption (vendor drawing not available; 3D model sized for a 1.5 mm mated stack). Land pattern: pad geometry transcribed from a proven, fabricated production layout."
+	(property "Description" "Board-to-board connector 2x12, 0.5 mm pitch, PLUG side. Land matches Morecrafts BTB0514/0524 (pads 2.0x0.3, row centres 4.2, pegs D=7.4). Board peg drills Ø0.8 (catalog Ø0.5/0.6). Order example B0513G04-M24RP. Max mated on this land 2.5 mm. Allegro copper from fabricated Rev A."
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)

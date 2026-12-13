@@ -210,15 +210,15 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 	)
 	(embedded_fonts no)
-	(model "../../3dmodels/KiCADLib_Opto_Audio.3dshapes/Osram_SFH7074_12.0x4.1mm.step"
-		(offset
-			(xyz 0 0 0)
+	(model "../../3dmodels/KiCADLib_Opto_Audio.3dshapes/SFH_7074.step"
+			(offset
+				(xyz 0 -1.320000 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 90)
+			)
 		)
-		(scale
-			(xyz 1 1 1)
-		)
-		(rotate
-			(xyz 0 0 0)
-		)
-	)
 )
