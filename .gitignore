@@ -1,6 +1,38 @@
+# ---- KiCad 10 ----
+*-backups/
+*.kicad_prl
+fp-info-cache
+*.lck
+~*.lck
+_autosave-*
+*.bak
+*.bck
+*.kicad_sch-bak
+*.kicad_pcb-bak
+*.sch-bak
+*~
+\#auto_saved_files#
+# Generated plots / renders
+/render/
+/plots/
+
+# ---- OS junk ----
+.DS_Store
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ---- Editors ----
+.vscode/
+.idea/
+*.swp
+
 # Local scratch / backup STEP copies
 *_lying_backup.step
 *_backup.step
+
 # Python
 __pycache__/
 *.py[cod]
