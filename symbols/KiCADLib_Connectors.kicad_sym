@@ -18,7 +18,7 @@
 				)
 			)
 		)
-		(property "Value" "B0513G04-M24RP"
+		(property "Value" "BTB0.540-24PLBSB1-GB42"
 			(at 0 -19.05 0)
 			(effects
 				(font
@@ -26,7 +26,7 @@
 				)
 			)
 		)
-		(property "Footprint" "KiCADLib_Connectors:BTB_2x12_P0.5mm_BTB050024_Plug"
+		(property "Footprint" "KiCADLib_Connectors:XUNPU_BTB0.540-24PLBSB1-GB42"
 			(at 0 0 0)
 			(hide yes)
 			(effects
@@ -35,7 +35,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://capcomp.de/files/inhalte/4-manufacturer/MORECRAFTS/cat8-BTB-BOARD-to-BOARD-CONNECTORS/20230701-MORECRAFTS-Board-to-Board%20BTB%20Connector.pdf"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C55223435.html"
 			(at 0 0 0)
 			(hide yes)
 			(effects
@@ -44,7 +44,7 @@
 				)
 			)
 		)
-		(property "Description" "Morecrafts B0513G04-M24RP male plug, 24 pins (2x12), 0.5 mm pitch, H=1.3 mm. Mates B0524G04-F24RP (2.5 mm mated). Land matches Allegro BTB copper (D=7.40)."
+		(property "Description" "XUNPU BTB0.540-24PLBSB1-GB42 male plug, 24 pins (2x12), 0.5 mm pitch, H=4.0 mm, with locating pegs. Mates BTB0.545-24PLBSB1-MB42 (8.5 mm mated). Land: pads 1.80x0.30, row centres 4.00, 2x NPTH 0.55 mm pegs at 7.40 mm spacing."
 			(at 0 0 0)
 			(hide yes)
 			(effects
@@ -53,7 +53,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Morecrafts"
+		(property "Manufacturer" "XUNPU"
 			(at 0 0 0)
 			(hide yes)
 			(effects
@@ -62,7 +62,7 @@
 				)
 			)
 		)
-		(property "MPN" "B0513G04-M24RP"
+		(property "MPN" "BTB0.540-24PLBSB1-GB42"
 			(at 0 0 0)
 			(hide yes)
 			(effects
@@ -98,7 +98,7 @@
 				)
 			)
 		)
-		(property "ki_keywords" "connector board-to-board B2B mezzanine 2x12 0.5mm Morecrafts B0513 B0524"
+		(property "ki_keywords" "connector board-to-board B2B mezzanine 2x12 0.5mm XUNPU BTB0.540-24PLBSB1-GB42"
 			(at 0 0 0)
 			(hide yes)
 			(effects
@@ -572,7 +572,7 @@
 				)
 			)
 		)
-		(property "Value" "B0524G04-F24RP"
+		(property "Value" "BTB0.545-24PLBSB1-MB42"
 			(at 0 -19.05 0)
 			(effects
 				(font
@@ -580,7 +580,7 @@
 				)
 			)
 		)
-		(property "Footprint" "KiCADLib_Connectors:BTB_2x12_P0.5mm_BTB050024_Receptacle"
+		(property "Footprint" "KiCADLib_Connectors:XUNPU_BTB0.545-24PLBSB1-MB42"
 			(at 0 0 0)
 			(hide yes)
 			(effects
@@ -589,7 +589,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://capcomp.de/files/inhalte/4-manufacturer/MORECRAFTS/cat8-BTB-BOARD-to-BOARD-CONNECTORS/20230701-MORECRAFTS-Board-to-Board%20BTB%20Connector.pdf"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C55223525.html"
 			(at 0 0 0)
 			(hide yes)
 			(effects
@@ -598,7 +598,7 @@
 				)
 			)
 		)
-		(property "Description" "Morecrafts B0524G04-F24RP female receptacle, 24 pins (2x12), 0.5 mm pitch, H=2.4 mm. Mates B0513G04-M24RP (2.5 mm mated). Land matches Allegro BTB copper (D=7.40)."
+		(property "Description" "XUNPU BTB0.545-24PLBSB1-MB42 female receptacle, 24 pins (2x12), 0.5 mm pitch, H=4.5 mm, with locating pegs. Mates BTB0.540-24PLBSB1-GB42 (8.5 mm mated). Land: pads 1.80x0.30, row centres 4.00, 2x NPTH 0.55 mm pegs at 7.40 mm spacing."
 			(at 0 0 0)
 			(hide yes)
 			(effects
@@ -607,7 +607,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Morecrafts"
+		(property "Manufacturer" "XUNPU"
 			(at 0 0 0)
 			(hide yes)
 			(effects
@@ -616,7 +616,7 @@
 				)
 			)
 		)
-		(property "MPN" "B0524G04-F24RP"
+		(property "MPN" "BTB0.545-24PLBSB1-MB42"
 			(at 0 0 0)
 			(hide yes)
 			(effects
@@ -652,7 +652,7 @@
 				)
 			)
 		)
-		(property "ki_keywords" "connector board-to-board B2B mezzanine 2x12 0.5mm Morecrafts B0513 B0524"
+		(property "ki_keywords" "connector board-to-board B2B mezzanine 2x12 0.5mm XUNPU BTB0.545-24PLBSB1-MB42"
 			(at 0 0 0)
 			(hide yes)
 			(effects
@@ -2319,7 +2319,7 @@
 				)
 			)
 		)
-		(property "Value" "BT25001-003-R00100"
+		(property "Value" "ABT28-03LCXD"
 			(at 0 -6.35 0)
 			(effects
 				(font
@@ -2327,7 +2327,7 @@
 				)
 			)
 		)
-		(property "Footprint" "KiCADLib_Connectors:Battery_BT25001-003_1x03"
+		(property "Footprint" "KiCADLib_Connectors:Antenk_ABT28-03LCXD"
 			(at 0 0 0)
 			(hide yes)
 			(effects
@@ -2336,7 +2336,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "https://www.antenk.com/"
 			(at 0 0 0)
 			(hide yes)
 			(effects
@@ -2345,7 +2345,7 @@
 				)
 			)
 		)
-		(property "Description" "Battery connector, 3 positions, SMT (manufacturer/pitch: VERIFY)."
+		(property "Description" "Antenk ABT28-03LCXD 3-contact battery connector, 2.50 mm pitch, H=3.0 mm, SMT. Pin 1 VBAT, pin 2 GND, pin 3 thermistor option. Symbol name BT25001-003-R00100 is retained so existing schematic references keep resolving; alias ABT28-03LCXD is provided."
 			(at 0 0 0)
 			(hide yes)
 			(effects
@@ -2354,7 +2354,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Antenk"
 			(at 0 0 0)
 			(hide yes)
 			(effects
@@ -2363,7 +2363,7 @@
 				)
 			)
 		)
-		(property "MPN" "BT25001-003-R00100"
+		(property "MPN" "ABT28-03LCXD"
 			(at 0 0 0)
 			(hide yes)
 			(effects
@@ -2399,7 +2399,7 @@
 				)
 			)
 		)
-		(property "ki_keywords" "connector FPC FFC SMT"
+		(property "ki_keywords" "connector battery 3P 2.5mm SMT Antenk ABT28-03LCXD BT25001"
 			(at 0 0 0)
 			(hide yes)
 			(effects
@@ -2478,6 +2478,106 @@
 			)
 		)
 		(embedded_fonts no)
+	)
+	(symbol "ABT28-03LCXD"
+		(extends "BT25001-003-R00100")
+		(property "Reference" "J"
+			(at 0 6.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "ABT28-03LCXD"
+			(at 0 -6.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "KiCADLib_Connectors:Antenk_ABT28-03LCXD"
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.antenk.com/"
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Antenk ABT28-03LCXD 3-contact battery connector, 2.50 mm pitch, H=3.0 mm, SMT. Pin 1 VBAT, pin 2 GND, pin 3 thermistor option. Alias of BT25001-003-R00100."
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Antenk"
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "ABT28-03LCXD"
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier_PN" ""
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DNP" "No"
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Variant" "Common"
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "connector battery 3P 2.5mm SMT Antenk ABT28-03LCXD"
+			(at 0 0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 	)
 	(symbol "051281-0594"
 		(pin_names
@@ -2732,7 +2832,7 @@
 				)
 			)
 		)
-		(property "Description" "KM-20 Li-ion pack, 380 mAh, 3.7 V nominal, 4.2 V charge. 3-pin plug mates a 2.50 mm battery connector: pin 1 +, pin 2 -, pin 3 NTC/ID. Body envelope PROVISIONAL pending the pack drawing."
+		(property "Description" "KM-20 Li-ion pack, 380 mAh, 3.7 V nominal, 4.2 V charge. 3-pin plug mates a 2.50 mm battery connector: pin 1 +, pin 2 -, pin 3 NTC/ID. Assigned footprint KiCADLib_Connectors:BatteryPack_KM-20 is mechanical-only (no copper pads) for 3D/keep-out; body envelope PROVISIONAL pending the pack drawing."
 			(at 0 0 0)
 			(hide yes)
 			(effects
@@ -2786,7 +2886,7 @@
 				)
 			)
 		)
-		(property "ki_keywords" "battery pack Li-ion KM-20 KM20"
+		(property "ki_keywords" "battery pack Li-ion KM-20 KM20 mechanical-only no-copper"
 			(at 0 0 0)
 			(hide yes)
 			(effects

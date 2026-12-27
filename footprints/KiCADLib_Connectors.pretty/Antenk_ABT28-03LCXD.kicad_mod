@@ -1,0 +1,242 @@
+(footprint "Antenk_ABT28-03LCXD"
+	(version 20241229)
+	(generator "kicadlib_gen")
+	(generator_version "1.0")
+	(layer "F.Cu")
+	(descr "Antenk ABT28-03LCXD 3-contact battery connector, 2.50 mm pitch, H=3.0 mm (contact peak 4.18 mm). Land: contact pads 1.50x2.00 mm at 2.50 mm pitch, one central mechanical pad 3.60x2.00 mm. Pin 1 VBAT, pin 2 GND, pin 3 thermistor option.")
+	(tags "battery connector 3P 2.5mm SMT Antenk ABT28")
+	(property "Reference" "REF**"
+		(at 0 -5.0 0)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Antenk_ABT28-03LCXD"
+		(at 0 6.0 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "https://www.antenk.com/"
+		(at 0 0 0)
+		(hide yes)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "Antenk ABT28-03LCXD 3-contact battery connector, 2.50 mm pitch, H=3.0 mm (contact peak 4.18 mm). Land: contact pads 1.50x2.00 mm at 2.50 mm pitch, one central mechanical pad 3.60x2.00 mm. Pin 1 VBAT, pin 2 GND, pin 3 thermistor option."
+		(at 0 0 0)
+		(hide yes)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(pad "1" smd rect
+		(at -2.500 2.195)
+		(size 1.500 2.000)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "2" smd rect
+		(at 0.000 2.195)
+		(size 1.500 2.000)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "3" smd rect
+		(at 2.500 2.195)
+		(size 1.500 2.000)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "MP" smd rect
+		(at 0.000 -3.405)
+		(size 3.600 2.000)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(fp_line
+		(start -3.800 -1.495)
+		(end 3.800 -1.495)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start 3.800 -1.495)
+		(end 3.800 4.905)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start 3.800 4.905)
+		(end -3.200 4.905)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -3.200 4.905)
+		(end -3.800 4.305)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -3.800 4.305)
+		(end -3.800 -1.495)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_rect
+		(start -3.175 3.055)
+		(end -1.825 3.195)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+	)
+	(fp_rect
+		(start -0.675 3.055)
+		(end 0.675 3.195)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+	)
+	(fp_rect
+		(start 1.825 3.055)
+		(end 3.175 3.195)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -3.920 -1.615)
+		(end -3.450 -1.615)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start 3.450 -1.615)
+		(end 3.920 -1.615)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -3.920 -1.615)
+		(end -3.920 5.025)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start 3.920 -1.615)
+		(end 3.920 5.025)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -3.920 5.025)
+		(end -3.450 5.025)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start 3.450 5.025)
+		(end 3.920 5.025)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_circle
+		(center -3.450 3.450)
+		(end -3.330 3.450)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+	)
+	(fp_rect
+		(start -4.050 -5.450)
+		(end 4.050 3.450)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(embedded_fonts no)
+	(model "../../3dmodels/KiCADLib_Connectors.3dshapes/Antenk_ABT28-03LCXD.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)
