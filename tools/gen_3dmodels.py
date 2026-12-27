@@ -37,7 +37,7 @@ HEIGHTS = {
     'XUNPU_BTB0.540-24PLBSB1-GB42': 4.0,
     'XUNPU_BTB0.545-24PLBSB1-MB42': 4.5,
     'Battery_BT25001-003_1x03': 2.0,
-    'Antenk_ABT28-03LCXD': 3.0,
+    'Antenk_ABT28-03LCXD': 4.18,  # housing 3.0 mm; contact peak 4.18 mm
     'CUI_CMT-0525-75-SMT_5x5mm': 2.5,
     'FPC_1x06_P0.5mm_FPC05006-42203': 1.0,
     'FPC_1x10_P0.5mm_FPC05010-42201': 1.0,
@@ -130,8 +130,18 @@ def add_battery_body(a):
     a.add(box(-4.0, -2.0, -3.2, 2.0, 0.2, 2.0), name='latch', color=cq.Color(*C['black']))
 
 def add_antenk_battery_body(a):
-    """Antenk ABT28-03LCXD housing from F.Fab: 7.60 x 6.40 mm, H=3.0 mm."""
+    """Antenk ABT28-03LCXD housing from F.Fab: 7.60 x 6.40 mm, H=3.0 mm.
+
+    Contact springs peak at 4.18 mm. Footprint contact pads sit at KiCad
+    y = +2.195, which is CadQuery y = -2.195 after the generator Y flip.
+    """
     a.add(box(-3.8, -4.905, 3.8, 1.495, 0, 3.0), name='body', color=cq.Color(*C['black']))
+    for i, x in enumerate((-2.5, 0.0, 2.5)):
+        a.add(box(x - 0.45, -2.55, x + 0.45, -1.85, 3.0, 4.18),
+              name='contact%d' % (i + 1), color=cq.Color(*C['gold']))
+    # Pin 1 is the -X contact; keep the marker on the 3.0 mm housing top.
+    a.add(cq.Workplane('XY').circle(0.22).extrude(0.02).translate((-3.36, -4.46, 3.0)),
+          name='pin1', color=cq.Color(*C['dot']))
 
 def add_km20_pack(a):
     """KM-20 pouch + 2.50 mm 3-pin plug. Body 30 x 22 x 5 mm is PROVISIONAL.
@@ -415,7 +425,7 @@ def build(name, path):
         a.add(box(x0, y0, x1, y1, max(0.05, min(0.12, H * 0.3)) if 'wlp' in name.lower() else 0, H), name='body', color=cq.Color(*C['ic']))
     # pin-1 dot on the top face, in the body corner nearest pad 1
     p1 = next((p for p in pads if p['num'] in ('1', 'A1', '1A')), None)
-    if p1 is not None and st not in ('pogo', 'usbc') and 'we10' not in name.lower() and 'sfh7074' not in name.lower() and 'g11193' not in name.lower() and 'smc1550' not in name.lower() and 'fpc050' not in name.lower() and 'cmt-0525' not in name.lower() and 'bt25001' not in name.lower():
+    if p1 is not None and st not in ('pogo', 'usbc') and 'we10' not in name.lower() and 'sfh7074' not in name.lower() and 'g11193' not in name.lower() and 'smc1550' not in name.lower() and 'fpc050' not in name.lower() and 'cmt-0525' not in name.lower() and 'bt25001' not in name.lower() and 'abt28' not in name.lower() and 'antenk' not in name.lower():
         px, py = p1['x'], -p1['y']
         r = max(0.08, min(W, L) * 0.06)
         cx = x0 + 2 * r if abs(px - x0) <= abs(px - x1) else x1 - 2 * r

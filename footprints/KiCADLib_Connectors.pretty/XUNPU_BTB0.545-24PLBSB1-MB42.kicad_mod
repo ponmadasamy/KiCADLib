@@ -49,8 +49,8 @@
 	)
 	(attr smd)
 	(fp_line
-		(start -2.600 -3.750)
-		(end -2.000 -4.350)
+		(start -2.600 -4.350)
+		(end 2.000 -4.350)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -58,8 +58,8 @@
 		(layer "F.Fab")
 	)
 	(fp_line
-		(start -2.000 -4.350)
-		(end 2.600 -4.350)
+		(start 2.000 -4.350)
+		(end 2.600 -3.750)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -67,7 +67,7 @@
 		(layer "F.Fab")
 	)
 	(fp_line
-		(start 2.600 -4.350)
+		(start 2.600 -3.750)
 		(end 2.600 4.350)
 		(stroke
 			(width 0.1)
@@ -86,7 +86,7 @@
 	)
 	(fp_line
 		(start -2.600 4.350)
-		(end -2.600 -3.750)
+		(end -2.600 -4.350)
 		(stroke
 			(width 0.1)
 			(type solid)
