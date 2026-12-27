@@ -127,15 +127,20 @@ def add_battery_body(a):
     a.add(box(-4.0, -2.0, -3.2, 2.0, 0.2, 2.0), name='latch', color=cq.Color(*C['black']))
 
 def add_km20_pack(a):
-    """KM-20 pouch + 2.50 mm 3-pin plug. Body 30 x 22 x 5 mm is PROVISIONAL."""
+    """KM-20 pouch + 2.50 mm 3-pin plug. Body 30 x 22 x 5 mm is PROVISIONAL.
+
+    Footprint Y grows south (plug at KiCad y = +11 .. +16.2). STEP models in
+    this generator negate footprint Y, so the plug is built on CadQuery -Y.
+    """
     pouch = (0.18, 0.20, 0.24)
     a.add(box(-15.0, -11.0, 15.0, 11.0, 0.0, 5.0), name='pouch', color=cq.Color(*pouch))
     a.add(box(-14.2, -10.2, 14.2, 10.2, 5.0, 5.15), name='label', color=cq.Color(0.75, 0.76, 0.78))
-    a.add(box(-3.8, 11.0, 3.8, 16.2, 0.6, 3.8), name='plug', color=cq.Color(*C['beige']))
+    # KiCad plug y = 11.0 .. 16.2 becomes CadQuery y = -16.2 .. -11.0.
+    a.add(box(-3.8, -16.2, 3.8, -11.0, 0.6, 3.8), name='plug', color=cq.Color(*C['beige']))
     for i, x in enumerate((-2.5, 0.0, 2.5)):
-        a.add(box(x - 0.45, 15.4, x + 0.45, 16.15, 1.3, 2.5),
+        a.add(box(x - 0.45, -16.15, x + 0.45, -15.4, 1.3, 2.5),
               name='contact%d' % (i + 1), color=cq.Color(*C['gold']))
-    a.add(box(-3.4, 15.55, -2.7, 16.05, 2.6, 3.3), name='pin1', color=cq.Color(0.85, 0.15, 0.12))
+    a.add(box(-3.4, -16.05, -2.7, -15.55, 2.6, 3.3), name='pin1', color=cq.Color(0.85, 0.15, 0.12))
 
 def add_magnetic_pogo_body(a):
     """Rev A J1: 2P magnetic pogo as four standing gold pins (2x2) in the silk box.
