@@ -1,0 +1,324 @@
+(footprint "XUNPU_BTB0.540-24PLBSB1-GB42"
+	(version 20241229)
+	(generator "kicadlib_gen")
+	(generator_version "1.0")
+	(layer "F.Cu")
+	(descr "XUNPU BTB0.540-24PLBSB1-GB42 0.5 mm pitch 24P (2x12) board-to-board male plug, H=4.0 mm, LCSC C55223435. Land: pads 1.80x0.30, row centres 4.00, 2x NPTH 0.55 mm pegs at 7.40 mm spacing. Mates with BTB0.545-24PLBSB1-MB42 for 8.5 mm stack.")
+	(tags "XUNPU BTB 0.5mm 24P male plug 4.0mm")
+	(property "Reference" "REF**"
+		(at 0 -5.4 0)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "XUNPU_BTB0.540-24PLBSB1-GB42"
+		(at 0 5.4 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "https://www.lcsc.com/product-detail/C55223435.html"
+		(at 0 0 0)
+		(hide yes)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "XUNPU BTB0.540-24PLBSB1-GB42 0.5 mm pitch 24P (2x12) board-to-board male plug, H=4.0 mm, LCSC C55223435. Land: pads 1.80x0.30, row centres 4.00, 2x NPTH 0.55 mm pegs at 7.40 mm spacing. Mates with BTB0.545-24PLBSB1-MB42 for 8.5 mm stack."
+		(at 0 0 0)
+		(hide yes)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -2.600 -3.750)
+		(end -2.000 -4.350)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -2.000 -4.350)
+		(end 2.600 -4.350)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start 2.600 -4.350)
+		(end 2.600 4.350)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start 2.600 4.350)
+		(end -2.600 4.350)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -2.600 4.350)
+		(end -2.600 -3.750)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -2.720 -4.470)
+		(end 2.720 -4.470)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -2.720 -4.470)
+		(end -2.720 -3.450)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start 2.720 -4.470)
+		(end 2.720 -3.450)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -2.720 4.470)
+		(end 2.720 4.470)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -2.720 4.470)
+		(end -2.720 3.450)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start 2.720 4.470)
+		(end 2.720 3.450)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_circle
+		(center -3.100 -3.350)
+		(end -2.980 -3.350)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+	)
+	(fp_rect
+		(start -3.450 -4.600)
+		(end 3.450 4.600)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+	)
+	(pad "" np_thru_hole circle
+		(at -1.250 -3.700)
+		(size 0.550 0.550)
+		(drill 0.550)
+		(layers "*.Cu" "*.Mask")
+	)
+	(pad "" np_thru_hole circle
+		(at -1.250 3.700)
+		(size 0.550 0.550)
+		(drill 0.550)
+		(layers "*.Cu" "*.Mask")
+	)
+	(pad "1" smd rect
+		(at -2.000 -2.750)
+		(size 1.800 0.300)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "2" smd rect
+		(at 2.000 -2.750)
+		(size 1.800 0.300)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "3" smd rect
+		(at -2.000 -2.250)
+		(size 1.800 0.300)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "4" smd rect
+		(at 2.000 -2.250)
+		(size 1.800 0.300)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "5" smd rect
+		(at -2.000 -1.750)
+		(size 1.800 0.300)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "6" smd rect
+		(at 2.000 -1.750)
+		(size 1.800 0.300)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "7" smd rect
+		(at -2.000 -1.250)
+		(size 1.800 0.300)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "8" smd rect
+		(at 2.000 -1.250)
+		(size 1.800 0.300)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "9" smd rect
+		(at -2.000 -0.750)
+		(size 1.800 0.300)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "10" smd rect
+		(at 2.000 -0.750)
+		(size 1.800 0.300)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "11" smd rect
+		(at -2.000 -0.250)
+		(size 1.800 0.300)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "12" smd rect
+		(at 2.000 -0.250)
+		(size 1.800 0.300)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "13" smd rect
+		(at -2.000 0.250)
+		(size 1.800 0.300)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "14" smd rect
+		(at 2.000 0.250)
+		(size 1.800 0.300)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "15" smd rect
+		(at -2.000 0.750)
+		(size 1.800 0.300)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "16" smd rect
+		(at 2.000 0.750)
+		(size 1.800 0.300)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "17" smd rect
+		(at -2.000 1.250)
+		(size 1.800 0.300)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "18" smd rect
+		(at 2.000 1.250)
+		(size 1.800 0.300)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "19" smd rect
+		(at -2.000 1.750)
+		(size 1.800 0.300)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "20" smd rect
+		(at 2.000 1.750)
+		(size 1.800 0.300)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "21" smd rect
+		(at -2.000 2.250)
+		(size 1.800 0.300)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "22" smd rect
+		(at 2.000 2.250)
+		(size 1.800 0.300)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "23" smd rect
+		(at -2.000 2.750)
+		(size 1.800 0.300)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "24" smd rect
+		(at 2.000 2.750)
+		(size 1.800 0.300)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(embedded_fonts no)
+	(model "../../3dmodels/KiCADLib_Connectors.3dshapes/XUNPU_BTB0.540-24PLBSB1-GB42.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)
