@@ -34,7 +34,10 @@ HEIGHTS = {
     # Morecrafts B0513 (H=1.3) / B0524 (H=2.4); filenames keep legacy Allegro land tag
     'BTB_2x12_P0.5mm_BTB050024_Plug': 1.3,
     'BTB_2x12_P0.5mm_BTB050024_Receptacle': 2.4,
+    'XUNPU_BTB0.540-24PLBSB1-GB42': 4.0,
+    'XUNPU_BTB0.545-24PLBSB1-MB42': 4.5,
     'Battery_BT25001-003_1x03': 2.0,
+    'Antenk_ABT28-03LCXD': 3.0,
     'CUI_CMT-0525-75-SMT_5x5mm': 2.5,
     'FPC_1x06_P0.5mm_FPC05006-42203': 1.0,
     'FPC_1x10_P0.5mm_FPC05010-42201': 1.0,
@@ -73,8 +76,8 @@ def style(name):
     if 'mdbt50q' in n or 'we10' in n: return 'module'
     if 'usb-c' in n: return 'usbc'
     if 'pogo' in n: return 'pogo'
-    if 'btb' in n or 'fpc' in n or 'molex' in n: return 'conn'
-    if 'battery' in n: return 'battery'
+    if 'btb' in n or 'fpc' in n or 'molex' in n or 'xunpu' in n: return 'conn'
+    if 'battery' in n or 'antenk' in n or 'abt28' in n: return 'battery'
     if 'tl3340' in n: return 'switch'
     if 'g11193' in n: return 'ceramic_window'
     if 'plcc' in n or 'sfh7013' in n or 'dblp' in n or 'apfa' in n: return 'led'
@@ -125,6 +128,10 @@ def add_battery_body(a):
     """BT25001 8x4 mm housing from F.Fab, not courtyard."""
     a.add(box(-4.0, -2.0, 4.0, 2.0, 0, 2.0), name='body', color=cq.Color(*C['beige']))
     a.add(box(-4.0, -2.0, -3.2, 2.0, 0.2, 2.0), name='latch', color=cq.Color(*C['black']))
+
+def add_antenk_battery_body(a):
+    """Antenk ABT28-03LCXD housing from F.Fab: 7.60 x 6.40 mm, H=3.0 mm."""
+    a.add(box(-3.8, -4.905, 3.8, 1.495, 0, 3.0), name='body', color=cq.Color(*C['black']))
 
 def add_km20_pack(a):
     """KM-20 pouch + 2.50 mm 3-pin plug. Body 30 x 22 x 5 mm is PROVISIONAL.
@@ -302,6 +309,8 @@ def build(name, path):
         add_cmt_body(a)
     elif 'bt25001' in name.lower():
         add_battery_body(a)
+    elif 'abt28' in name.lower() or 'antenk' in name.lower():
+        add_antenk_battery_body(a)
     elif st == 'conn':
         a.add(box(x0, y0, x1, y1, 0, H), name='body', color=cq.Color(*C['beige']))
         if 'fpc' in name.lower() or 'molex' in name.lower():
