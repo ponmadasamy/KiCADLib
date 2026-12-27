@@ -254,7 +254,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
+		(property "Footprint" "KiCADLib_Modules:SOIC-8_3.9x4.9mm_P1.27mm_Pad2.29x0.76mm"
 			(at 0 0 0)
 			(hide yes)
 			(effects
