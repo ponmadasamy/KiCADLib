@@ -28,6 +28,8 @@ VENDOR_STEPS = {
     'Maxim_OESIP-14_5.6x3.3mm_P0.8mm',
     'Vishay_VEMD5080X01_5x4mm',
     'Microchip_TDFN-8-1EP_2x3mm_P0.5mm',
+    'Raytac_AN54LM-20A_9.9x13.3mm',
+    'Raytac_AN7002Q_10.8x17.1mm',
 }
 
 HEIGHTS = {
@@ -63,6 +65,19 @@ HEIGHTS = {
     'Vishay_VEMD5080X01_5x4mm': 0.9,
     'WiFi_Module_WE10_30P': 2.2,
     'onsemi_UQFN-12_1.7x2.0mm_P0.4mm': 0.55,
+    'ST_LIS2DW12_LGA-12_2x2mm_P0.5mm': 0.70,
+    'ST_LPS22HH_HLGA-10_2x2mm_P0.5mm': 0.80,
+    'TI_HDC2080_WSON-6_3x3mm_P0.95mm_EP1.5x2.4mm': 0.80,
+    'Melexis_MLX90632_SFN_3x3mm_P0.5mm': 1.00,
+    'Infineon_IM69D130_3.0x4.0mm': 1.20,
+    'TI_PCA9306_VSSOP-8_2.3x3.1mm_P0.5mm': 0.90,
+    'TI_ADS1115_VSSOP-10_3x3mm_P0.5mm': 1.10,
+    'TI_ADS1115_X2QFN-10_1.5x2mm': 0.40,
+    'TI_LMP91000_WSON-14_4x4mm_P0.5mm_EP2.6x2.6mm': 0.80,
+    'TI_TL331_SOT-23-5': 1.45,
+    'TI_LMV321_SOT-23-5': 1.45,
+    'TI_ADS1298R_TQFP-64_10x10mm_P0.5mm': 1.20,
+    'TI_ADS1292R_TQFP-32_5x5mm_P0.5mm': 1.20,
 }
 
 C = {
@@ -73,7 +88,7 @@ C = {
 
 def style(name):
     n = name.lower()
-    if 'mdbt50q' in n or 'we10' in n: return 'module'
+    if 'mdbt50q' in n or 'we10' in n or 'an54lm' in n or 'an7002q' in n: return 'module'
     if 'usb-c' in n: return 'usbc'
     if 'pogo' in n: return 'pogo'
     if 'btb' in n or 'fpc' in n or 'molex' in n or 'xunpu' in n: return 'conn'

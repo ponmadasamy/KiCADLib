@@ -23,9 +23,12 @@ KiCADLib/
 │   ├── KiCADLib_Modules.pretty      # RF modules, custom IC packages (WLP, UQFN)
 │   ├── KiCADLib_Sensors.pretty      # sensor packages (WLP, OESIP, LGA)
 │   ├── KiCADLib_Connectors.pretty   # connectors, electromechanical parts, KM-20 pack
-│   └── KiCADLib_Opto_Audio.pretty   # LEDs, photodiodes, optical modules, buzzers
+│   ├── KiCADLib_Opto_Audio.pretty   # LEDs, photodiodes, optical modules, buzzers
+│   └── KiCADLib_Analog.pretty       # analog IC lands that are not taken from stock KiCad
 ├── 3dmodels/                    # STEP models (KiCADLib_<lib>.3dshapes/...), generated
+├── SimulationModels/            # vendor SPICE and IBIS files, indexed in SimulationModels/README.md
 ├── tools/gen_3dmodels.py        # CadQuery generator for the simplified STEP models
+├── tools/gen_revc.py            # rev-c symbol and footprint generator
 ├── templates/
 │   ├── industrial_A4.kicad_wks
 │   └── industrial_A3.kicad_wks
@@ -117,6 +120,15 @@ mechanical/collision checks and assembly renders. Regenerate with `python tools/
 `3dmodels/KiCADLib_Fallback.3dshapes/` holds models for stock KiCad footprints that ship without one
 (`python tools/gen_3dmodels.py --fallback`). `CM8V32768TA020125` references the crystal model the same
 way, relative to its footprint library.
+
+Raytac AN54LM-20A and AN7002Q use the vendor STEP files. Those models are Y-up, so the footprints
+rotate them by 90 degrees about X and lift them by 0.81 mm so the module PCB sits on the board.
+
+## Simulation models
+
+`SimulationModels/SPICE/` and `SimulationModels/IBIS/` hold the TI model files listed in
+`SimulationModels/README.md`. Attach them in the schematic simulator; the symbol libraries do not
+embed the models.
 
 ## Contributing
 

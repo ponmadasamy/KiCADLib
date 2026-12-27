@@ -1,0 +1,1136 @@
+#!/usr/bin/env python3
+"""Generate the NiSense rev-c symbols and footprints.
+
+Pad coordinates for the Raytac modules are read from the official Altium
+PcbLib files and checked against the dimensioned solder-pad drawings.
+Other lands are transcribed from the manufacturer package or land drawing
+cited in each footprint description.
+"""
+import os
+import re
+import shutil
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+AN54_PCBLIB = (
+    "/tmp/revc-rar/an54/AN54LM-20 Footprint_Design Guide-261104/"
+    "Footprint (nRF54LM20)_AN54LM/AN54LM-20 Altium Library/AN54LM-20_PCB-261102.PcbLib"
+)
+AN7002_PCBLIB = (
+    "/tmp/revc-rar/an7002/AN7002Q Footprint_Design Guide-250722/"
+    "Footprint (nRF7002)_AN7002Q/AN7002Q Altium Library/AN7002Q_PCBLIB_241119v3.PcbLib"
+)
+AN54_STEP = (
+    "/tmp/revc-rar/an54/AN54LM-20 Footprint_Design Guide-261104/"
+    "2D & 3D Drawing/AN54LM-20A_20B/01-1-AN54LM-20-20261104.stp"
+)
+AN7002_STEP = (
+    "/tmp/revc-rar/an7002/AN7002Q Footprint_Design Guide-250722/"
+    "2D & 3D Drawing/AN7002Q/01-2-AN7002Q-20250115.stp"
+)
+
+
+def font(size=1.0, thick=0.15):
+    return (
+        "\t\t\t(effects\n"
+        "\t\t\t\t(font\n"
+        "\t\t\t\t\t(size %s %s)\n"
+        "\t\t\t\t\t(thickness %s)\n"
+        "\t\t\t\t)\n"
+        "\t\t\t)\n" % (size, size, thick)
+    )
+
+
+def prop(name, value, x, y, layer, hide=False):
+    hide_s = "\t\t(hide yes)\n" if hide else ""
+    return (
+        '\t(property "%s" "%s"\n'
+        "\t\t(at %s %s 0)\n"
+        '\t\t(layer "%s")\n'
+        "%s"
+        "%s"
+        "\t)\n" % (name, value.replace('"', "'"), x, y, layer, hide_s, font())
+    )
+
+
+def fp_line(x1, y1, x2, y2, layer, width):
+    return (
+        "\t(fp_line\n"
+        "\t\t(start %s %s)\n"
+        "\t\t(end %s %s)\n"
+        "\t\t(stroke\n"
+        "\t\t\t(width %s)\n"
+        "\t\t\t(type solid)\n"
+        "\t\t)\n"
+        '\t\t(layer "%s")\n'
+        "\t)\n" % (x1, y1, x2, y2, width, layer)
+    )
+
+
+def fp_rect(x1, y1, x2, y2, layer, width, fill=False):
+    return (
+        "\t(fp_rect\n"
+        "\t\t(start %s %s)\n"
+        "\t\t(end %s %s)\n"
+        "\t\t(stroke\n"
+        "\t\t\t(width %s)\n"
+        "\t\t\t(type solid)\n"
+        "\t\t)\n"
+        "\t\t(fill %s)\n"
+        '\t\t(layer "%s")\n'
+        "\t)\n" % (x1, y1, x2, y2, width, "yes" if fill else "no", layer)
+    )
+
+
+def fp_circle(cx, cy, r, layer, width):
+    return (
+        "\t(fp_circle\n"
+        "\t\t(center %s %s)\n"
+        "\t\t(end %s %s)\n"
+        "\t\t(stroke\n"
+        "\t\t\t(width %s)\n"
+        "\t\t\t(type solid)\n"
+        "\t\t)\n"
+        "\t\t(fill no)\n"
+        '\t\t(layer "%s")\n'
+        "\t)\n" % (cx, cy, cx + r, cy, width, layer)
+    )
+
+
+def fp_text(text, x, y, layer, size=0.6):
+    return (
+        '\t(fp_text user "%s"\n'
+        "\t\t(at %s %s 0)\n"
+        '\t\t(layer "%s")\n'
+        "\t\t(effects\n"
+        "\t\t\t(font\n"
+        "\t\t\t\t(size %s %s)\n"
+        "\t\t\t\t(thickness 0.1)\n"
+        "\t\t\t)\n"
+        "\t\t)\n"
+        "\t)\n" % (text, x, y, layer, size, size)
+    )
+
+
+def pad(num, x, y, w, h, layers='"F.Cu" "F.Mask" "F.Paste"', shape="rect", drill=None, rot=0):
+    drill_s = "\t\t(drill %s)\n" % drill if drill else ""
+    rot_s = " %s" % rot if rot else ""
+    return (
+        '\t(pad "%s" %s %s\n'
+        "\t\t(at %s %s%s)\n"
+        "\t\t(size %s %s)\n"
+        "%s"
+        "\t\t(layers %s)\n"
+        "\t)\n"
+        % (
+            num,
+            "np_thru_hole" if drill and not num else ("thru_hole" if drill else "smd"),
+            "circle" if drill and shape == "circle" else shape,
+            rnd(x),
+            rnd(y),
+            rot_s,
+            rnd(w),
+            rnd(h),
+            drill_s,
+            layers,
+        )
+    )
+
+
+def rnd(v):
+    return ("%.4f" % float(v)).rstrip("0").rstrip(".")
+
+
+def model(lib, name, rotate=(0, 0, 0), offset=(0, 0, 0)):
+    return (
+        '\t(model "../../3dmodels/%s.3dshapes/%s.step"\n'
+        "\t\t(offset\n"
+        "\t\t\t(xyz %s %s %s)\n"
+        "\t\t)\n"
+        "\t\t(scale\n"
+        "\t\t\t(xyz 1 1 1)\n"
+        "\t\t)\n"
+        "\t\t(rotate\n"
+        "\t\t\t(xyz %s %s %s)\n"
+        "\t\t)\n"
+        "\t)\n" % (lib, name, offset[0], offset[1], offset[2], rotate[0], rotate[1], rotate[2])
+    )
+
+
+def write_fp(lib, name, descr, tags, pads, body, silk_extra="", model_rotate=(0, 0, 0), ref_y=None, pin1="tl", model_offset=(0, 0, 0)):
+    hx, hy = body
+    cy = hy + 0.6
+    if ref_y is None:
+        ref_y = -(hy + 0.55)
+    out = []
+    out.append('(footprint "%s"\n' % name)
+    out.append("\t(version 20241229)\n")
+    out.append('\t(generator "kicadlib_gen")\n')
+    out.append('\t(generator_version "1.0")\n')
+    out.append('\t(layer "F.Cu")\n')
+    out.append('\t(descr "%s")\n' % descr.replace('"', "'"))
+    out.append('\t(tags "%s")\n' % tags)
+    out.append(prop("Reference", "REF**", 0, ref_y, "F.SilkS"))
+    out.append(prop("Value", name, 0, hy + 0.55, "F.Fab"))
+    out.append(prop("Datasheet", "", 0, 0, "F.Fab", hide=True))
+    out.append(prop("Description", descr, 0, 0, "F.Fab", hide=True))
+    out.append("\t(attr smd)\n")
+    # courtyard: body plus 0.25 mm, expanded when a land pad extends past that box
+    cx0, cy0, cx1, cy1 = -(hx + 0.25), -(hy + 0.25), hx + 0.25, hy + 0.25
+    for ptxt in pads:
+        at = re.search(r"\(at ([-\d.]+) ([-\d.]+)", ptxt)
+        sz = re.search(r"\(size ([-\d.]+) ([-\d.]+)", ptxt)
+        if not at or not sz:
+            continue
+        px, py = float(at.group(1)), float(at.group(2))
+        pw, ph = float(sz.group(1)), float(sz.group(2))
+        cx0 = min(cx0, px - pw / 2 - 0.25)
+        cy0 = min(cy0, py - ph / 2 - 0.25)
+        cx1 = max(cx1, px + pw / 2 + 0.25)
+        cy1 = max(cy1, py + ph / 2 + 0.25)
+    out.append(fp_rect(cx0, cy0, cx1, cy1, "F.CrtYd", 0.05))
+    # fab body with pin-1 chamfer. Default is top-left; IM69D130 pin 1 is top-right in top view.
+    c = min(0.4, hx * 0.25, hy * 0.25)
+    if pin1 == "tr":
+        out.append(fp_line(-hx, -hy, -hx, hy, "F.Fab", 0.1))
+        out.append(fp_line(-hx, hy, hx, hy, "F.Fab", 0.1))
+        out.append(fp_line(hx, hy, hx, -hy + c, "F.Fab", 0.1))
+        out.append(fp_line(hx, -hy + c, hx - c, -hy, "F.Fab", 0.1))
+        out.append(fp_line(hx - c, -hy, -hx, -hy, "F.Fab", 0.1))
+    else:
+        out.append(fp_line(-hx, -hy + c, -hx, hy, "F.Fab", 0.1))
+        out.append(fp_line(-hx, hy, hx, hy, "F.Fab", 0.1))
+        out.append(fp_line(hx, hy, hx, -hy, "F.Fab", 0.1))
+        out.append(fp_line(hx, -hy, -hx + c, -hy, "F.Fab", 0.1))
+        out.append(fp_line(-hx + c, -hy, -hx, -hy + c, "F.Fab", 0.1))
+    out.append(fp_text("${REFERENCE}", 0, 0, "F.Fab", 0.5 if min(hx, hy) < 1.6 else 0.8))
+    # silk outline, inset so it does not cover pads that sit on the edge
+    out.append(fp_line(-hx - 0.11, -hy - 0.11, hx + 0.11, -hy - 0.11, "F.SilkS", 0.12))
+    out.append(fp_line(hx + 0.11, -hy - 0.11, hx + 0.11, hy + 0.11, "F.SilkS", 0.12))
+    out.append(fp_line(hx + 0.11, hy + 0.11, -hx - 0.11, hy + 0.11, "F.SilkS", 0.12))
+    out.append(fp_line(-hx - 0.11, hy + 0.11, -hx - 0.11, -hy - 0.11, "F.SilkS", 0.12))
+    if pin1 == "tr":
+        out.append(fp_circle(hx + 0.35, -hy - 0.15, 0.08, "F.SilkS", 0.12))
+    else:
+        out.append(fp_circle(-hx - 0.35, -hy - 0.15, 0.08, "F.SilkS", 0.12))
+    out.append(silk_extra)
+    out.extend(pads)
+    out.append("\t(embedded_fonts no)\n")
+    out.append(model(lib, name, model_rotate, model_offset))
+    out.append(")\n")
+    path = os.path.join(ROOT, "footprints", lib + ".pretty", name + ".kicad_mod")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write("".join(out))
+    return path
+
+
+def altium_pads(path, fp_name, x_shift, y_shift):
+    from altium_monkey import AltiumPcbLib
+
+    lib = AltiumPcbLib.from_file(path)
+    fp = [f for f in lib.footprints if f.name == fp_name][0]
+    rows = []
+    for p in fp.pads:
+        w = p.width_mils * 0.0254
+        h = (p.height / 10000.0) * 0.0254
+        rot = float(p.rotation) % 180
+        if abs(rot - 90) < 1:
+            w, h = h, w
+        x = p.x_mils * 0.0254
+        y = p.y_mils * 0.0254
+        # Altium Y increases toward the antenna / top of the module drawing.
+        # KiCad Y increases downward, origin at the module centre.
+        rows.append((str(p.designator), x, -(y + y_shift), w, h))
+    rows.sort(key=lambda r: int(r[0]))
+    return rows
+
+
+def raytac_footprints():
+    an54 = altium_pads(AN54_PCBLIB, "AN54LM-20_P20", 0, 6.65)
+    assert len(an54) == 93, len(an54)
+    # Datasheet page 11: pad 90 centre is at drawing (0.50, 12.86) from the bottom-left.
+    p90 = an54[89]
+    assert abs(p90[1] - (0.50 - 4.95)) < 0.02, p90
+    assert abs(p90[2] - (-(12.86 - 6.65))) < 0.02, p90
+    p29 = an54[28]
+    assert abs(p29[2] - 6.15) < 0.02, p29  # drawing Y 0.50, KiCad Y = -(0.50-6.65)
+    pads = [pad(n, x, y, w, h) for n, x, y, w, h in an54]
+    # Antenna / no-ground: 9.9 x 3.3 antenna area, no-ground pad 8.4 x 3.3 at the top.
+    silk = ""
+    silk += fp_rect(-4.2, -6.65, 4.2, -6.65 + 3.3, "Cmts.User", 0.1)
+    silk += fp_text("NO GROUND 8.4x3.3 / ANTENNA 9.9x3.3", 0, -5.0, "Cmts.User", 0.5)
+    silk += fp_text("ANTENNA END", 0, -7.15, "F.SilkS", 0.6)
+    write_fp(
+        "KiCADLib_Modules",
+        "Raytac_AN54LM-20A_9.9x13.3mm",
+        "Raytac AN54LM-20A nRF54LM20A chip-antenna module 9.9x13.3x2.0 mm, 93 pads. "
+        "Pad centres and sizes from the official Raytac Altium library AN54LM-20_PCB-261102, "
+        "cross-checked against AN54LM-20A/B specification Ver 0.7 section 2.2 and the page 11 "
+        "solder-pad drawing (0.5x0.3 mm pads, two 0.5x0.5 mm corner pads). "
+        "No copper on any layer in the 8.4x3.3 mm no-ground area at the antenna end.",
+        "Raytac AN54LM-20A nRF54LM20A BLE module",
+        pads,
+        (4.95, 6.65),
+        silk,
+        model_rotate=(90, 0, 0),
+        model_offset=(0, 0, 0.81),
+        ref_y=-7.6,
+    )
+
+    an7 = altium_pads(AN7002_PCBLIB, "AN7002Q", 0, 8.55)
+    assert len(an7) == 31, len(an7)
+    # Drawing page 9: pad 1 centre (0.60, 12.35), pad 5 (0.55, 0.50), pad 12 (10.20, 1.55).
+    def kxy(xd, yd):
+        return xd - 5.4, -(yd - 8.55)
+
+    for num, xd, yd in (("1", 0.60, 12.35), ("5", 0.55, 0.50), ("11", 10.25, 0.50), ("12", 10.20, 1.55), ("28", 10.20, 16.55)):
+        row = an7[int(num) - 1]
+        kx, ky = kxy(xd, yd)
+        assert abs(row[1] - kx) < 0.02 and abs(row[2] - ky) < 0.02, (num, row, kx, ky)
+    pads = [pad(n, x, y, w, h) for n, x, y, w, h in an7]
+    silk = ""
+    # No-ground pad 8.0 x 4.45, centred, at the antenna end (top).
+    silk += fp_rect(-4.0, -8.55, 4.0, -8.55 + 4.45, "Cmts.User", 0.1)
+    # Top-layer no-ground boxes from the page 8 drawing, origin converted to module centre.
+    # Left box: 1.3 from left, 0.9 x 1.1, top 2.9 from bottom.
+    # Right box: 2.5 from right, 0.9 x 1.1, top 2.7 from bottom.
+    def box_from_bl(x0, y0, x1, y1):
+        return fp_rect(x0 - 5.4, -(y1 - 8.55), x1 - 5.4, -(y0 - 8.55), "Cmts.User", 0.1)
+
+    silk += box_from_bl(1.3, 1.8, 2.2, 2.9)
+    silk += box_from_bl(10.8 - 2.5 - 0.9, 1.6, 10.8 - 2.5, 2.7)
+    silk += fp_text("NO GROUND / ANTENNA KEEP-OUT", 0, -6.4, "Cmts.User", 0.5)
+    silk += fp_text("ANTENNA END", 0, -9.05, "F.SilkS", 0.6)
+    write_fp(
+        "KiCADLib_Modules",
+        "Raytac_AN7002Q_10.8x17.1mm",
+        "Raytac AN7002Q nRF7002 chip-antenna Wi-Fi 6 module 10.8x17.1x2.1 mm, 31 pads 0.5x0.4 mm. "
+        "Pad centres from the official Raytac Altium library AN7002Q_PCBLIB_241119v3, "
+        "cross-checked against AN7002Q specification Ver 1.2 page 9 (X 0.55/0.60 and 10.20/10.25, "
+        "Y values including 0.50, 1.55, 12.35 and 16.55). "
+        "Antenna keep-out: no ground in the 8.0x4.45 mm area, plus the two top-layer no-ground boxes.",
+        "Raytac AN7002Q nRF7002 Wi-Fi module",
+        pads,
+        (5.4, 8.55),
+        silk,
+        model_rotate=(90, 0, 0),
+        model_offset=(0, 0, 0.81),
+        ref_y=-9.5,
+    )
+
+
+def dual_row(n_left, pitch, x, y0, pw, ph):
+    """Pins 1..n_left down the left side, then up the right side. y0 is pin-1 Y."""
+    pads = []
+    for i in range(n_left):
+        pads.append((str(i + 1), -x, y0 + i * pitch, pw, ph))
+    for i in range(n_left):
+        pads.append((str(2 * n_left - i), x, y0 + i * pitch, pw, ph))
+    return pads
+
+
+def make_simple(lib, name, descr, tags, body, pad_rows, extra_pads=None, silk=""):
+    pads = [pad(n, x, y, w, h) for n, x, y, w, h in pad_rows]
+    if extra_pads:
+        pads.extend(extra_pads)
+    write_fp(lib, name, descr, tags, pads, body, silk)
+
+
+def ic_footprints():
+    # LIS2DW12 LGA-12L. Bottom view (figure 18): 4 pads on top and bottom, 2 on each side,
+    # pin 1 chamfer at the top-right. Figure 2 bottom view top row is 10, 11, 12, 1.
+    # Top view mirrors X, so pin 1 is top-left and the top row is 1, 12, 11, 10.
+    # Package pad 0.275 x 0.25, pitch 0.5, 0.125 ref from the package edge to the pad.
+    # Land = package pad + 0.1 mm (TN0018 figure 13). Centres stay on the package pads.
+    oc = 0.75
+    rows = [
+        ("1", -0.75, -oc, 0.375, 0.35),
+        ("12", -0.25, -oc, 0.375, 0.35),
+        ("11", 0.25, -oc, 0.375, 0.35),
+        ("10", 0.75, -oc, 0.375, 0.35),
+        ("2", -oc, -0.25, 0.35, 0.375),
+        ("3", -oc, 0.25, 0.35, 0.375),
+        ("4", -0.75, oc, 0.375, 0.35),
+        ("5", -0.25, oc, 0.375, 0.35),
+        ("6", 0.25, oc, 0.375, 0.35),
+        ("7", 0.75, oc, 0.375, 0.35),
+        ("9", oc, -0.25, 0.35, 0.375),
+        ("8", oc, 0.25, 0.35, 0.375),
+    ]
+    make_simple(
+        "KiCADLib_Sensors",
+        "ST_LIS2DW12_LGA-12_2x2mm_P0.5mm",
+        "ST LIS2DW12 LGA-12L 2.0x2.0x0.7 mm. Bottom-view package figure 18 has four pads on the "
+        "top and bottom edges and two pads on each side, pin 1 at the top-right of the bottom view. "
+        "Top view therefore places pin 1 at the top-left. Package pads 0.275x0.25 mm on 0.5 mm pitch, "
+        "0.125 mm from the package edge. Land enlarged by 0.1 mm per ST TN0018 figure 13.",
+        "ST LIS2DW12 LGA-12 accelerometer",
+        (1.0, 1.0),
+        rows,
+    )
+
+    # LPS22HH HLGA-10L bottom view (figure 26): top 8,9,10; right 1,2,3; bottom pin 4; left 7,6,5.
+    # Pin 1 is the chamfered top-right pad. Top view mirrors X: pin 1 top-left.
+    # Package pads 0.25 x 0.275, pitch 0.5, 0.1 mm from the package edge.
+    # Land +0.1 mm per TN0018. Package pad centre is 0.7625 mm from the body centre.
+    oc = 0.7625
+    rows = [
+        ("10", -0.5, -oc, 0.25, 0.275),
+        ("9", 0.0, -oc, 0.25, 0.275),
+        ("8", 0.5, -oc, 0.25, 0.275),
+        ("1", -oc, -0.5, 0.275, 0.25),
+        ("2", -oc, 0.0, 0.275, 0.25),
+        ("3", -oc, 0.5, 0.275, 0.25),
+        ("4", 0.0, oc, 0.25, 0.275),
+        ("7", oc, -0.5, 0.275, 0.25),
+        ("6", oc, 0.0, 0.275, 0.25),
+        ("5", oc, 0.5, 0.275, 0.25),
+    ]
+    make_simple(
+        "KiCADLib_Sensors",
+        "ST_LPS22HH_HLGA-10_2x2mm_P0.5mm",
+        "ST LPS22HH HLGA-10L 2.0x2.0x0.8 mm max. Bottom-view figure 26: pin 1 top-right, "
+        "top pads 8/9/10, right pads 1/2/3, bottom pad 4, left pads 7/6/5. Top view mirrors X so "
+        "pin 1 is top-left. Package pads 0.25x0.275 mm, pitch 0.5 mm, 0.1 mm from the package edge. "
+        "Corner pad spacing is under 200 um, so the land uses the package pad size per ST TN0018 figure 13.",
+        "ST LPS22HH HLGA-10 pressure sensor",
+        (1.0, 1.0),
+        rows,
+    )
+
+    # HDC2080 DMB0006A land: pads 0.6 x 0.4, pitch 0.95, row span 2.8, EP 1.5 x 2.4.
+    rows = [
+        ("1", -1.4, -0.95, 0.6, 0.4),
+        ("2", -1.4, 0.0, 0.6, 0.4),
+        ("3", -1.4, 0.95, 0.6, 0.4),
+        ("4", 1.4, 0.95, 0.6, 0.4),
+        ("5", 1.4, 0.0, 0.6, 0.4),
+        ("6", 1.4, -0.95, 0.6, 0.4),
+    ]
+    extra = [pad("7", 0, 0, 1.5, 2.4, layers='"F.Cu" "F.Mask"')]
+    make_simple(
+        "KiCADLib_Sensors",
+        "TI_HDC2080_WSON-6_3x3mm_P0.95mm_EP1.5x2.4mm",
+        "TI HDC2080 WSON-6 DMB 3x3 mm. Land from datasheet DMB0006A example board layout: "
+        "pads 0.60x0.40 mm, pitch 0.95 mm, row span 2.8 mm, thermal pad 1.5x2.4 mm. "
+        "Datasheet section 11.2: the board thermal pad must not be connected to GND.",
+        "TI HDC2080 WSON humidity sensor",
+        (1.5, 1.5),
+        rows,
+        extra,
+    )
+
+    # MLX90632. Footprint drawing: 5 pads on the left, pad 0.30 x 0.25, pin 1 at the top.
+    # Package pitch e1 = 0.50 mm. Pads sit on the left edge of the 3.00 mm body.
+    rows = []
+    for i in range(5):
+        rows.append((str(i + 1), -1.25, -1.0 + i * 0.5, 0.30, 0.25))
+    silk = fp_rect(-0.90, -1.275, 1.20, 1.275, "F.Cu", 0.05, fill=False)
+    # Thermal copper is drawn but via centres are not dimensioned; copper outline only.
+    make_simple(
+        "KiCADLib_Sensors",
+        "Melexis_MLX90632_SFN_3x3mm_P0.5mm",
+        "Melexis MLX90632 SFN 3.0x3.0 mm, height 1.00 mm max. PCB footprint from datasheet "
+        "figure 26: five left-side pads, pad length 0.30 mm, pad width 0.25 mm, pin 1 at the top. "
+        "Pitch 0.50 mm from package dimension e1. The footprint drawing places the pad 0.1 mm inside "
+        "the left package edge, so the pad centre is 1.25 mm left of the body centre. "
+        "Thermal vias are 8x0.2 mm on 0.5 mm pitch; via centres are not dimensioned on the drawing and are omitted.",
+        "Melexis MLX90632 IR temperature sensor",
+        (1.5, 1.5),
+        rows,
+        silk=silk,
+    )
+
+    # IM69D130 recommended land, figure 12. The land drawing places the port to the
+    # right of the pads; the package bottom view places the port below the pads.
+    # Rotating the land so the port is below the pads, then mirroring X for the PCB
+    # top view, puts pin 1 at the top-right. Figure 12: pads 0.45 x 0.75, column
+    # spacing 0.7, row spacing 0.85, inner row 0.80+0.68 = 1.48 mm from the port
+    # centre. Port is 1.320 mm from the bottom edge and 1.500 mm from the side.
+    # Copper ring R0.58 to R1.03. PCB opening radius 0.4 mm.
+    # After that rotation the 0.85 mm land row spacing is the column spacing, so
+    # pad centres are at x = +/-0.425. The 0.45 mm pad dimension follows the
+    # port direction and the 0.75 mm dimension is across the package.
+    port_y = 2.0 - 1.320
+    near_y = port_y - 1.48
+    far_y = near_y - 0.85
+    rows = [
+        ("1", 0.425, far_y, 0.75, 0.45),
+        ("2", 0.425, near_y, 0.75, 0.45),
+        ("3", -0.425, far_y, 0.75, 0.45),
+        ("4", -0.425, near_y, 0.75, 0.45),
+    ]
+    extra = [
+        (
+            '\t(pad "5" smd custom\n'
+            "\t\t(at 0 %s)\n"
+            "\t\t(size 2.06 2.06)\n"
+            '\t\t(layers "F.Cu" "F.Mask" "F.Paste")\n'
+            "\t\t(options\n"
+            "\t\t\t(clearance outline)\n"
+            "\t\t\t(anchor circle)\n"
+            "\t\t)\n"
+            "\t\t(primitives\n"
+            "\t\t\t(gr_circle\n"
+            "\t\t\t\t(center 0 0)\n"
+            "\t\t\t\t(end 0.805 0)\n"
+            "\t\t\t\t(width 0.45)\n"
+            "\t\t\t\t(fill no)\n"
+            "\t\t\t)\n"
+            "\t\t)\n"
+            "\t)\n" % rnd(port_y)
+        ),
+        pad("", 0.0, port_y, 0.8, 0.8, layers='"*.Cu" "*.Mask"', shape="circle", drill=0.8),
+    ]
+    pads = [pad(n, x, y, w, h) for n, x, y, w, h in rows]
+    pads.extend(extra)
+    write_fp(
+        "KiCADLib_Opto_Audio",
+        "Infineon_IM69D130_3.0x4.0mm",
+        "Infineon IM69D130 PDM MEMS microphone 3.0x4.0x1.2 mm. Land from datasheet figure 12: "
+        "copper pads 0.75x0.45 mm after orienting the figure 12 drawing with the port below "
+        "the pads. Column spacing 0.85 mm, row spacing 0.70 mm, inner row 1.48 mm from the "
+        "port centre (0.80 + 0.68). PCB top view mirrors the package bottom view, so pin 1 is top-right. "
+        "Pin 5 is the ground ring from radius 0.58 mm to radius 1.03 mm. "
+        "NPTH sound port diameter 0.8 mm.",
+        "Infineon IM69D130 PDM microphone",
+        pads,
+        (1.5, 2.0),
+        pin1="tr",
+    )
+
+    # PCA9306 DCU0008A: pads 0.85 x 0.30, pitch 0.5, row span 3.1.
+    rows = dual_row(4, 0.5, 1.55, -0.75, 0.85, 0.30)
+    make_simple(
+        "KiCADLib_Analog",
+        "TI_PCA9306_VSSOP-8_2.3x3.1mm_P0.5mm",
+        "TI PCA9306 DCU VSSOP-8. Land from datasheet DCU0008A example board layout: "
+        "pads 0.85x0.30 mm, pitch 0.5 mm, row span 3.1 mm. Package selected because the "
+        "NiSense request did not name a package; DCU is the 8-pin VSSOP option.",
+        "TI PCA9306 VSSOP-8 I2C level translator",
+        (1.15, 1.55),
+        rows,
+    )
+
+    # ADS1115 DGS0010A: pads 1.45 x 0.30, pitch 0.5, row span 4.4.
+    rows = dual_row(5, 0.5, 2.20, -1.0, 1.45, 0.30)
+    make_simple(
+        "KiCADLib_Analog",
+        "TI_ADS1115_VSSOP-10_3x3mm_P0.5mm",
+        "TI ADS1115IDGSR VSSOP-10 DGS. Land from datasheet DGS0010A example board layout: "
+        "pads 1.45x0.30 mm, pitch 0.5 mm, row span 4.4 mm.",
+        "TI ADS1115 VSSOP-10 ADC",
+        (1.5, 1.5),
+        rows,
+    )
+
+    # ADS1115 RUG0010A. Side pads 0.55 x 0.25, pitch 0.5, span 1.35.
+    # End pads 0.30 x 0.60. Vertical outer span 1.8, four side pads.
+    rows = [
+        ("1", -0.675, -0.75, 0.55, 0.25),
+        ("2", -0.675, -0.25, 0.55, 0.25),
+        ("3", -0.675, 0.25, 0.55, 0.25),
+        ("4", -0.675, 0.75, 0.55, 0.25),
+        ("5", 0.0, 0.90, 0.30, 0.60),
+        ("6", 0.675, 0.75, 0.55, 0.25),
+        ("7", 0.675, 0.25, 0.55, 0.25),
+        ("8", 0.675, -0.25, 0.55, 0.25),
+        ("9", 0.675, -0.75, 0.55, 0.25),
+        ("10", 0.0, -0.90, 0.30, 0.60),
+    ]
+    make_simple(
+        "KiCADLib_Analog",
+        "TI_ADS1115_X2QFN-10_1.5x2mm",
+        "TI ADS1115IRUGR X2QFN-10 RUG 1.5x2.0 mm, height 0.4 mm max. Land from datasheet "
+        "RUG0010A example board layout: side pads 0.55x0.25 mm, pitch 0.5 mm, row span 1.35 mm, "
+        "end pads 0.30x0.60 mm, pin 10 at the top and pin 5 at the bottom.",
+        "TI ADS1115 X2QFN-10 ADC",
+        (0.75, 1.0),
+        rows,
+    )
+
+    # LMP91000 NHL0014B recommended land: 14 pads, pitch 0.5, pad 0.60 x 0.25, EP 2.6 x 2.6.
+    rows = []
+    for i in range(7):
+        rows.append((str(i + 1), -1.90, -1.5 + i * 0.5, 0.60, 0.25))
+    for i in range(7):
+        rows.append((str(14 - i), 1.90, -1.5 + i * 0.5, 0.60, 0.25))
+    extra = [pad("15", 0, 0, 2.6, 2.6, layers='"F.Cu" "F.Mask"')]
+    make_simple(
+        "KiCADLib_Analog",
+        "TI_LMP91000_WSON-14_4x4mm_P0.5mm_EP2.6x2.6mm",
+        "TI LMP91000 WSON-14 NHL 4x4 mm. Recommended land from datasheet NHL0014B: "
+        "pitch 0.5 mm, pads 0.60x0.25 mm, exposed pad 2.6x2.6 mm connected to AGND.",
+        "TI LMP91000 WSON-14 potentiostat",
+        (2.0, 2.0),
+        rows,
+        extra,
+    )
+
+    # SOT-23-5 JEDEC MO-178 land used by TL331 and LMV321 DBV (2.90 x 1.60 body).
+    # DBV0005A example board layout: pads 1.1 x 0.8 mm, pitch 0.95 mm, row span 2.6 mm.
+    sot = [
+        ("1", -1.3, -0.95, 1.1, 0.8),
+        ("2", -1.3, 0.0, 1.1, 0.8),
+        ("3", -1.3, 0.95, 1.1, 0.8),
+        ("4", 1.3, 0.95, 1.1, 0.8),
+        ("5", 1.3, -0.95, 1.1, 0.8),
+    ]
+    for name, descr, tags in (
+        (
+            "TI_TL331_SOT-23-5",
+            "TI TL331 DBV SOT-23-5. Land from datasheet DBV0005A example board layout: "
+            "pads 1.1x0.8 mm, pitch 0.95 mm, row span 2.6 mm. Pin 1 is IN- at top-left.",
+            "TI TL331 SOT-23-5 comparator",
+        ),
+        (
+            "TI_LMV321_SOT-23-5",
+            "TI LMV321 DBV SOT-23-5. Land from datasheet DBV0005A example board layout: "
+            "pads 1.1x0.8 mm, pitch 0.95 mm, row span 2.6 mm. Pin 1 is 1IN+ at top-left.",
+            "TI LMV321 SOT-23-5 op-amp",
+        ),
+    ):
+        make_simple("KiCADLib_Analog", name, descr, tags, (1.45, 0.8), sot)
+
+    def tqfp(n_side, body, pitch, pad_l, pad_w, span):
+        rows = []
+        n = 0
+        y0 = -((n_side - 1) * pitch) / 2
+        for i in range(n_side):
+            n += 1
+            rows.append((str(n), -span, y0 + i * pitch, pad_l, pad_w))
+        x0 = -((n_side - 1) * pitch) / 2
+        for i in range(n_side):
+            n += 1
+            rows.append((str(n), x0 + i * pitch, span, pad_w, pad_l))
+        for i in range(n_side):
+            n += 1
+            rows.append((str(n), span, -y0 - i * pitch, pad_l, pad_w))
+        for i in range(n_side):
+            n += 1
+            rows.append((str(n), -x0 - i * pitch, -span, pad_w, pad_l))
+        return rows
+
+    make_simple(
+        "KiCADLib_Sensors",
+        "TI_ADS1298R_TQFP-64_10x10mm_P0.5mm",
+        "TI ADS1298R PAG TQFP-64 10x10 mm, pitch 0.5 mm, pin 1 top-left. "
+        "PAG mechanical data MTQF006A: body 10 mm, lead span 11.80-12.20 mm, height 1.20 mm max. "
+        "Land pad centres and 1.475x0.30 mm pads match the KiCad IPC TQFP-64_10x10mm_P0.5mm land. "
+        "PAG pins 17 and 18 are TESTP_PACE_OUT1 and TESTN_PACE_OUT2.",
+        "TI ADS1298R TQFP-64 ECG AFE",
+        (5.0, 5.0),
+        tqfp(16, 10.0, 0.5, 1.475, 0.30, 5.6625),
+    )
+    make_simple(
+        "KiCADLib_Sensors",
+        "TI_ADS1292R_TQFP-32_5x5mm_P0.5mm",
+        "TI ADS1292R PBS TQFP-32 5x5 mm, pitch 0.5 mm, pin 1 top-left on the PBS top view. "
+        "The datasheet gives the 5x5 mm JEDEC body and does not print a land drawing. "
+        "Land pad centres and 1.475x0.30 mm pads match the KiCad IPC TQFP-32_5x5mm_P0.5mm land.",
+        "TI ADS1292R TQFP-32 ECG AFE",
+        (2.5, 2.5),
+        tqfp(8, 5.0, 0.5, 1.475, 0.30, 3.1625),
+    )
+
+
+def sym_pin(name, number, etype, x, y, rot):
+    return (
+        "\t\t\t(pin %s line\n"
+        "\t\t\t\t(at %s %s %s)\n"
+        "\t\t\t\t(length 2.54)\n"
+        '\t\t\t\t(name "%s"\n'
+        "\t\t\t\t\t(effects (font (size 1.27 1.27)))\n"
+        "\t\t\t\t)\n"
+        '\t\t\t\t(number "%s"\n'
+        "\t\t\t\t\t(effects (font (size 1.27 1.27)))\n"
+        "\t\t\t\t)\n"
+        "\t\t\t)\n" % (etype, rnd(x), rnd(y), rot, name, number)
+    )
+
+
+def symbol(name, value, footprint, datasheet, descr, mfr, mpn, pins, width, height):
+    """pins: list of (name, number, etype, side) side in left/right/top/bottom."""
+    left = [p for p in pins if p[3] == "left"]
+    right = [p for p in pins if p[3] == "right"]
+    top = [p for p in pins if p[3] == "top"]
+    bot = [p for p in pins if p[3] == "bottom"]
+    need_h = max(len(left), len(right), 2) * 2.54 + 5.08
+    need_w = max(len(top), len(bot), 2) * 2.54 + 10.16
+    height = max(height, need_h)
+    width = max(width, need_w)
+    hw = width / 2
+    hh = height / 2
+    body = (
+        "\t\t(symbol \"%s_0_1\"\n"
+        "\t\t\t(rectangle\n"
+        "\t\t\t\t(start %s %s)\n"
+        "\t\t\t\t(end %s %s)\n"
+        "\t\t\t\t(stroke (width 0.254) (type default))\n"
+        "\t\t\t\t(fill (type background))\n"
+        "\t\t\t)\n"
+        "\t\t)\n" % (name, rnd(-hw), rnd(hh), rnd(hw), rnd(-hh))
+    )
+    pin_s = ['\t\t(symbol "%s_1_1"\n' % name]
+    def place(group, side):
+        n = len(group)
+        for i, (pname, num, etype, _) in enumerate(group):
+            if side == "left":
+                y = hh - 2.54 - i * 2.54
+                pin_s.append(sym_pin(pname, num, etype, -hw - 2.54, y, 0))
+            elif side == "right":
+                y = hh - 2.54 - i * 2.54
+                pin_s.append(sym_pin(pname, num, etype, hw + 2.54, y, 180))
+            elif side == "top":
+                x = -((n - 1) * 2.54) / 2 + i * 2.54
+                pin_s.append(sym_pin(pname, num, etype, x, hh + 2.54, 270))
+            else:
+                x = -((n - 1) * 2.54) / 2 + i * 2.54
+                pin_s.append(sym_pin(pname, num, etype, x, -hh - 2.54, 90))
+    place(left, "left")
+    place(right, "right")
+    place(top, "top")
+    place(bot, "bottom")
+    pin_s.append("\t\t)\n")
+    fields = [
+        ("Reference", "U", 0, hh + 5.08, False),
+        ("Value", value, 0, -(hh + 5.08), False),
+        ("Footprint", footprint, 0, 0, True),
+        ("Datasheet", datasheet, 0, 0, True),
+        ("Description", descr, 0, 0, True),
+        ("Manufacturer", mfr, 0, 0, True),
+        ("MPN", mpn, 0, 0, True),
+        ("Supplier_PN", "", 0, 0, True),
+        ("DNP", "No", 0, 0, True),
+        ("Variant", "Common", 0, 0, True),
+    ]
+    out = ['\t(symbol "%s"\n' % name]
+    out.append("\t\t(pin_names (offset 1.016))\n")
+    out.append("\t\t(exclude_from_sim no)\n")
+    out.append("\t\t(in_bom yes)\n")
+    out.append("\t\t(on_board yes)\n")
+    for fname, fval, x, y, hide in fields:
+        out.append('\t\t(property "%s" "%s"\n' % (fname, fval.replace('"', "'")))
+        out.append("\t\t\t(at %s %s 0)\n" % (rnd(x), rnd(y)))
+        if hide:
+            out.append("\t\t\t(hide yes)\n")
+        out.append("\t\t\t(effects (font (size 1.27 1.27)))\n")
+        out.append("\t\t)\n")
+    out.append(body)
+    out.append("".join(pin_s))
+    out.append("\t\t(embedded_fonts no)\n")
+    out.append("\t)\n")
+    return "".join(out)
+
+
+def append_symbols(libname, blocks):
+    path = os.path.join(ROOT, "symbols", libname)
+    text = open(path, encoding="utf-8").read()
+    for block in blocks:
+        m = re.search(r'\(symbol "([^"]+)"', block)
+        name = m.group(1)
+        if re.search(r'\(symbol "%s"' % re.escape(name), text):
+            raise SystemExit("symbol already present: %s" % name)
+    if not text.rstrip().endswith(")"):
+        raise SystemExit("unexpected library ending: %s" % libname)
+    text = text.rstrip()
+    text = text[:-1] + "".join(blocks) + ")\n"
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+
+
+def P(name, num, etype, side):
+    return (name, str(num), etype, side)
+
+
+def build_symbols():
+    an54_pins_left = [
+        (1, "GND"), (2, "GND"), (3, "nRESET"), (4, "P0.07"), (5, "SWCLK"), (6, "P0.05"),
+        (7, "SWDIO"), (8, "P0.06"), (9, "P0.04"), (10, "P0.03"), (11, "P0.01"), (12, "P0.00"),
+        (13, "D-"), (14, "GND"), (15, "D+"), (16, "P0.02"), (17, "P3.04"), (18, "P3.12"),
+        (19, "P3.11"), (20, "P3.03"), (21, "P3.02"), (22, "P3.01"), (23, "P3.00"), (24, "P3.10"),
+        (25, "GND"), (26, "P3.08"), (27, "VBUS_NRF"), (28, "P3.07"), (29, "GND"), (30, "P3.06"),
+        (31, "P3.05"), (32, "P3.09"),
+    ]
+    an54_right = [
+        (33, "P1.00/AIN0"), (34, "P1.31/AIN1"), (35, "P1.30/AIN2"), (36, "P1.01/NFC1"),
+        (37, "P1.29/AIN3"), (38, "P1.06/ASI[0]/AIN4"), (39, "P1.02/NFC2"), (40, "P1.04/AIN6"),
+        (41, "P1.03/AIN7"), (42, "P2.05/QSPI.CSN"), (43, "P2.10"), (44, "P2.09"), (45, "P2.08"),
+        (46, "P2.07"), (47, "P2.06"), (48, "P2.04/QSPI.D1"), (49, "P2.03/QSPI.D2"),
+        (50, "P2.02/QSPI.D0"), (51, "P2.01/QSPI.SCK"), (52, "P2.00/QSPI.D3"), (53, "GND"),
+        (54, "P1.05/ASO[0]/AIN5"), (55, "P1.07/EXTREF"), (56, "P1.08/ASO[1]"),
+        (57, "P1.09/ASI[1]"), (58, "P1.28"), (59, "P1.27"), (60, "P1.25/ASO[3]"),
+        (61, "P1.24"), (62, "P1.26/ASI[3]"), (63, "P1.21/RADIO[6]/XL2"), (64, "P1.23"),
+        (65, "P1.20/RADIO[5]/XL1"), (66, "P1.19/RADIO[4]"), (67, "P1.22"),
+        (68, "P1.18/RADIO[3]"), (69, "GND"), (70, "P1.10"), (71, "VDD_NRF"),
+        (72, "P1.17/RADIO[2]"), (73, "P1.16/ASI[2]/RADIO[1]"), (74, "P1.15/ASO[2]/RADIO[0]"),
+        (75, "P1.14"), (76, "P1.11"), (77, "P1.12"), (78, "P1.13"), (79, "P0.09"), (80, "P0.08"),
+    ]
+    pins = []
+    for num, name in an54_pins_left:
+        et = "power_in" if name in ("GND", "VBUS_NRF") and num in (1, 27) else (
+            "passive" if name == "GND" else ("input" if name in ("nRESET", "SWCLK") else "bidirectional")
+        )
+        if name in ("D-", "D+"):
+            et = "bidirectional"
+        pins.append(P(name, num, et, "left"))
+    for num, name in an54_right:
+        et = "power_in" if name == "VDD_NRF" else ("passive" if name == "GND" else "bidirectional")
+        pins.append(P(name, num, et, "right"))
+    for num in range(81, 94):
+        pins.append(P("GND", num, "passive", "bottom"))
+    # height must fit the longer side: left has 32 pins
+    append_symbols(
+        "KiCADLib_MCU_RF.kicad_sym",
+        [
+            symbol(
+                "AN54LM-20A",
+                "AN54LM-20A",
+                "KiCADLib_Modules:Raytac_AN54LM-20A_9.9x13.3mm",
+                "https://www.raytac.com/download/index.php?index_id=99",
+                "Raytac AN54LM-20A Bluetooth LE module with Nordic nRF54LM20A, chip antenna, 93 pads. Pin names from specification Ver 0.7 section 2.5.",
+                "Raytac",
+                "AN54LM-20A",
+                pins,
+                30.48,
+                86.36,
+            )
+        ],
+    )
+
+    an7 = [
+        P("GND", 1, "power_in", "top"),
+        P("GND", 2, "passive", "top"),
+        P("VBAT", 3, "power_in", "top"),
+        P("GND", 4, "passive", "bottom"),
+        P("GND", 5, "passive", "bottom"),
+        P("GND", 6, "passive", "bottom"),
+        P("GND", 7, "passive", "bottom"),
+        P("GND", 8, "passive", "bottom"),
+        P("BUCKEN", 9, "input", "left"),
+        P("GND", 10, "passive", "bottom"),
+        P("GND", 11, "passive", "bottom"),
+        P("QSPI_CLK/SPI_CLK", 12, "input", "left"),
+        P("QSPI_SS/SPI_SS", 13, "input", "left"),
+        P("QSPI_DATD0/SPI_MOSI", 14, "bidirectional", "left"),
+        P("QSPI_DATD1/SPI_MISO", 15, "bidirectional", "right"),
+        P("QSPI_DATD2", 16, "bidirectional", "right"),
+        P("QSPI_DATD3", 17, "bidirectional", "right"),
+        P("COEX_STATUS0", 18, "bidirectional", "right"),
+        P("COEX_REQ", 19, "input", "left"),
+        P("COEX_GRANT", 20, "output", "right"),
+        P("SW_CTRL1", 21, "output", "right"),
+        P("HOST_IRQ", 22, "output", "right"),
+        P("VDDIO", 23, "power_in", "top"),
+        P("GND", 24, "passive", "bottom"),
+        P("GND", 25, "passive", "bottom"),
+        P("GND", 26, "passive", "bottom"),
+        P("GND", 27, "passive", "bottom"),
+        P("GND", 28, "passive", "bottom"),
+        P("GND", 29, "passive", "bottom"),
+        P("GND", 30, "passive", "bottom"),
+        P("GND", 31, "passive", "bottom"),
+    ]
+    append_symbols(
+        "KiCADLib_MCU_RF.kicad_sym",
+        [
+            symbol(
+                "AN7002Q",
+                "AN7002Q",
+                "KiCADLib_Modules:Raytac_AN7002Q_10.8x17.1mm",
+                "https://www.raytac.com/download/index.php?index_id=79",
+                "Raytac AN7002Q Nordic nRF7002 dual-band Wi-Fi 6 module, chip antenna, 10.8x17.1x2.1 mm, 31 pads. QSPI/SPI and 3/4-wire coexistence pins from specification Ver 1.2 section 2.6 and the pin-indication drawing.",
+                "Raytac",
+                "AN7002Q",
+                an7,
+                35.56,
+                30.48,
+            )
+        ],
+    )
+
+    append_symbols(
+        "KiCADLib_Sensors.kicad_sym",
+        [
+            symbol(
+                "LIS2DW12", "LIS2DW12",
+                "KiCADLib_Sensors:ST_LIS2DW12_LGA-12_2x2mm_P0.5mm",
+                "https://www.st.com/resource/en/datasheet/lis2dw12.pdf",
+                "ST LIS2DW12 3-axis accelerometer, LGA-12 2x2 mm. Pins from datasheet table 1.",
+                "STMicroelectronics", "LIS2DW12",
+                [
+                    P("VDD", 9, "power_in", "top"), P("VDD_IO", 10, "power_in", "top"),
+                    P("SCL/SPC", 1, "input", "left"), P("~{CS}", 2, "input", "left"),
+                    P("SDA/SDI/SDO", 4, "bidirectional", "left"),
+                    P("SDO/SA0", 3, "bidirectional", "right"),
+                    P("INT1", 12, "output", "right"), P("INT2", 11, "output", "right"),
+                    P("NC", 5, "no_connect", "right"),
+                    P("GND", 6, "power_in", "bottom"), P("GND", 8, "passive", "bottom"),
+                    P("RES", 7, "passive", "bottom"),
+                ],
+                20.32, 15.24,
+            ),
+            symbol(
+                "LPS22HH", "LPS22HH",
+                "KiCADLib_Sensors:ST_LPS22HH_HLGA-10_2x2mm_P0.5mm",
+                "https://www.st.com/resource/en/datasheet/lps22hh.pdf",
+                "ST LPS22HH pressure sensor, HLGA-10L. Pins from datasheet table 2.",
+                "STMicroelectronics", "LPS22HHTR",
+                [
+                    P("VDD", 10, "power_in", "top"), P("Vdd_IO", 1, "power_in", "top"),
+                    P("SCL/SPC", 2, "input", "left"), P("~{CS}", 6, "input", "left"),
+                    P("SDA/SDI/SDO", 4, "bidirectional", "left"),
+                    P("SDO/SA0", 5, "bidirectional", "right"),
+                    P("INT_DRDY", 7, "output", "right"),
+                    P("GND", 8, "power_in", "bottom"), P("GND", 9, "passive", "bottom"),
+                    P("Reserved", 3, "passive", "bottom"),
+                ],
+                20.32, 15.24,
+            ),
+            symbol(
+                "HDC2080", "HDC2080",
+                "KiCADLib_Sensors:TI_HDC2080_WSON-6_3x3mm_P0.95mm_EP1.5x2.4mm",
+                "https://www.ti.com/lit/ds/symlink/hdc2080.pdf",
+                "TI HDC2080 humidity and temperature sensor, WSON-6 DMB. DAP pin 7 must not be connected to GND (datasheet section 11.2).",
+                "Texas Instruments", "HDC2080DMBR",
+                [
+                    P("VDD", 5, "power_in", "top"),
+                    P("SCL", 6, "input", "left"), P("ADDR", 3, "input", "left"),
+                    P("SDA", 1, "bidirectional", "right"), P("DRDY/INT", 4, "output", "right"),
+                    P("GND", 2, "power_in", "bottom"), P("DAP", 7, "passive", "bottom"),
+                ],
+                15.24, 10.16,
+            ),
+            symbol(
+                "MLX90632", "MLX90632",
+                "KiCADLib_Sensors:Melexis_MLX90632_SFN_3x3mm_P0.5mm",
+                "https://www.melexis.com/en/documents/documentation/datasheets/datasheet-mlx90632",
+                "Melexis MLX90632 FIR temperature sensor, SFN 3x3 mm, FoV 50 deg. Pins from datasheet table 5.",
+                "Melexis", "MLX90632SLD-BCB-000-RE",
+                [
+                    P("VDD", 2, "power_in", "top"),
+                    P("SCL", 4, "input", "left"), P("ADDR", 5, "input", "left"),
+                    P("SDA", 1, "bidirectional", "right"),
+                    P("GND", 3, "power_in", "bottom"),
+                ],
+                15.24, 10.16,
+            ),
+            symbol(
+                "ADS1298R", "ADS1298R",
+                "KiCADLib_Sensors:TI_ADS1298R_TQFP-64_10x10mm_P0.5mm",
+                "https://www.ti.com/lit/ds/symlink/ads1298.pdf",
+                "TI ADS1298R 8-channel ECG AFE, PAG TQFP-64. Pin names from the PAG pin-function table. RESP_MODP/RESP_MODN are NFBGA balls 4G/4F and are not separate PAG pins.",
+                "Texas Instruments", "ADS1298RIPAG",
+                ads1298_pins(),
+                30.48, 45.72,
+            ),
+            symbol(
+                "ADS1292R", "ADS1292R",
+                "KiCADLib_Sensors:TI_ADS1292R_TQFP-32_5x5mm_P0.5mm",
+                "https://www.ti.com/lit/ds/symlink/ads1292r.pdf",
+                "TI ADS1292R 2-channel ECG/respiration AFE, PBS TQFP-32. Pins from the PBS pin-function table.",
+                "Texas Instruments", "ADS1292RIPBS",
+                ads1292_pins(),
+                25.4, 30.48,
+            ),
+        ],
+    )
+
+    append_symbols(
+        "KiCADLib_Analog.kicad_sym",
+        [
+            symbol(
+                "PCA9306", "PCA9306",
+                "KiCADLib_Analog:TI_PCA9306_VSSOP-8_2.3x3.1mm_P0.5mm",
+                "https://www.ti.com/lit/ds/symlink/pca9306.pdf",
+                "TI PCA9306 dual bidirectional I2C voltage translator, DCU VSSOP-8. Pins from table 5-1.",
+                "Texas Instruments", "PCA9306DCUR",
+                [
+                    P("VREF1", 2, "power_in", "top"), P("VREF2", 7, "power_in", "top"),
+                    P("EN", 8, "input", "left"),
+                    P("SCL1", 3, "bidirectional", "left"), P("SDA1", 4, "bidirectional", "left"),
+                    P("SCL2", 6, "bidirectional", "right"), P("SDA2", 5, "bidirectional", "right"),
+                    P("GND", 1, "power_in", "bottom"),
+                ],
+                17.78, 12.7,
+            ),
+            symbol(
+                "ADS1115IDGSR", "ADS1115IDGSR",
+                "KiCADLib_Analog:TI_ADS1115_VSSOP-10_3x3mm_P0.5mm",
+                "https://www.ti.com/lit/ds/symlink/ads1115.pdf",
+                "TI ADS1115 16-bit I2C ADC, DGS VSSOP-10. Pins from table 4-1.",
+                "Texas Instruments", "ADS1115IDGSR",
+                ads1115_pins(), 17.78, 15.24,
+            ),
+            symbol(
+                "ADS1115IRUGR", "ADS1115IRUGR",
+                "KiCADLib_Analog:TI_ADS1115_X2QFN-10_1.5x2mm",
+                "https://www.ti.com/lit/ds/symlink/ads1115.pdf",
+                "TI ADS1115 16-bit I2C ADC, RUG X2QFN-10. Pin numbers match the DGS package.",
+                "Texas Instruments", "ADS1115IRUGR",
+                ads1115_pins(), 17.78, 15.24,
+            ),
+            symbol(
+                "LMP91000", "LMP91000",
+                "KiCADLib_Analog:TI_LMP91000_WSON-14_4x4mm_P0.5mm_EP2.6x2.6mm",
+                "https://www.ti.com/lit/ds/symlink/lmp91000.pdf",
+                "TI LMP91000 potentiostat AFE, WSON-14. DAP connected to AGND.",
+                "Texas Instruments", "LMP91000SDX/NOPB",
+                [
+                    P("VDD", 6, "power_in", "top"),
+                    P("~{MENB}", 2, "input", "left"), P("SCL", 3, "input", "left"),
+                    P("SDA", 4, "bidirectional", "left"), P("VREF", 11, "input", "left"),
+                    P("WE", 12, "output", "right"), P("RE", 13, "input", "right"),
+                    P("CE", 14, "output", "right"), P("VOUT", 8, "output", "right"),
+                    P("C1", 10, "passive", "right"), P("C2", 9, "passive", "right"),
+                    P("NC", 5, "no_connect", "right"),
+                    P("DGND", 1, "power_in", "bottom"), P("AGND", 7, "passive", "bottom"),
+                    P("AGND", 15, "passive", "bottom"),
+                ],
+                20.32, 17.78,
+            ),
+            symbol(
+                "TL331", "TL331",
+                "KiCADLib_Analog:TI_TL331_SOT-23-5",
+                "https://www.ti.com/lit/ds/symlink/tl331.pdf",
+                "TI TL331 comparator, DBV SOT-23-5. Inputs are reversed versus the common comparator pinout: pin 1 IN-, pin 3 IN+.",
+                "Texas Instruments", "TL331IDBVR",
+                [
+                    P("VCC", 5, "power_in", "top"),
+                    P("IN-", 1, "input", "left"), P("IN+", 3, "input", "left"),
+                    P("OUT", 4, "open_collector", "right"),
+                    P("GND", 2, "power_in", "bottom"),
+                ],
+                12.7, 10.16,
+            ),
+            symbol(
+                "LMV321", "LMV321",
+                "KiCADLib_Analog:TI_LMV321_SOT-23-5",
+                "https://www.ti.com/lit/ds/symlink/lmv321.pdf",
+                "TI LMV321 rail-to-rail op-amp, DBV SOT-23-5. Pins from table 5-2.",
+                "Texas Instruments", "LMV321IDBVR",
+                [
+                    P("VCC+", 5, "power_in", "top"),
+                    P("1IN+", 1, "input", "left"), P("1IN-", 3, "input", "left"),
+                    P("OUT", 4, "output", "right"),
+                    P("GND", 2, "power_in", "bottom"),
+                ],
+                12.7, 10.16,
+            ),
+        ],
+    )
+
+    append_symbols(
+        "KiCADLib_Opto_Audio.kicad_sym",
+        [
+            symbol(
+                "IM69D130", "IM69D130",
+                "KiCADLib_Opto_Audio:Infineon_IM69D130_3.0x4.0mm",
+                "https://www.infineon.com/dgdl/Infineon-IM69D130-DataSheet-v01_00-EN.pdf",
+                "Infineon IM69D130 PDM MEMS microphone. Pins from datasheet table 7.",
+                "Infineon", "IM69D130",
+                [
+                    P("VDD", 2, "power_in", "top"),
+                    P("CLOCK", 3, "input", "left"), P("SELECT", 4, "input", "left"),
+                    P("DATA", 1, "output", "right"),
+                    P("GND", 5, "power_in", "bottom"),
+                ],
+                15.24, 10.16,
+            )
+        ],
+    )
+
+
+def ads1115_pins():
+    return [
+        P("VDD", 8, "power_in", "top"),
+        P("SCL", 10, "input", "left"), P("ADDR", 1, "input", "left"),
+        P("AIN0", 4, "input", "left"), P("AIN1", 5, "input", "left"),
+        P("AIN2", 6, "input", "left"), P("AIN3", 7, "input", "left"),
+        P("SDA", 9, "bidirectional", "right"), P("ALERT/RDY", 2, "output", "right"),
+        P("GND", 3, "power_in", "bottom"),
+    ]
+
+
+def ads1298_pins():
+    names = {
+        1: "IN8N", 2: "IN8P", 3: "IN7N", 4: "IN7P", 5: "IN6N", 6: "IN6P", 7: "IN5N", 8: "IN5P",
+        9: "IN4N", 10: "IN4P", 11: "IN3N", 12: "IN3P", 13: "IN2N", 14: "IN2P", 15: "IN1N", 16: "IN1P",
+        17: "TESTP_PACE_OUT1", 18: "TESTN_PACE_OUT2", 19: "AVDD", 20: "AVSS", 21: "AVDD", 22: "AVDD",
+        23: "AVSS", 24: "VREFP", 25: "VREFN", 26: "VCAP4", 27: "NC", 28: "VCAP1", 29: "NC", 30: "VCAP2",
+        31: "RESV1", 32: "AVSS", 33: "DGND", 34: "DIN", 35: "~{PWDN}", 36: "~{RESET}", 37: "CLK",
+        38: "START", 39: "~{CS}", 40: "SCLK", 41: "DAISY_IN", 42: "GPIO1", 43: "DOUT", 44: "GPIO2",
+        45: "GPIO3", 46: "GPIO4", 47: "~{DRDY}", 48: "DVDD", 49: "DGND", 50: "DVDD", 51: "DGND",
+        52: "CLKSEL", 53: "AVSS1", 54: "AVDD1", 55: "VCAP3", 56: "AVDD", 57: "AVSS", 58: "AVSS",
+        59: "AVDD", 60: "RLDREF", 61: "RLDINV", 62: "RLDIN", 63: "RLDOUT", 64: "WCT",
+    }
+    pins = []
+    power_done = set()
+    for n, name in names.items():
+        if name in ("AVDD", "AVDD1", "DVDD", "VREFP"):
+            side = "top"
+            et = "power_in" if name not in power_done else "passive"
+            power_done.add(name)
+        elif name in ("AVSS", "AVSS1", "DGND", "VREFN"):
+            side = "bottom"
+            et = "power_in" if name not in power_done else "passive"
+            power_done.add(name)
+        elif name in ("DOUT", "TESTP_PACE_OUT1", "TESTN_PACE_OUT2", "RLDOUT", "WCT", "~{DRDY}"):
+            side, et = "right", "output"
+        elif name.startswith("IN") or name in ("DIN", "SCLK", "CLK", "START", "DAISY_IN", "CLKSEL", "RLDREF", "RLDIN", "RESV1", "~{PWDN}", "~{RESET}", "~{CS}"):
+            side, et = "left", "input"
+        elif name == "NC":
+            side, et = "right", "no_connect"
+        else:
+            side, et = "right", "bidirectional"
+        pins.append(P(name, n, et, side))
+    return pins
+
+
+def ads1292_pins():
+    names = {
+        1: "PGA1N", 2: "PGA1P", 3: "IN1N", 4: "IN1P", 5: "IN2N", 6: "IN2P", 7: "PGA2N", 8: "PGA2P",
+        9: "VREFP", 10: "VREFN", 11: "VCAP1", 12: "AVDD", 13: "AVSS", 14: "CLKSEL", 15: "~{PWDN/RESET}",
+        16: "START", 17: "CLK", 18: "~{CS}", 19: "DIN", 20: "SCLK", 21: "DOUT", 22: "~{DRDY}",
+        23: "DVDD", 24: "DGND", 25: "GPIO2/RCLK2", 26: "GPIO1/RCLK1", 27: "VCAP2", 28: "RLDINV",
+        29: "RLDIN/RLDREF", 30: "RLDOUT", 31: "RESP_MODP/IN3P", 32: "RESP_MODN/IN3N",
+    }
+    pins = []
+    seen = set()
+    for n, name in names.items():
+        if name in ("AVDD", "DVDD", "VREFP"):
+            side = "top"
+            et = "power_in" if name not in seen else "passive"
+            seen.add(name)
+        elif name in ("AVSS", "DGND", "VREFN"):
+            side = "bottom"
+            et = "power_in" if name not in seen else "passive"
+            seen.add(name)
+        elif name in ("DOUT", "RLDOUT", "~{DRDY}", "PGA1N", "PGA1P", "PGA2N", "PGA2P", "RESP_MODP/IN3P", "RESP_MODN/IN3N"):
+            side, et = "right", "output" if name not in ("RESP_MODP/IN3P", "RESP_MODN/IN3N") else "bidirectional"
+        elif name.startswith("GPIO"):
+            side, et = "right", "bidirectional"
+        else:
+            side, et = "left", "input"
+        pins.append(P(name, n, et, side))
+    return pins
+
+
+def copy_steps():
+    dst_dir = os.path.join(ROOT, "3dmodels", "KiCADLib_Modules.3dshapes")
+    os.makedirs(dst_dir, exist_ok=True)
+    shutil.copy2(AN54_STEP, os.path.join(dst_dir, "Raytac_AN54LM-20A_9.9x13.3mm.step"))
+    shutil.copy2(AN7002_STEP, os.path.join(dst_dir, "Raytac_AN7002Q_10.8x17.1mm.step"))
+
+
+def main():
+    raytac_footprints()
+    ic_footprints()
+    build_symbols()
+    copy_steps()
+    print("rev-c symbols and footprints written")
+
+
+if __name__ == "__main__":
+    main()
