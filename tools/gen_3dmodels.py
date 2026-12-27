@@ -126,6 +126,17 @@ def add_battery_body(a):
     a.add(box(-4.0, -2.0, 4.0, 2.0, 0, 2.0), name='body', color=cq.Color(*C['beige']))
     a.add(box(-4.0, -2.0, -3.2, 2.0, 0.2, 2.0), name='latch', color=cq.Color(*C['black']))
 
+def add_km20_pack(a):
+    """KM-20 pouch + 2.50 mm 3-pin plug. Body 30 x 22 x 5 mm is PROVISIONAL."""
+    pouch = (0.18, 0.20, 0.24)
+    a.add(box(-15.0, -11.0, 15.0, 11.0, 0.0, 5.0), name='pouch', color=cq.Color(*pouch))
+    a.add(box(-14.2, -10.2, 14.2, 10.2, 5.0, 5.15), name='label', color=cq.Color(0.75, 0.76, 0.78))
+    a.add(box(-3.8, 11.0, 3.8, 16.2, 0.6, 3.8), name='plug', color=cq.Color(*C['beige']))
+    for i, x in enumerate((-2.5, 0.0, 2.5)):
+        a.add(box(x - 0.45, 15.4, x + 0.45, 16.15, 1.3, 2.5),
+              name='contact%d' % (i + 1), color=cq.Color(*C['gold']))
+    a.add(box(-3.4, 15.55, -2.7, 16.05, 2.6, 3.3), name='pin1', color=cq.Color(0.85, 0.15, 0.12))
+
 def add_magnetic_pogo_body(a):
     """Rev A J1: 2P magnetic pogo as four standing gold pins (2x2) in the silk box.
     Electrical tails on pads at x=±2, y=0. Pin grid 4.0 x 2.2 mm, centered, so the
@@ -148,22 +159,32 @@ def emit_step(a, lib, name):
     open(out, 'w', encoding='utf-8', newline='\n').write(txt)
     return out
 
-def hardcoded_models():
+def hardcoded_models(only=None):
     """Footprints live on the PCB; still write silk-sized STEPs for those names."""
     outs = []
+    def want(name):
+        return not only or name in only
     for name, n_pins, y_half in (
         ('FPC_1x06_P0.5mm_FPC05006-42203', 6, 2.9),
         ('FPC_1x10_P0.5mm_FPC05010-42201', 10, 3.9),
     ):
+        if not want(name):
+            continue
         a = cq.Assembly(name=name)
         add_fpc_body(a, n_pins, y_half)
         outs.append(emit_step(a, 'KiCADLib_Connectors', name))
-    a = cq.Assembly(name='CUI_CMT-0525-75-SMT_5x5mm')
-    add_cmt_body(a)
-    outs.append(emit_step(a, 'KiCADLib_Opto_Audio', 'CUI_CMT-0525-75-SMT_5x5mm'))
-    a = cq.Assembly(name='Battery_BT25001-003_1x03')
-    add_battery_body(a)
-    outs.append(emit_step(a, 'KiCADLib_Connectors', 'Battery_BT25001-003_1x03'))
+    if want('CUI_CMT-0525-75-SMT_5x5mm'):
+        a = cq.Assembly(name='CUI_CMT-0525-75-SMT_5x5mm')
+        add_cmt_body(a)
+        outs.append(emit_step(a, 'KiCADLib_Opto_Audio', 'CUI_CMT-0525-75-SMT_5x5mm'))
+    if want('Battery_BT25001-003_1x03'):
+        a = cq.Assembly(name='Battery_BT25001-003_1x03')
+        add_battery_body(a)
+        outs.append(emit_step(a, 'KiCADLib_Connectors', 'Battery_BT25001-003_1x03'))
+    if want('BatteryPack_KM-20'):
+        a = cq.Assembly(name='BatteryPack_KM-20')
+        add_km20_pack(a)
+        outs.append(emit_step(a, 'KiCADLib_Connectors', 'BatteryPack_KM-20'))
     return outs
 
 def build(name, path):
@@ -443,11 +464,11 @@ def main():
             if name in VENDOR_STEPS:
                 print('skip vendor STEP', name); continue
             if name not in HEIGHTS:
-                print('no height for', name); continue
+                if name != 'BatteryPack_KM-20':
+                    print('no height for', name)
+                continue
             print(build(name, os.path.join(ROOT, 'footprints', d, f))); n += 1
-    for p in hardcoded_models():
-        if only and os.path.basename(p)[:-len('.step')] not in only:
-            continue
+    for p in hardcoded_models(only or None):
         print(p); n += 1
     print('models:', n)
 

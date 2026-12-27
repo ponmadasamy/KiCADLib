@@ -22,7 +22,7 @@ KiCADLib/
 ├── footprints/                  # .pretty footprint libraries
 │   ├── KiCADLib_Modules.pretty      # RF modules, custom IC packages (WLP, UQFN)
 │   ├── KiCADLib_Sensors.pretty      # sensor packages (WLP, OESIP, LGA)
-│   ├── KiCADLib_Connectors.pretty   # connectors and electromechanical parts
+│   ├── KiCADLib_Connectors.pretty   # connectors, electromechanical parts, KM-20 pack
 │   └── KiCADLib_Opto_Audio.pretty   # LEDs, photodiodes, optical modules, buzzers
 ├── 3dmodels/                    # STEP models (KiCADLib_<lib>.3dshapes/...), generated
 ├── tools/gen_3dmodels.py        # CadQuery generator for the simplified STEP models
