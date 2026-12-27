@@ -157,7 +157,129 @@ def model(lib, name, rotate=(0, 0, 0), offset=(0, 0, 0)):
     )
 
 
-def write_fp(lib, name, descr, tags, pads, body, silk_extra="", model_rotate=(0, 0, 0), ref_y=None, pin1="tl", model_offset=(0, 0, 0)):
+def pad_keepout_boxes(pads, grow=0.10):
+    """Axis-aligned copper boxes used to keep silkscreen off pads."""
+    boxes = []
+    for ptxt in pads:
+        at = re.search(r"\(at ([-\d.]+) ([-\d.]+)", ptxt)
+        sz = re.search(r"\(size ([-\d.]+) ([-\d.]+)", ptxt)
+        if not at or not sz:
+            continue
+        x, y = float(at.group(1)), float(at.group(2))
+        if " custom" in ptxt:
+            cen = re.search(r"\(center ([-\d.]+) ([-\d.]+)\)", ptxt)
+            end = re.search(r"\(end ([-\d.]+) ([-\d.]+)\)", ptxt)
+            wid = re.search(r"\(width ([-\d.]+)\)", ptxt)
+            if cen and end and wid:
+                cx = x + float(cen.group(1))
+                cy = y + float(cen.group(2))
+                radius = ((float(end.group(1)) - float(cen.group(1))) ** 2 + (float(end.group(2)) - float(cen.group(2))) ** 2) ** 0.5
+                radius += float(wid.group(1)) / 2
+                boxes.append((cx - radius - grow, cy - radius - grow, cx + radius + grow, cy + radius + grow))
+                continue
+        w, h = float(sz.group(1)), float(sz.group(2))
+        boxes.append((x - w / 2 - grow, y - h / 2 - grow, x + w / 2 + grow, y + h / 2 + grow))
+    return boxes
+
+
+def _subtract_span(a, b, cuts):
+    segs = [(min(a, b), max(a, b))]
+    for c0, c1 in cuts:
+        nxt = []
+        for s0, s1 in segs:
+            if c1 <= s0 or c0 >= s1:
+                nxt.append((s0, s1))
+                continue
+            if c0 > s0:
+                nxt.append((s0, c0))
+            if c1 < s1:
+                nxt.append((c1, s1))
+        segs = nxt
+    if a <= b:
+        return segs
+    return [(s1, s0) for s0, s1 in segs]
+
+
+def silk_outline(hx, hy, pads):
+    """Body silk broken wherever a pad opening would cover the stroke."""
+    boxes = pad_keepout_boxes(pads)
+    x0, y0, x1, y1 = -hx - 0.11, -hy - 0.11, hx + 0.11, hy + 0.11
+    lines = []
+    for y, xa, xb in ((y0, x0, x1), (y1, x0, x1)):
+        cuts = [(b[0], b[2]) for b in boxes if b[1] <= y <= b[3]]
+        for a, b in _subtract_span(xa, xb, cuts):
+            if abs(b - a) >= 0.2:
+                lines.append(fp_line(a, y, b, y, "F.SilkS", 0.12))
+    for x, ya, yb in ((x0, y0, y1), (x1, y0, y1)):
+        cuts = [(b[1], b[3]) for b in boxes if b[0] <= x <= b[2]]
+        for a, b in _subtract_span(ya, yb, cuts):
+            if abs(b - a) >= 0.2:
+                lines.append(fp_line(x, a, x, b, "F.SilkS", 0.12))
+    return "".join(lines)
+
+
+def pin1_dot(hx, hy, pads, pin1):
+    boxes = pad_keepout_boxes(pads, grow=0.16)
+    cx = (hx + 0.35) if pin1 == "tr" else -(hx + 0.35)
+    cy = -hy - 0.15
+    for _ in range(12):
+        hit = any(b[0] <= cx <= b[2] and b[1] <= cy <= b[3] for b in boxes)
+        if not hit:
+            break
+        cy -= 0.15
+    return fp_circle(cx, cy, 0.08, "F.SilkS", 0.12)
+
+
+def keepout_zone(name, x0, y0, x1, y1, layers, block_copper):
+    layer_s = " ".join('"%s"' % layer for layer in layers)
+    rule = "not_allowed" if block_copper else "allowed"
+    return (
+        "\t(zone\n"
+        "\t\t(net 0)\n"
+        '\t\t(net_name "")\n'
+        "\t\t(layers %s)\n"
+        '\t\t(name "%s")\n'
+        "\t\t(hatch edge 0.5)\n"
+        "\t\t(connect_pads\n"
+        "\t\t\t(clearance 0)\n"
+        "\t\t)\n"
+        "\t\t(min_thickness 0.25)\n"
+        "\t\t(keepout\n"
+        "\t\t\t(tracks %s)\n"
+        "\t\t\t(vias %s)\n"
+        "\t\t\t(pads %s)\n"
+        "\t\t\t(copperpour not_allowed)\n"
+        "\t\t\t(footprints allowed)\n"
+        "\t\t)\n"
+        "\t\t(fill\n"
+        "\t\t\t(thermal_gap 0.5)\n"
+        "\t\t\t(thermal_bridge_width 0.5)\n"
+        "\t\t)\n"
+        "\t\t(polygon\n"
+        "\t\t\t(pts\n"
+        "\t\t\t\t(xy %s %s) (xy %s %s) (xy %s %s) (xy %s %s)\n"
+        "\t\t\t)\n"
+        "\t\t)\n"
+        "\t)\n"
+        % (
+            layer_s,
+            name,
+            rule,
+            rule,
+            rule,
+            rnd(x0),
+            rnd(y0),
+            rnd(x1),
+            rnd(y0),
+            rnd(x1),
+            rnd(y1),
+            rnd(x0),
+            rnd(y1),
+        )
+    )
+
+
+def write_fp(lib, name, descr, tags, pads, body, silk_extra="", model_rotate=(0, 0, 0), ref_y=None, pin1="tl", model_offset=(0, 0, 0), zones=""):
     hx, hy = body
     cy = hy + 0.6
     if ref_y is None:
@@ -204,17 +326,12 @@ def write_fp(lib, name, descr, tags, pads, body, silk_extra="", model_rotate=(0,
         out.append(fp_line(hx, -hy, -hx + c, -hy, "F.Fab", 0.1))
         out.append(fp_line(-hx + c, -hy, -hx, -hy + c, "F.Fab", 0.1))
     out.append(fp_text("${REFERENCE}", 0, 0, "F.Fab", 0.5 if min(hx, hy) < 1.6 else 0.8))
-    # silk outline, inset so it does not cover pads that sit on the edge
-    out.append(fp_line(-hx - 0.11, -hy - 0.11, hx + 0.11, -hy - 0.11, "F.SilkS", 0.12))
-    out.append(fp_line(hx + 0.11, -hy - 0.11, hx + 0.11, hy + 0.11, "F.SilkS", 0.12))
-    out.append(fp_line(hx + 0.11, hy + 0.11, -hx - 0.11, hy + 0.11, "F.SilkS", 0.12))
-    out.append(fp_line(-hx - 0.11, hy + 0.11, -hx - 0.11, -hy - 0.11, "F.SilkS", 0.12))
-    if pin1 == "tr":
-        out.append(fp_circle(hx + 0.35, -hy - 0.15, 0.08, "F.SilkS", 0.12))
-    else:
-        out.append(fp_circle(-hx - 0.35, -hy - 0.15, 0.08, "F.SilkS", 0.12))
+    # silk outline, broken so the stroke never covers a pad
+    out.append(silk_outline(hx, hy, pads))
+    out.append(pin1_dot(hx, hy, pads, pin1))
     out.append(silk_extra)
     out.extend(pads)
+    out.append(zones)
     out.append("\t(embedded_fonts no)\n")
     out.append(model(lib, name, model_rotate, model_offset))
     out.append(")\n")
@@ -261,6 +378,16 @@ def raytac_footprints():
     silk += fp_rect(-4.2, -6.65, 4.2, -6.65 + 3.3, "Cmts.User", 0.1)
     silk += fp_text("NO GROUND 8.4x3.3 / ANTENNA 9.9x3.3", 0, -5.0, "Cmts.User", 0.5)
     silk += fp_text("ANTENNA END", 0, -7.15, "F.SilkS", 0.6)
+    # Spec section 2.3: no metal or copper on the no-ground area, every layer.
+    zones = keepout_zone(
+        "AN54LM-20A no copper",
+        -4.2,
+        -6.65,
+        4.2,
+        -6.65 + 3.3,
+        ("*.Cu",),
+        True,
+    )
     write_fp(
         "KiCADLib_Modules",
         "Raytac_AN54LM-20A_9.9x13.3mm",
@@ -276,6 +403,7 @@ def raytac_footprints():
         model_rotate=(90, 0, 0),
         model_offset=(0, 0, 0.81),
         ref_y=-7.6,
+        zones=zones,
     )
 
     an7 = altium_pads(AN7002_PCBLIB, "AN7002Q", 0, 8.55)
@@ -302,6 +430,35 @@ def raytac_footprints():
     silk += box_from_bl(10.8 - 2.5 - 0.9, 1.6, 10.8 - 2.5, 2.7)
     silk += fp_text("NO GROUND / ANTENNA KEEP-OUT", 0, -6.4, "Cmts.User", 0.5)
     silk += fp_text("ANTENNA END", 0, -9.05, "F.SilkS", 0.6)
+    # Page 8: 8.0 x 4.45 No Ground Pad, plus two Top Layer No Ground Pad boxes.
+    # Section 2.3 forbids a ground pad in the no-ground area; copper pour is blocked, tracks stay allowed.
+    zones = keepout_zone(
+        "AN7002Q no ground pad",
+        -4.0,
+        -8.55,
+        4.0,
+        -8.55 + 4.45,
+        ("*.Cu",),
+        False,
+    )
+    zones += keepout_zone(
+        "AN7002Q top no ground left",
+        1.3 - 5.4,
+        -(2.9 - 8.55),
+        2.2 - 5.4,
+        -(1.8 - 8.55),
+        ("F.Cu",),
+        False,
+    )
+    zones += keepout_zone(
+        "AN7002Q top no ground right",
+        (10.8 - 2.5 - 0.9) - 5.4,
+        -(2.7 - 8.55),
+        (10.8 - 2.5) - 5.4,
+        -(1.6 - 8.55),
+        ("F.Cu",),
+        False,
+    )
     write_fp(
         "KiCADLib_Modules",
         "Raytac_AN7002Q_10.8x17.1mm",
@@ -317,6 +474,7 @@ def raytac_footprints():
         model_rotate=(90, 0, 0),
         model_offset=(0, 0, 0.81),
         ref_y=-9.5,
+        zones=zones,
     )
 
 
@@ -399,21 +557,28 @@ def ic_footprints():
         rows,
     )
 
-    # HDC2080 DMB0006A land: pads 0.6 x 0.4, pitch 0.95, row span 2.8, EP 1.5 x 2.4.
+    # HDC2080 DMB0006A land: pads 0.6 x 0.4, pitch 1.00, row span 2.8, EP 1.5 x 2.4.
+    # The 0.95 mm dimension locates the thermal vias, not the signal-pad pitch.
+    # Stencil page: two paste windows 1.38 x 1.06, centres 0.63 mm from the pad centreline.
     rows = [
-        ("1", -1.4, -0.95, 0.6, 0.4),
+        ("1", -1.4, -1.0, 0.6, 0.4),
         ("2", -1.4, 0.0, 0.6, 0.4),
-        ("3", -1.4, 0.95, 0.6, 0.4),
-        ("4", 1.4, 0.95, 0.6, 0.4),
+        ("3", -1.4, 1.0, 0.6, 0.4),
+        ("4", 1.4, 1.0, 0.6, 0.4),
         ("5", 1.4, 0.0, 0.6, 0.4),
-        ("6", 1.4, -0.95, 0.6, 0.4),
+        ("6", 1.4, -1.0, 0.6, 0.4),
     ]
-    extra = [pad("7", 0, 0, 1.5, 2.4, layers='"F.Cu" "F.Mask"')]
+    extra = [
+        pad("7", 0, 0, 1.5, 2.4, layers='"F.Cu" "F.Mask"'),
+        pad("7", 0, -0.63, 1.38, 1.06, layers='"F.Paste"'),
+        pad("7", 0, 0.63, 1.38, 1.06, layers='"F.Paste"'),
+    ]
     make_simple(
         "KiCADLib_Sensors",
-        "TI_HDC2080_WSON-6_3x3mm_P0.95mm_EP1.5x2.4mm",
+        "TI_HDC2080_WSON-6_3x3mm_P1.00mm_EP1.5x2.4mm",
         "TI HDC2080 WSON-6 DMB 3x3 mm. Land from datasheet DMB0006A example board layout: "
-        "pads 0.60x0.40 mm, pitch 0.95 mm, row span 2.8 mm, thermal pad 1.5x2.4 mm. "
+        "pads 0.60x0.40 mm, pitch 1.00 mm, row span 2.8 mm, thermal pad 1.5x2.4 mm. "
+        "Stencil windows on pad 7 are 1.38x1.06 mm, centred 0.63 mm from the centreline. "
         "Datasheet section 11.2: the board thermal pad must not be connected to GND.",
         "TI HDC2080 WSON humidity sensor",
         (1.5, 1.5),
@@ -426,8 +591,10 @@ def ic_footprints():
     rows = []
     for i in range(5):
         rows.append((str(i + 1), -1.25, -1.0 + i * 0.5, 0.30, 0.25))
-    silk = fp_rect(-0.90, -1.275, 1.20, 1.275, "F.Cu", 0.05, fill=False)
-    # Thermal copper is drawn but via centres are not dimensioned; copper outline only.
+    # Figure 26 central copper is 2.10 x 2.55 mm. The drawn outline runs from x=-0.90 to 1.20.
+    # Stencil openings are 0.25 x 0.25 mm, but their centres are not dimensioned, so paste is omitted.
+    # Thermal via centres are also not dimensioned and are omitted.
+    extra = [pad("", 0.15, 0.0, 2.10, 2.55, layers='"F.Cu" "F.Mask"')]
     make_simple(
         "KiCADLib_Sensors",
         "Melexis_MLX90632_SFN_3x3mm_P0.5mm",
@@ -435,11 +602,13 @@ def ic_footprints():
         "figure 26: five left-side pads, pad length 0.30 mm, pad width 0.25 mm, pin 1 at the top. "
         "Pitch 0.50 mm from package dimension e1. The footprint drawing places the pad 0.1 mm inside "
         "the left package edge, so the pad centre is 1.25 mm left of the body centre. "
-        "Thermal vias are 8x0.2 mm on 0.5 mm pitch; via centres are not dimensioned on the drawing and are omitted.",
+        "Central copper land is 2.10x2.55 mm with a mask opening. "
+        "Thermal vias are 8x0.2 mm on 0.5 mm pitch and stencil openings are 0.25x0.25 mm; "
+        "neither centre is dimensioned on the drawing, so vias and central paste apertures are omitted.",
         "Melexis MLX90632 IR temperature sensor",
         (1.5, 1.5),
         rows,
-        silk=silk,
+        extra,
     )
 
     # IM69D130 recommended land, figure 12. The land drawing places the port to the
@@ -464,8 +633,8 @@ def ic_footprints():
     extra = [
         (
             '\t(pad "5" smd custom\n'
-            "\t\t(at 0 %s)\n"
-            "\t\t(size 2.06 2.06)\n"
+            "\t\t(at 0.805 %s)\n"
+            "\t\t(size 0.20 0.20)\n"
             '\t\t(layers "F.Cu" "F.Mask" "F.Paste")\n'
             "\t\t(options\n"
             "\t\t\t(clearance outline)\n"
@@ -473,8 +642,8 @@ def ic_footprints():
             "\t\t)\n"
             "\t\t(primitives\n"
             "\t\t\t(gr_circle\n"
-            "\t\t\t\t(center 0 0)\n"
-            "\t\t\t\t(end 0.805 0)\n"
+            "\t\t\t\t(center -0.805 0)\n"
+            "\t\t\t\t(end 0 0)\n"
             "\t\t\t\t(width 0.45)\n"
             "\t\t\t\t(fill no)\n"
             "\t\t\t)\n"
@@ -504,12 +673,13 @@ def ic_footprints():
     rows = dual_row(4, 0.5, 1.55, -0.75, 0.85, 0.30)
     make_simple(
         "KiCADLib_Analog",
-        "TI_PCA9306_VSSOP-8_2.3x3.1mm_P0.5mm",
+        "TI_PCA9306_VSSOP-8_2.3x2.0mm_P0.5mm",
         "TI PCA9306 DCU VSSOP-8. Land from datasheet DCU0008A example board layout: "
-        "pads 0.85x0.30 mm, pitch 0.5 mm, row span 3.1 mm. Package selected because the "
+        "pads 0.85x0.30 mm, pitch 0.5 mm, row span 3.1 mm. Molded body is 2.3x2.0 mm; "
+        "3.1 mm is the lead span. Package selected because the "
         "NiSense request did not name a package; DCU is the 8-pin VSSOP option.",
         "TI PCA9306 VSSOP-8 I2C level translator",
-        (1.15, 1.55),
+        (1.15, 1.0),
         rows,
     )
 
@@ -568,30 +738,30 @@ def ic_footprints():
         extra,
     )
 
-    # SOT-23-5 JEDEC MO-178 land used by TL331 and LMV321 DBV (2.90 x 1.60 body).
-    # DBV0005A example board layout: pads 1.1 x 0.8 mm, pitch 0.95 mm, row span 2.6 mm.
+    # SOT-23-5 DBV0005A: body 1.60 mm across the terminal rows and 2.90 mm along them.
+    # Example board layout: pads 1.1 x 0.6 mm, pitch 0.95 mm, row span 2.6 mm.
     sot = [
-        ("1", -1.3, -0.95, 1.1, 0.8),
-        ("2", -1.3, 0.0, 1.1, 0.8),
-        ("3", -1.3, 0.95, 1.1, 0.8),
-        ("4", 1.3, 0.95, 1.1, 0.8),
-        ("5", 1.3, -0.95, 1.1, 0.8),
+        ("1", -1.3, -0.95, 1.1, 0.6),
+        ("2", -1.3, 0.0, 1.1, 0.6),
+        ("3", -1.3, 0.95, 1.1, 0.6),
+        ("4", 1.3, 0.95, 1.1, 0.6),
+        ("5", 1.3, -0.95, 1.1, 0.6),
     ]
     for name, descr, tags in (
         (
             "TI_TL331_SOT-23-5",
             "TI TL331 DBV SOT-23-5. Land from datasheet DBV0005A example board layout: "
-            "pads 1.1x0.8 mm, pitch 0.95 mm, row span 2.6 mm. Pin 1 is IN- at top-left.",
+            "pads 1.1x0.6 mm, pitch 0.95 mm, row span 2.6 mm. Pin 1 is IN- at top-left.",
             "TI TL331 SOT-23-5 comparator",
         ),
         (
             "TI_LMV321_SOT-23-5",
             "TI LMV321 DBV SOT-23-5. Land from datasheet DBV0005A example board layout: "
-            "pads 1.1x0.8 mm, pitch 0.95 mm, row span 2.6 mm. Pin 1 is 1IN+ at top-left.",
+            "pads 1.1x0.6 mm, pitch 0.95 mm, row span 2.6 mm. Pin 1 is 1IN+ at top-left.",
             "TI LMV321 SOT-23-5 op-amp",
         ),
     ):
-        make_simple("KiCADLib_Analog", name, descr, tags, (1.45, 0.8), sot)
+        make_simple("KiCADLib_Analog", name, descr, tags, (0.8, 1.45), sot)
 
     def tqfp(n_side, body, pitch, pad_l, pad_w, span):
         rows = []
@@ -864,8 +1034,8 @@ def build_symbols():
                     P("SCL/SPC", 1, "input", "left"), P("~{CS}", 2, "input", "left"),
                     P("SDA/SDI/SDO", 4, "bidirectional", "left"),
                     P("SDO/SA0", 3, "bidirectional", "right"),
-                    P("INT1", 12, "output", "right"), P("INT2", 11, "output", "right"),
-                    P("NC", 5, "no_connect", "right"),
+                    P("INT1", 12, "output", "right"), P("INT2", 11, "bidirectional", "right"),
+                    P("NC", 5, "passive", "right"),
                     P("GND", 6, "power_in", "bottom"), P("GND", 8, "passive", "bottom"),
                     P("RES", 7, "passive", "bottom"),
                 ],
@@ -890,7 +1060,7 @@ def build_symbols():
             ),
             symbol(
                 "HDC2080", "HDC2080",
-                "KiCADLib_Sensors:TI_HDC2080_WSON-6_3x3mm_P0.95mm_EP1.5x2.4mm",
+                "KiCADLib_Sensors:TI_HDC2080_WSON-6_3x3mm_P1.00mm_EP1.5x2.4mm",
                 "https://www.ti.com/lit/ds/symlink/hdc2080.pdf",
                 "TI HDC2080 humidity and temperature sensor, WSON-6 DMB. DAP pin 7 must not be connected to GND (datasheet section 11.2).",
                 "Texas Instruments", "HDC2080DMBR",
@@ -942,7 +1112,7 @@ def build_symbols():
         [
             symbol(
                 "PCA9306", "PCA9306",
-                "KiCADLib_Analog:TI_PCA9306_VSSOP-8_2.3x3.1mm_P0.5mm",
+                "KiCADLib_Analog:TI_PCA9306_VSSOP-8_2.3x2.0mm_P0.5mm",
                 "https://www.ti.com/lit/ds/symlink/pca9306.pdf",
                 "TI PCA9306 dual bidirectional I2C voltage translator, DCU VSSOP-8. Pins from table 5-1.",
                 "Texas Instruments", "PCA9306DCUR",
@@ -1033,7 +1203,7 @@ def build_symbols():
                 [
                     P("VDD", 2, "power_in", "top"),
                     P("CLOCK", 3, "input", "left"), P("SELECT", 4, "input", "left"),
-                    P("DATA", 1, "output", "right"),
+                    P("DATA", 1, "tri_state", "right"),
                     P("GND", 5, "power_in", "bottom"),
                 ],
                 15.24, 10.16,
@@ -1048,7 +1218,7 @@ def ads1115_pins():
         P("SCL", 10, "input", "left"), P("ADDR", 1, "input", "left"),
         P("AIN0", 4, "input", "left"), P("AIN1", 5, "input", "left"),
         P("AIN2", 6, "input", "left"), P("AIN3", 7, "input", "left"),
-        P("SDA", 9, "bidirectional", "right"), P("ALERT/RDY", 2, "output", "right"),
+        P("SDA", 9, "bidirectional", "right"), P("ALERT/RDY", 2, "open_collector", "right"),
         P("GND", 3, "power_in", "bottom"),
     ]
 
@@ -1068,20 +1238,26 @@ def ads1298_pins():
     pins = []
     power_done = set()
     for n, name in names.items():
-        if name in ("AVDD", "AVDD1", "DVDD", "VREFP"):
+        if name in ("AVDD", "AVDD1", "DVDD"):
             side = "top"
             et = "power_in" if name not in power_done else "passive"
             power_done.add(name)
+        elif name == "VREFP":
+            side, et = "top", "bidirectional"
         elif name in ("AVSS", "AVSS1", "DGND", "VREFN"):
             side = "bottom"
             et = "power_in" if name not in power_done else "passive"
             power_done.add(name)
-        elif name in ("DOUT", "TESTP_PACE_OUT1", "TESTN_PACE_OUT2", "RLDOUT", "WCT", "~{DRDY}"):
+        elif name == "DOUT":
+            side, et = "right", "tri_state"
+        elif name in ("TESTP_PACE_OUT1", "TESTN_PACE_OUT2", "RLDOUT", "WCT", "~{DRDY}"):
             side, et = "right", "output"
-        elif name.startswith("IN") or name in ("DIN", "SCLK", "CLK", "START", "DAISY_IN", "CLKSEL", "RLDREF", "RLDIN", "RESV1", "~{PWDN}", "~{RESET}", "~{CS}"):
+        elif name == "CLK":
+            side, et = "left", "bidirectional"
+        elif name.startswith("IN") or name in ("DIN", "SCLK", "START", "DAISY_IN", "CLKSEL", "RLDREF", "RLDIN", "RESV1", "~{PWDN}", "~{RESET}", "~{CS}"):
             side, et = "left", "input"
         elif name == "NC":
-            side, et = "right", "no_connect"
+            side, et = "right", "passive"
         else:
             side, et = "right", "bidirectional"
         pins.append(P(name, n, et, side))
@@ -1099,18 +1275,24 @@ def ads1292_pins():
     pins = []
     seen = set()
     for n, name in names.items():
-        if name in ("AVDD", "DVDD", "VREFP"):
+        if name in ("AVDD", "DVDD"):
             side = "top"
             et = "power_in" if name not in seen else "passive"
             seen.add(name)
+        elif name == "VREFP":
+            side, et = "top", "bidirectional"
         elif name in ("AVSS", "DGND", "VREFN"):
             side = "bottom"
             et = "power_in" if name not in seen else "passive"
             seen.add(name)
-        elif name in ("DOUT", "RLDOUT", "~{DRDY}", "PGA1N", "PGA1P", "PGA2N", "PGA2P", "RESP_MODP/IN3P", "RESP_MODN/IN3N"):
+        elif name == "DOUT":
+            side, et = "right", "tri_state"
+        elif name in ("RLDOUT", "~{DRDY}", "PGA1N", "PGA1P", "PGA2N", "PGA2P", "RESP_MODP/IN3P", "RESP_MODN/IN3N"):
             side, et = "right", "output" if name not in ("RESP_MODP/IN3P", "RESP_MODN/IN3N") else "bidirectional"
         elif name.startswith("GPIO"):
             side, et = "right", "bidirectional"
+        elif name == "CLK":
+            side, et = "left", "bidirectional"
         else:
             side, et = "left", "input"
         pins.append(P(name, n, et, side))

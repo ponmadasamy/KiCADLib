@@ -846,7 +846,7 @@
 			(at 0 -11.43 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "KiCADLib_Analog:TI_PCA9306_VSSOP-8_2.3x3.1mm_P0.5mm"
+		(property "Footprint" "KiCADLib_Analog:TI_PCA9306_VSSOP-8_2.3x2.0mm_P0.5mm"
 			(at 0 0 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -1110,7 +1110,7 @@
 					(effects (font (size 1.27 1.27)))
 				)
 			)
-			(pin output line
+			(pin open_collector line
 				(at 11.43 5.08 180)
 				(length 2.54)
 				(name "ALERT/RDY"
@@ -1275,7 +1275,7 @@
 					(effects (font (size 1.27 1.27)))
 				)
 			)
-			(pin output line
+			(pin open_collector line
 				(at 11.43 5.08 180)
 				(length 2.54)
 				(name "ALERT/RDY"

@@ -3,7 +3,7 @@
 	(generator "kicadlib_gen")
 	(generator_version "1.0")
 	(layer "F.Cu")
-	(descr "Melexis MLX90632 SFN 3.0x3.0 mm, height 1.00 mm max. PCB footprint from datasheet figure 26: five left-side pads, pad length 0.30 mm, pad width 0.25 mm, pin 1 at the top. Pitch 0.50 mm from package dimension e1. The footprint drawing places the pad 0.1 mm inside the left package edge, so the pad centre is 1.25 mm left of the body centre. Thermal vias are 8x0.2 mm on 0.5 mm pitch; via centres are not dimensioned on the drawing and are omitted.")
+	(descr "Melexis MLX90632 SFN 3.0x3.0 mm, height 1.00 mm max. PCB footprint from datasheet figure 26: five left-side pads, pad length 0.30 mm, pad width 0.25 mm, pin 1 at the top. Pitch 0.50 mm from package dimension e1. The footprint drawing places the pad 0.1 mm inside the left package edge, so the pad centre is 1.25 mm left of the body centre. Central copper land is 2.10x2.55 mm with a mask opening. Thermal vias are 8x0.2 mm on 0.5 mm pitch and stencil openings are 0.25x0.25 mm; neither centre is dimensioned on the drawing, so vias and central paste apertures are omitted.")
 	(tags "Melexis MLX90632 IR temperature sensor")
 	(property "Reference" "REF**"
 		(at 0 -2.05 0)
@@ -36,7 +36,7 @@
 				)
 			)
 	)
-	(property "Description" "Melexis MLX90632 SFN 3.0x3.0 mm, height 1.00 mm max. PCB footprint from datasheet figure 26: five left-side pads, pad length 0.30 mm, pad width 0.25 mm, pin 1 at the top. Pitch 0.50 mm from package dimension e1. The footprint drawing places the pad 0.1 mm inside the left package edge, so the pad centre is 1.25 mm left of the body centre. Thermal vias are 8x0.2 mm on 0.5 mm pitch; via centres are not dimensioned on the drawing and are omitted."
+	(property "Description" "Melexis MLX90632 SFN 3.0x3.0 mm, height 1.00 mm max. PCB footprint from datasheet figure 26: five left-side pads, pad length 0.30 mm, pad width 0.25 mm, pin 1 at the top. Pitch 0.50 mm from package dimension e1. The footprint drawing places the pad 0.1 mm inside the left package edge, so the pad centre is 1.25 mm left of the body centre. Central copper land is 2.10x2.55 mm with a mask opening. Thermal vias are 8x0.2 mm on 0.5 mm pitch and stencil openings are 0.25x0.25 mm; neither centre is dimensioned on the drawing, so vias and central paste apertures are omitted."
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
@@ -123,7 +123,7 @@
 		(layer "F.SilkS")
 	)
 	(fp_line
-		(start 1.61 -1.61)
+		(start -1.61 1.61)
 		(end 1.61 1.61)
 		(stroke
 			(width 0.12)
@@ -132,7 +132,7 @@
 		(layer "F.SilkS")
 	)
 	(fp_line
-		(start 1.61 1.61)
+		(start -1.61 -1.61)
 		(end -1.61 1.61)
 		(stroke
 			(width 0.12)
@@ -141,8 +141,8 @@
 		(layer "F.SilkS")
 	)
 	(fp_line
-		(start -1.61 1.61)
-		(end -1.61 -1.61)
+		(start 1.61 -1.61)
+		(end 1.61 1.61)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -158,16 +158,6 @@
 		)
 		(fill no)
 		(layer "F.SilkS")
-	)
-	(fp_rect
-		(start -0.9 -1.275)
-		(end 1.2 1.275)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(fill no)
-		(layer "F.Cu")
 	)
 	(pad "1" smd rect
 		(at -1.25 -1)
@@ -193,6 +183,11 @@
 		(at -1.25 1)
 		(size 0.3 0.25)
 		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "" smd rect
+		(at 0.15 0)
+		(size 2.1 2.55)
+		(layers "F.Cu" "F.Mask")
 	)
 	(embedded_fonts no)
 	(model "../../3dmodels/KiCADLib_Sensors.3dshapes/Melexis_MLX90632_SFN_3x3mm_P0.5mm.step"

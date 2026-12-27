@@ -127,8 +127,9 @@ rotate them by 90 degrees about X and lift them by 0.81 mm so the module PCB sit
 ## Simulation models
 
 `SimulationModels/SPICE/` and `SimulationModels/IBIS/` hold the TI model files listed in
-`SimulationModels/README.md`. Attach them in the schematic simulator; the symbol libraries do not
-embed the models.
+`SimulationModels/README.md`. Attach an unencrypted SPICE or IBIS file in the schematic simulator;
+the symbol libraries do not embed the models. The TPD1E01B04DPL and TPD1E01B04DPY libraries are
+encrypted for PSpice 17.4 and are not KiCad simulator models.
 
 ## Contributing
 

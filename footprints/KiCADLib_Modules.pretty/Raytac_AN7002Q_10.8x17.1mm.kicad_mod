@@ -123,7 +123,7 @@
 		(layer "F.SilkS")
 	)
 	(fp_line
-		(start 5.510000000000001 -8.66)
+		(start -5.510000000000001 8.66)
 		(end 5.510000000000001 8.66)
 		(stroke
 			(width 0.12)
@@ -132,7 +132,7 @@
 		(layer "F.SilkS")
 	)
 	(fp_line
-		(start 5.510000000000001 8.66)
+		(start -5.510000000000001 -8.66)
 		(end -5.510000000000001 8.66)
 		(stroke
 			(width 0.12)
@@ -141,8 +141,8 @@
 		(layer "F.SilkS")
 	)
 	(fp_line
-		(start -5.510000000000001 8.66)
-		(end -5.510000000000001 -8.66)
+		(start 5.510000000000001 -8.66)
+		(end 5.510000000000001 8.66)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -363,6 +363,87 @@
 		(at -4.8 -5.2)
 		(size 0.5 0.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(zone
+		(net 0)
+		(net_name "")
+		(layers "*.Cu")
+		(name "AN7002Q no ground pad")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks allowed)
+			(vias allowed)
+			(pads allowed)
+			(copperpour not_allowed)
+			(footprints allowed)
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+		)
+		(polygon
+			(pts
+				(xy -4 -8.55) (xy 4 -8.55) (xy 4 -4.1) (xy -4 -4.1)
+			)
+		)
+	)
+	(zone
+		(net 0)
+		(net_name "")
+		(layers "F.Cu")
+		(name "AN7002Q top no ground left")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks allowed)
+			(vias allowed)
+			(pads allowed)
+			(copperpour not_allowed)
+			(footprints allowed)
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+		)
+		(polygon
+			(pts
+				(xy -4.1 5.65) (xy -3.2 5.65) (xy -3.2 6.75) (xy -4.1 6.75)
+			)
+		)
+	)
+	(zone
+		(net 0)
+		(net_name "")
+		(layers "F.Cu")
+		(name "AN7002Q top no ground right")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks allowed)
+			(vias allowed)
+			(pads allowed)
+			(copperpour not_allowed)
+			(footprints allowed)
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+		)
+		(polygon
+			(pts
+				(xy 2 5.85) (xy 2.9 5.85) (xy 2.9 6.95) (xy 2 6.95)
+			)
+		)
 	)
 	(embedded_fonts no)
 	(model "../../3dmodels/KiCADLib_Modules.3dshapes/Raytac_AN7002Q_10.8x17.1mm.step"

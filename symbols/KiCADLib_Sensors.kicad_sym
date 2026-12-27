@@ -2972,7 +2972,7 @@
 					(effects (font (size 1.27 1.27)))
 				)
 			)
-			(pin output line
+			(pin bidirectional line
 				(at 12.7 0 180)
 				(length 2.54)
 				(name "INT2"
@@ -2982,7 +2982,7 @@
 					(effects (font (size 1.27 1.27)))
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at 12.7 -2.54 180)
 				(length 2.54)
 				(name "NC"
@@ -3223,7 +3223,7 @@
 			(at 0 -10.16 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "KiCADLib_Sensors:TI_HDC2080_WSON-6_3x3mm_P0.95mm_EP1.5x2.4mm"
+		(property "Footprint" "KiCADLib_Sensors:TI_HDC2080_WSON-6_3x3mm_P1.00mm_EP1.5x2.4mm"
 			(at 0 0 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -3722,7 +3722,7 @@
 					(effects (font (size 1.27 1.27)))
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at -20.32 -15.24 0)
 				(length 2.54)
 				(name "CLK"
@@ -3832,7 +3832,7 @@
 					(effects (font (size 1.27 1.27)))
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at 20.32 27.94 180)
 				(length 2.54)
 				(name "NC"
@@ -3852,7 +3852,7 @@
 					(effects (font (size 1.27 1.27)))
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at 20.32 22.86 180)
 				(length 2.54)
 				(name "NC"
@@ -3882,7 +3882,7 @@
 					(effects (font (size 1.27 1.27)))
 				)
 			)
-			(pin output line
+			(pin tri_state line
 				(at 20.32 15.24 180)
 				(length 2.54)
 				(name "DOUT"
@@ -4002,7 +4002,7 @@
 					(effects (font (size 1.27 1.27)))
 				)
 			)
-			(pin power_in line
+			(pin bidirectional line
 				(at -2.54 40.64 270)
 				(length 2.54)
 				(name "VREFP"
@@ -4307,7 +4307,7 @@
 					(effects (font (size 1.27 1.27)))
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at -15.24 -1.27 0)
 				(length 2.54)
 				(name "CLK"
@@ -4417,7 +4417,7 @@
 					(effects (font (size 1.27 1.27)))
 				)
 			)
-			(pin output line
+			(pin tri_state line
 				(at 15.24 8.89 180)
 				(length 2.54)
 				(name "DOUT"
@@ -4487,7 +4487,7 @@
 					(effects (font (size 1.27 1.27)))
 				)
 			)
-			(pin power_in line
+			(pin bidirectional line
 				(at -2.54 24.13 270)
 				(length 2.54)
 				(name "VREFP"

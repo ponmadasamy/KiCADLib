@@ -123,7 +123,7 @@
 		(layer "F.SilkS")
 	)
 	(fp_line
-		(start 5.0600000000000005 -6.760000000000001)
+		(start -5.0600000000000005 6.760000000000001)
 		(end 5.0600000000000005 6.760000000000001)
 		(stroke
 			(width 0.12)
@@ -132,7 +132,7 @@
 		(layer "F.SilkS")
 	)
 	(fp_line
-		(start 5.0600000000000005 6.760000000000001)
+		(start -5.0600000000000005 -6.760000000000001)
 		(end -5.0600000000000005 6.760000000000001)
 		(stroke
 			(width 0.12)
@@ -141,8 +141,8 @@
 		(layer "F.SilkS")
 	)
 	(fp_line
-		(start -5.0600000000000005 6.760000000000001)
-		(end -5.0600000000000005 -6.760000000000001)
+		(start 5.0600000000000005 -6.760000000000001)
+		(end 5.0600000000000005 6.760000000000001)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -653,6 +653,33 @@
 		(at -4.45 -3.99)
 		(size 0.5 0.3)
 		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(zone
+		(net 0)
+		(net_name "")
+		(layers "*.Cu")
+		(name "AN54LM-20A no copper")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks not_allowed)
+			(vias not_allowed)
+			(pads not_allowed)
+			(copperpour not_allowed)
+			(footprints allowed)
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+		)
+		(polygon
+			(pts
+				(xy -4.2 -6.65) (xy 4.2 -6.65) (xy 4.2 -3.35) (xy -4.2 -3.35)
+			)
+		)
 	)
 	(embedded_fonts no)
 	(model "../../3dmodels/KiCADLib_Modules.3dshapes/Raytac_AN54LM-20A_9.9x13.3mm.step"

@@ -123,7 +123,7 @@
 		(layer "F.SilkS")
 	)
 	(fp_line
-		(start 1.61 -2.11)
+		(start -1.61 2.11)
 		(end 1.61 2.11)
 		(stroke
 			(width 0.12)
@@ -132,7 +132,7 @@
 		(layer "F.SilkS")
 	)
 	(fp_line
-		(start 1.61 2.11)
+		(start -1.61 -2.11)
 		(end -1.61 2.11)
 		(stroke
 			(width 0.12)
@@ -141,8 +141,8 @@
 		(layer "F.SilkS")
 	)
 	(fp_line
-		(start -1.61 2.11)
-		(end -1.61 -2.11)
+		(start 1.61 -2.11)
+		(end 1.61 2.11)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -180,8 +180,8 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 	)
 	(pad "5" smd custom
-		(at 0 0.68)
-		(size 2.06 2.06)
+		(at 0.805 0.68)
+		(size 0.20 0.20)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(options
 			(clearance outline)
@@ -189,8 +189,8 @@
 		)
 		(primitives
 			(gr_circle
-				(center 0 0)
-				(end 0.805 0)
+				(center -0.805 0)
+				(end 0 0)
 				(width 0.45)
 				(fill no)
 			)
