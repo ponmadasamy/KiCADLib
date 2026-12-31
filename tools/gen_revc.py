@@ -5,10 +5,16 @@ Pad coordinates for the Raytac modules are read from the official Altium
 PcbLib files and checked against the dimensioned solder-pad drawings.
 Other lands are transcribed from the manufacturer package or land drawing
 cited in each footprint description.
+
+A normal run replaces the generator-owned symbols and leaves every other
+symbol in those libraries unchanged, so the script can be re-run. Pass
+--append to keep the old append-only behaviour, which stops if a generated
+symbol name is already present.
 """
 import os
 import re
 import shutil
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -614,21 +620,21 @@ def ic_footprints():
     # IM69D130 recommended land, figure 12. The land drawing places the port to the
     # right of the pads; the package bottom view places the port below the pads.
     # Rotating the land so the port is below the pads, then mirroring X for the PCB
-    # top view, puts pin 1 at the top-right. Figure 12: pads 0.45 x 0.75, column
-    # spacing 0.7, row spacing 0.85, inner row 0.80+0.68 = 1.48 mm from the port
-    # centre. Port is 1.320 mm from the bottom edge and 1.500 mm from the side.
-    # Copper ring R0.58 to R1.03. PCB opening radius 0.4 mm.
-    # After that rotation the 0.85 mm land row spacing is the column spacing, so
-    # pad centres are at x = +/-0.425. The 0.45 mm pad dimension follows the
-    # port direction and the 0.75 mm dimension is across the package.
+    # top view, puts pin 1 at the top-right. Figure 12: pads 0.45 x 0.75. The 0.70
+    # dimension is the pitch between the two pad columns. Each pad row is 0.85 mm
+    # from the port centreline, so the row span is 1.70 mm. The near column is
+    # 0.80 + 0.68 = 1.48 mm from the port centre. Port is 1.320 mm from the bottom
+    # edge and 1.500 mm from the side. Copper ring R0.58 to R1.03. PCB opening
+    # radius 0.4 mm. After rotation the 1.70 mm row span is the column span, so
+    # pad centres are at x = +/-0.85, and the 0.70 mm pitch runs along the port.
     port_y = 2.0 - 1.320
     near_y = port_y - 1.48
-    far_y = near_y - 0.85
+    far_y = near_y - 0.70
     rows = [
-        ("1", 0.425, far_y, 0.75, 0.45),
-        ("2", 0.425, near_y, 0.75, 0.45),
-        ("3", -0.425, far_y, 0.75, 0.45),
-        ("4", -0.425, near_y, 0.75, 0.45),
+        ("1", 0.85, far_y, 0.75, 0.45),
+        ("2", 0.85, near_y, 0.75, 0.45),
+        ("3", -0.85, far_y, 0.75, 0.45),
+        ("4", -0.85, near_y, 0.75, 0.45),
     ]
     extra = [
         (
@@ -659,8 +665,9 @@ def ic_footprints():
         "Infineon_IM69D130_3.0x4.0mm",
         "Infineon IM69D130 PDM MEMS microphone 3.0x4.0x1.2 mm. Land from datasheet figure 12: "
         "copper pads 0.75x0.45 mm after orienting the figure 12 drawing with the port below "
-        "the pads. Column spacing 0.85 mm, row spacing 0.70 mm, inner row 1.48 mm from the "
-        "port centre (0.80 + 0.68). PCB top view mirrors the package bottom view, so pin 1 is top-right. "
+        "the pads. Column span 1.70 mm (each column 0.85 mm from the centreline), row pitch "
+        "0.70 mm, inner row 1.48 mm from the port centre (0.80 + 0.68). PCB top view mirrors "
+        "the package bottom view, so pin 1 is top-right. "
         "Pin 5 is the ground ring from radius 0.58 mm to radius 1.03 mm. "
         "NPTH sound port diameter 0.8 mm.",
         "Infineon IM69D130 PDM microphone",
@@ -720,18 +727,22 @@ def ic_footprints():
         rows,
     )
 
-    # LMP91000 NHL0014B recommended land: 14 pads, pitch 0.5, pad 0.60 x 0.25, EP 2.6 x 2.6.
+    # LMP91000 NHL0014B recommended land: 14 pads, pitch 0.5, pad 0.60 x 0.25.
+    # The land drawing places the pin rows on the top and bottom and dimensions the
+    # exposed pad 3.0 mm along those rows and 2.6 mm between them. This footprint
+    # places the pin rows on the left and right, so pad 15 is 2.6 mm in X and 3.0 mm in Y.
     rows = []
     for i in range(7):
         rows.append((str(i + 1), -1.90, -1.5 + i * 0.5, 0.60, 0.25))
     for i in range(7):
         rows.append((str(14 - i), 1.90, -1.5 + i * 0.5, 0.60, 0.25))
-    extra = [pad("15", 0, 0, 2.6, 2.6, layers='"F.Cu" "F.Mask"')]
+    extra = [pad("15", 0, 0, 2.6, 3.0, layers='"F.Cu" "F.Mask"')]
     make_simple(
         "KiCADLib_Analog",
-        "TI_LMP91000_WSON-14_4x4mm_P0.5mm_EP2.6x2.6mm",
+        "TI_LMP91000_WSON-14_4x4mm_P0.5mm_EP2.6x3.0mm",
         "TI LMP91000 WSON-14 NHL 4x4 mm. Recommended land from datasheet NHL0014B: "
-        "pitch 0.5 mm, pads 0.60x0.25 mm, exposed pad 2.6x2.6 mm connected to AGND.",
+        "pitch 0.5 mm, pads 0.60x0.25 mm, exposed pad 2.6x3.0 mm connected to AGND. "
+        "NHL0014B dimensions that land 3.0 mm along the pin rows and 2.6 mm between them.",
         "TI LMP91000 WSON-14 potentiostat",
         (2.0, 2.0),
         rows,
@@ -784,14 +795,34 @@ def ic_footprints():
 
     make_simple(
         "KiCADLib_Sensors",
-        "TI_ADS1298R_TQFP-64_10x10mm_P0.5mm",
-        "TI ADS1298R PAG TQFP-64 10x10 mm, pitch 0.5 mm, pin 1 top-left. "
+        "TI_ADS1298_TQFP-64_10x10mm_P0.5mm",
+        "TI ADS1298 PAG TQFP-64 10x10 mm, pitch 0.5 mm, pin 1 top-left. "
         "PAG mechanical data MTQF006A: body 10 mm, lead span 11.80-12.20 mm, height 1.20 mm max. "
         "Land pad centres and 1.475x0.30 mm pads match the KiCad IPC TQFP-64_10x10mm_P0.5mm land. "
-        "PAG pins 17 and 18 are TESTP_PACE_OUT1 and TESTN_PACE_OUT2.",
-        "TI ADS1298R TQFP-64 ECG AFE",
+        "PAG pins 17 and 18 are TESTP_PACE_OUT1 and TESTN_PACE_OUT2. "
+        "SBAS459K lists ADS1298, not ADS1298R, in the PAG package.",
+        "TI ADS1298 TQFP-64 ECG AFE",
         (5.0, 5.0),
         tqfp(16, 10.0, 0.5, 1.475, 0.30, 5.6625),
+    )
+    # ADS1298R ZXG NFBGA-64. SBAS459K ZXG0064A example board layout: 64 lands,
+    # diameter 0.4 mm, pitch 0.8 mm, A1 at the top-left, columns 1-8 left to right,
+    # rows A-H top to bottom. Body 8.0 x 8.0 mm, height 1.45 mm max.
+    bga = []
+    for row_i, row in enumerate("ABCDEFGH"):
+        for col_i, col in enumerate("12345678"):
+            bga.append(pad(col + row, -2.8 + col_i * 0.8, -2.8 + row_i * 0.8, 0.4, 0.4, shape="circle"))
+    make_simple(
+        "KiCADLib_Sensors",
+        "TI_ADS1298R_NFBGA-64_8x8mm_P0.8mm",
+        "TI ADS1298R ZXG NFBGA-64 8x8 mm, pitch 0.8 mm, height 1.45 mm max. "
+        "Land from datasheet ZXG0064A example board layout: 64 pads of diameter 0.4 mm, "
+        "A1 at the top-left, columns 1-8 left to right, rows A-H top to bottom. "
+        "Ball names follow the ZXG pin-function table, including RESP_MODP on 4G and RESP_MODN on 4F.",
+        "TI ADS1298R NFBGA-64 ECG AFE",
+        (4.0, 4.0),
+        [],
+        bga,
     )
     make_simple(
         "KiCADLib_Sensors",
@@ -894,13 +925,29 @@ def symbol(name, value, footprint, datasheet, descr, mfr, mpn, pins, width, heig
     return "".join(out)
 
 
+def top_level_symbol_span(text, name):
+    """Return the [start, end) span of a library symbol, or None."""
+    marker = '\n\t(symbol "%s"\n' % name
+    start = text.find(marker)
+    if start < 0:
+        return None
+    start += 1
+    nxt = text.find("\n\t(symbol \"", start + 1)
+    if nxt < 0:
+        end = text.rstrip().rfind("\n)")
+        if end < start:
+            raise SystemExit("unterminated symbol %s" % name)
+        return start, end + 1
+    return start, nxt + 1
+
+
 def append_symbols(libname, blocks):
     path = os.path.join(ROOT, "symbols", libname)
     text = open(path, encoding="utf-8").read()
     for block in blocks:
         m = re.search(r'\(symbol "([^"]+)"', block)
         name = m.group(1)
-        if re.search(r'\(symbol "%s"' % re.escape(name), text):
+        if top_level_symbol_span(text, name) is not None:
             raise SystemExit("symbol already present: %s" % name)
     if not text.rstrip().endswith(")"):
         raise SystemExit("unexpected library ending: %s" % libname)
@@ -910,11 +957,45 @@ def append_symbols(libname, blocks):
         f.write(text)
 
 
+def replace_symbols(libname, blocks):
+    """Replace generator-owned symbols and append any that are not yet present."""
+    path = os.path.join(ROOT, "symbols", libname)
+    text = open(path, encoding="utf-8").read()
+    if not text.rstrip().endswith(")"):
+        raise SystemExit("unexpected library ending: %s" % libname)
+    missing = []
+    for block in blocks:
+        m = re.search(r'\(symbol "([^"]+)"', block)
+        name = m.group(1)
+        span = top_level_symbol_span(text, name)
+        if span is None:
+            missing.append(block)
+            continue
+        text = text[: span[0]] + block + text[span[1] :]
+    if missing:
+        text = text.rstrip()
+        text = text[:-1] + "".join(missing) + ")\n"
+    elif not text.endswith("\n"):
+        text += "\n"
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+
+
+def write_symbols(libname, blocks, replace=True):
+    if replace:
+        replace_symbols(libname, blocks)
+    else:
+        append_symbols(libname, blocks)
+
+
 def P(name, num, etype, side):
     return (name, str(num), etype, side)
 
 
-def build_symbols():
+def build_symbols(replace=True):
+    def emit(libname, blocks):
+        write_symbols(libname, blocks, replace)
+
     an54_pins_left = [
         (1, "GND"), (2, "GND"), (3, "nRESET"), (4, "P0.07"), (5, "SWCLK"), (6, "P0.05"),
         (7, "SWDIO"), (8, "P0.06"), (9, "P0.04"), (10, "P0.03"), (11, "P0.01"), (12, "P0.00"),
@@ -951,7 +1032,7 @@ def build_symbols():
     for num in range(81, 94):
         pins.append(P("GND", num, "passive", "bottom"))
     # height must fit the longer side: left has 32 pins
-    append_symbols(
+    emit(
         "KiCADLib_MCU_RF.kicad_sym",
         [
             symbol(
@@ -1002,7 +1083,7 @@ def build_symbols():
         P("GND", 30, "passive", "bottom"),
         P("GND", 31, "passive", "bottom"),
     ]
-    append_symbols(
+    emit(
         "KiCADLib_MCU_RF.kicad_sym",
         [
             symbol(
@@ -1020,7 +1101,7 @@ def build_symbols():
         ],
     )
 
-    append_symbols(
+    emit(
         "KiCADLib_Sensors.kicad_sym",
         [
             symbol(
@@ -1087,12 +1168,21 @@ def build_symbols():
                 15.24, 10.16,
             ),
             symbol(
-                "ADS1298R", "ADS1298R",
-                "KiCADLib_Sensors:TI_ADS1298R_TQFP-64_10x10mm_P0.5mm",
+                "ADS1298", "ADS1298",
+                "KiCADLib_Sensors:TI_ADS1298_TQFP-64_10x10mm_P0.5mm",
                 "https://www.ti.com/lit/ds/symlink/ads1298.pdf",
-                "TI ADS1298R 8-channel ECG AFE, PAG TQFP-64. Pin names from the PAG pin-function table. RESP_MODP/RESP_MODN are NFBGA balls 4G/4F and are not separate PAG pins.",
-                "Texas Instruments", "ADS1298RIPAG",
+                "TI ADS1298 8-channel ECG AFE, PAG TQFP-64. Pin names from the PAG pin-function table. SBAS459K lists ADS1298, not ADS1298R, in the PAG package.",
+                "Texas Instruments", "ADS1298IPAG",
                 ads1298_pins(),
+                30.48, 45.72,
+            ),
+            symbol(
+                "ADS1298R", "ADS1298R",
+                "KiCADLib_Sensors:TI_ADS1298R_NFBGA-64_8x8mm_P0.8mm",
+                "https://www.ti.com/lit/ds/symlink/ads1298.pdf",
+                "TI ADS1298R 8-channel ECG AFE with respiration modulation, ZXG NFBGA-64. Ball names from the ZXG pin-function table. RESP_MODP is ball 4G and RESP_MODN is ball 4F.",
+                "Texas Instruments", "ADS1298RIZXGR",
+                ads1298r_bga_pins(),
                 30.48, 45.72,
             ),
             symbol(
@@ -1107,7 +1197,7 @@ def build_symbols():
         ],
     )
 
-    append_symbols(
+    emit(
         "KiCADLib_Analog.kicad_sym",
         [
             symbol(
@@ -1143,7 +1233,7 @@ def build_symbols():
             ),
             symbol(
                 "LMP91000", "LMP91000",
-                "KiCADLib_Analog:TI_LMP91000_WSON-14_4x4mm_P0.5mm_EP2.6x2.6mm",
+                "KiCADLib_Analog:TI_LMP91000_WSON-14_4x4mm_P0.5mm_EP2.6x3.0mm",
                 "https://www.ti.com/lit/ds/symlink/lmp91000.pdf",
                 "TI LMP91000 potentiostat AFE, WSON-14. DAP connected to AGND.",
                 "Texas Instruments", "LMP91000SDX/NOPB",
@@ -1191,7 +1281,7 @@ def build_symbols():
         ],
     )
 
-    append_symbols(
+    emit(
         "KiCADLib_Opto_Audio.kicad_sym",
         [
             symbol(
@@ -1264,6 +1354,58 @@ def ads1298_pins():
     return pins
 
 
+def ads1298r_bga_pins():
+    # SBAS459K ZXG ball map, top view with solder bumps on the bottom.
+    # Footprint uses the ZXG0064A land view: A1 at the top-left.
+    names = {
+        "1A": "IN8P", "1B": "IN7P", "1C": "IN6P", "1D": "IN5P",
+        "1E": "IN4P", "1F": "IN3P", "1G": "IN2P", "1H": "IN1P",
+        "2A": "IN8N", "2B": "IN7N", "2C": "IN6N", "2D": "IN5N",
+        "2E": "IN4N", "2F": "IN3N", "2G": "IN2N", "2H": "IN1N",
+        "3A": "RLDIN", "3B": "RLDOUT", "3C": "RLDINV", "3D": "WCT",
+        "3E": "TESTP_PACE_OUT1", "3F": "TESTN_PACE_OUT2", "3G": "VCAP4", "3H": "VREFP",
+        "4A": "AVDD", "4B": "AVDD", "4C": "RLDREF", "4D": "AVSS",
+        "4E": "RESV1", "4F": "RESP_MODN", "4G": "RESP_MODP", "4H": "VREFN",
+        "5A": "AVSS", "5B": "AVSS", "5C": "AVSS", "5D": "AVSS",
+        "5E": "GPIO4", "5F": "GPIO1", "5G": "~{PWDN}", "5H": "VCAP1",
+        "6A": "AVDD", "6B": "AVDD", "6C": "AVDD", "6D": "~{DRDY}",
+        "6E": "GPIO3", "6F": "DAISY_IN", "6G": "~{RESET}", "6H": "VCAP2",
+        "7A": "AVDD1", "7B": "VCAP3", "7C": "DGND", "7D": "DGND",
+        "7E": "GPIO2", "7F": "~{CS}", "7G": "START", "7H": "DGND",
+        "8A": "AVSS1", "8B": "CLKSEL", "8C": "DVDD", "8D": "DVDD",
+        "8E": "DOUT", "8F": "SCLK", "8G": "CLK", "8H": "DIN",
+    }
+    pins = []
+    power_done = set()
+    for ball, name in names.items():
+        if name in ("AVDD", "AVDD1", "DVDD"):
+            side = "top"
+            et = "power_in" if name not in power_done else "passive"
+            power_done.add(name)
+        elif name == "VREFP":
+            side, et = "top", "bidirectional"
+        elif name in ("AVSS", "AVSS1", "DGND"):
+            side = "bottom"
+            et = "power_in" if name not in power_done else "passive"
+            power_done.add(name)
+        elif name == "VREFN":
+            side, et = "bottom", "input"
+        elif name in ("VCAP1", "VCAP2", "VCAP3", "VCAP4"):
+            side, et = "bottom", "passive"
+        elif name == "DOUT":
+            side, et = "right", "tri_state"
+        elif name in ("RLDOUT", "WCT", "~{DRDY}", "RESP_MODP", "RESP_MODN"):
+            side, et = "right", "output"
+        elif name in ("RLDINV", "TESTP_PACE_OUT1", "TESTN_PACE_OUT2") or name.startswith("GPIO"):
+            side, et = "right", "bidirectional"
+        elif name == "CLK":
+            side, et = "left", "bidirectional"
+        else:
+            side, et = "left", "input"
+        pins.append(P(name, ball, et, side))
+    return pins
+
+
 def ads1292_pins():
     names = {
         1: "PGA1N", 2: "PGA1P", 3: "IN1N", 4: "IN1P", 5: "IN2N", 6: "IN2P", 7: "PGA2N", 8: "PGA2P",
@@ -1306,10 +1448,25 @@ def copy_steps():
     shutil.copy2(AN7002_STEP, os.path.join(dst_dir, "Raytac_AN7002Q_10.8x17.1mm.step"))
 
 
+def remove_obsolete():
+    stale = [
+        ("footprints", "KiCADLib_Sensors.pretty", "TI_ADS1298R_TQFP-64_10x10mm_P0.5mm.kicad_mod"),
+        ("3dmodels", "KiCADLib_Sensors.3dshapes", "TI_ADS1298R_TQFP-64_10x10mm_P0.5mm.step"),
+        ("footprints", "KiCADLib_Analog.pretty", "TI_LMP91000_WSON-14_4x4mm_P0.5mm_EP2.6x2.6mm.kicad_mod"),
+        ("3dmodels", "KiCADLib_Analog.3dshapes", "TI_LMP91000_WSON-14_4x4mm_P0.5mm_EP2.6x2.6mm.step"),
+    ]
+    for parts in stale:
+        path = os.path.join(ROOT, *parts)
+        if os.path.exists(path):
+            os.remove(path)
+
+
 def main():
+    replace = "--append" not in sys.argv[1:]
     raytac_footprints()
     ic_footprints()
-    build_symbols()
+    build_symbols(replace=replace)
+    remove_obsolete()
     copy_steps()
     print("rev-c symbols and footprints written")
 

@@ -3,7 +3,7 @@
 	(generator "kicadlib_gen")
 	(generator_version "1.0")
 	(layer "F.Cu")
-	(descr "Infineon IM69D130 PDM MEMS microphone 3.0x4.0x1.2 mm. Land from datasheet figure 12: copper pads 0.75x0.45 mm after orienting the figure 12 drawing with the port below the pads. Column spacing 0.85 mm, row spacing 0.70 mm, inner row 1.48 mm from the port centre (0.80 + 0.68). PCB top view mirrors the package bottom view, so pin 1 is top-right. Pin 5 is the ground ring from radius 0.58 mm to radius 1.03 mm. NPTH sound port diameter 0.8 mm.")
+	(descr "Infineon IM69D130 PDM MEMS microphone 3.0x4.0x1.2 mm. Land from datasheet figure 12: copper pads 0.75x0.45 mm after orienting the figure 12 drawing with the port below the pads. Column span 1.70 mm (each column 0.85 mm from the centreline), row pitch 0.70 mm, inner row 1.48 mm from the port centre (0.80 + 0.68). PCB top view mirrors the package bottom view, so pin 1 is top-right. Pin 5 is the ground ring from radius 0.58 mm to radius 1.03 mm. NPTH sound port diameter 0.8 mm.")
 	(tags "Infineon IM69D130 PDM microphone")
 	(property "Reference" "REF**"
 		(at 0 -2.55 0)
@@ -36,7 +36,7 @@
 				)
 			)
 	)
-	(property "Description" "Infineon IM69D130 PDM MEMS microphone 3.0x4.0x1.2 mm. Land from datasheet figure 12: copper pads 0.75x0.45 mm after orienting the figure 12 drawing with the port below the pads. Column spacing 0.85 mm, row spacing 0.70 mm, inner row 1.48 mm from the port centre (0.80 + 0.68). PCB top view mirrors the package bottom view, so pin 1 is top-right. Pin 5 is the ground ring from radius 0.58 mm to radius 1.03 mm. NPTH sound port diameter 0.8 mm."
+	(property "Description" "Infineon IM69D130 PDM MEMS microphone 3.0x4.0x1.2 mm. Land from datasheet figure 12: copper pads 0.75x0.45 mm after orienting the figure 12 drawing with the port below the pads. Column span 1.70 mm (each column 0.85 mm from the centreline), row pitch 0.70 mm, inner row 1.48 mm from the port centre (0.80 + 0.68). PCB top view mirrors the package bottom view, so pin 1 is top-right. Pin 5 is the ground ring from radius 0.58 mm to radius 1.03 mm. NPTH sound port diameter 0.8 mm."
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
@@ -160,22 +160,22 @@
 		(layer "F.SilkS")
 	)
 	(pad "1" smd rect
-		(at 0.425 -1.65)
+		(at 0.85 -1.5)
 		(size 0.75 0.45)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 	)
 	(pad "2" smd rect
-		(at 0.425 -0.8)
+		(at 0.85 -0.8)
 		(size 0.75 0.45)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 	)
 	(pad "3" smd rect
-		(at -0.425 -1.65)
+		(at -0.85 -1.5)
 		(size 0.75 0.45)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 	)
 	(pad "4" smd rect
-		(at -0.425 -0.8)
+		(at -0.85 -0.8)
 		(size 0.75 0.45)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 	)

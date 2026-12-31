@@ -1321,7 +1321,7 @@
 			(at 0 -16.51 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "KiCADLib_Analog:TI_LMP91000_WSON-14_4x4mm_P0.5mm_EP2.6x2.6mm"
+		(property "Footprint" "KiCADLib_Analog:TI_LMP91000_WSON-14_4x4mm_P0.5mm_EP2.6x3.0mm"
 			(at 0 0 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))

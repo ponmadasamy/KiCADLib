@@ -1,9 +1,9 @@
-(footprint "TI_LMP91000_WSON-14_4x4mm_P0.5mm_EP2.6x2.6mm"
+(footprint "TI_LMP91000_WSON-14_4x4mm_P0.5mm_EP2.6x3.0mm"
 	(version 20241229)
 	(generator "kicadlib_gen")
 	(generator_version "1.0")
 	(layer "F.Cu")
-	(descr "TI LMP91000 WSON-14 NHL 4x4 mm. Recommended land from datasheet NHL0014B: pitch 0.5 mm, pads 0.60x0.25 mm, exposed pad 2.6x2.6 mm connected to AGND.")
+	(descr "TI LMP91000 WSON-14 NHL 4x4 mm. Recommended land from datasheet NHL0014B: pitch 0.5 mm, pads 0.60x0.25 mm, exposed pad 2.6x3.0 mm connected to AGND. NHL0014B dimensions that land 3.0 mm along the pin rows and 2.6 mm between them.")
 	(tags "TI LMP91000 WSON-14 potentiostat")
 	(property "Reference" "REF**"
 		(at 0 -2.55 0)
@@ -15,7 +15,7 @@
 				)
 			)
 	)
-	(property "Value" "TI_LMP91000_WSON-14_4x4mm_P0.5mm_EP2.6x2.6mm"
+	(property "Value" "TI_LMP91000_WSON-14_4x4mm_P0.5mm_EP2.6x3.0mm"
 		(at 0 2.55 0)
 		(layer "F.Fab")
 			(effects
@@ -36,7 +36,7 @@
 				)
 			)
 	)
-	(property "Description" "TI LMP91000 WSON-14 NHL 4x4 mm. Recommended land from datasheet NHL0014B: pitch 0.5 mm, pads 0.60x0.25 mm, exposed pad 2.6x2.6 mm connected to AGND."
+	(property "Description" "TI LMP91000 WSON-14 NHL 4x4 mm. Recommended land from datasheet NHL0014B: pitch 0.5 mm, pads 0.60x0.25 mm, exposed pad 2.6x3.0 mm connected to AGND. NHL0014B dimensions that land 3.0 mm along the pin rows and 2.6 mm between them."
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
@@ -249,11 +249,11 @@
 	)
 	(pad "15" smd rect
 		(at 0 0)
-		(size 2.6 2.6)
+		(size 2.6 3)
 		(layers "F.Cu" "F.Mask")
 	)
 	(embedded_fonts no)
-	(model "../../3dmodels/KiCADLib_Analog.3dshapes/TI_LMP91000_WSON-14_4x4mm_P0.5mm_EP2.6x2.6mm.step"
+	(model "../../3dmodels/KiCADLib_Analog.3dshapes/TI_LMP91000_WSON-14_4x4mm_P0.5mm_EP2.6x3.0mm.step"
 		(offset
 			(xyz 0 0 0)
 		)

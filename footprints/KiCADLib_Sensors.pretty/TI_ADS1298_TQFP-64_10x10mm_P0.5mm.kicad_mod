@@ -1,10 +1,10 @@
-(footprint "TI_ADS1298R_TQFP-64_10x10mm_P0.5mm"
+(footprint "TI_ADS1298_TQFP-64_10x10mm_P0.5mm"
 	(version 20241229)
 	(generator "kicadlib_gen")
 	(generator_version "1.0")
 	(layer "F.Cu")
-	(descr "TI ADS1298R PAG TQFP-64 10x10 mm, pitch 0.5 mm, pin 1 top-left. PAG mechanical data MTQF006A: body 10 mm, lead span 11.80-12.20 mm, height 1.20 mm max. Land pad centres and 1.475x0.30 mm pads match the KiCad IPC TQFP-64_10x10mm_P0.5mm land. PAG pins 17 and 18 are TESTP_PACE_OUT1 and TESTN_PACE_OUT2.")
-	(tags "TI ADS1298R TQFP-64 ECG AFE")
+	(descr "TI ADS1298 PAG TQFP-64 10x10 mm, pitch 0.5 mm, pin 1 top-left. PAG mechanical data MTQF006A: body 10 mm, lead span 11.80-12.20 mm, height 1.20 mm max. Land pad centres and 1.475x0.30 mm pads match the KiCad IPC TQFP-64_10x10mm_P0.5mm land. PAG pins 17 and 18 are TESTP_PACE_OUT1 and TESTN_PACE_OUT2. SBAS459K lists ADS1298, not ADS1298R, in the PAG package.")
+	(tags "TI ADS1298 TQFP-64 ECG AFE")
 	(property "Reference" "REF**"
 		(at 0 -5.55 0)
 		(layer "F.SilkS")
@@ -15,7 +15,7 @@
 				)
 			)
 	)
-	(property "Value" "TI_ADS1298R_TQFP-64_10x10mm_P0.5mm"
+	(property "Value" "TI_ADS1298_TQFP-64_10x10mm_P0.5mm"
 		(at 0 5.55 0)
 		(layer "F.Fab")
 			(effects
@@ -36,7 +36,7 @@
 				)
 			)
 	)
-	(property "Description" "TI ADS1298R PAG TQFP-64 10x10 mm, pitch 0.5 mm, pin 1 top-left. PAG mechanical data MTQF006A: body 10 mm, lead span 11.80-12.20 mm, height 1.20 mm max. Land pad centres and 1.475x0.30 mm pads match the KiCad IPC TQFP-64_10x10mm_P0.5mm land. PAG pins 17 and 18 are TESTP_PACE_OUT1 and TESTN_PACE_OUT2."
+	(property "Description" "TI ADS1298 PAG TQFP-64 10x10 mm, pitch 0.5 mm, pin 1 top-left. PAG mechanical data MTQF006A: body 10 mm, lead span 11.80-12.20 mm, height 1.20 mm max. Land pad centres and 1.475x0.30 mm pads match the KiCad IPC TQFP-64_10x10mm_P0.5mm land. PAG pins 17 and 18 are TESTP_PACE_OUT1 and TESTN_PACE_OUT2. SBAS459K lists ADS1298, not ADS1298R, in the PAG package."
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
@@ -516,7 +516,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 	)
 	(embedded_fonts no)
-	(model "../../3dmodels/KiCADLib_Sensors.3dshapes/TI_ADS1298R_TQFP-64_10x10mm_P0.5mm.step"
+	(model "../../3dmodels/KiCADLib_Sensors.3dshapes/TI_ADS1298_TQFP-64_10x10mm_P0.5mm.step"
 		(offset
 			(xyz 0 0 0)
 		)
