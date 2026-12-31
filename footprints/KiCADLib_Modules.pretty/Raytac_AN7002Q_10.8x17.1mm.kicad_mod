@@ -1,0 +1,460 @@
+(footprint "Raytac_AN7002Q_10.8x17.1mm"
+	(version 20241229)
+	(generator "kicadlib_gen")
+	(generator_version "1.0")
+	(layer "F.Cu")
+	(descr "Raytac AN7002Q nRF7002 chip-antenna Wi-Fi 6 module 10.8x17.1x2.1 mm, 31 pads 0.5x0.4 mm. Pad centres from the official Raytac Altium library AN7002Q_PCBLIB_241119v3, cross-checked against AN7002Q specification Ver 1.2 page 9 (X 0.55/0.60 and 10.20/10.25, Y values including 0.50, 1.55, 12.35 and 16.55). Antenna keep-out: no ground in the 8.0x4.45 mm area, plus the two top-layer no-ground boxes.")
+	(tags "Raytac AN7002Q nRF7002 Wi-Fi module")
+	(property "Reference" "REF**"
+		(at 0 -9.5 0)
+		(layer "F.SilkS")
+			(effects
+				(font
+					(size 1.0 1.0)
+					(thickness 0.15)
+				)
+			)
+	)
+	(property "Value" "Raytac_AN7002Q_10.8x17.1mm"
+		(at 0 9.100000000000001 0)
+		(layer "F.Fab")
+			(effects
+				(font
+					(size 1.0 1.0)
+					(thickness 0.15)
+				)
+			)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+			(effects
+				(font
+					(size 1.0 1.0)
+					(thickness 0.15)
+				)
+			)
+	)
+	(property "Description" "Raytac AN7002Q nRF7002 chip-antenna Wi-Fi 6 module 10.8x17.1x2.1 mm, 31 pads 0.5x0.4 mm. Pad centres from the official Raytac Altium library AN7002Q_PCBLIB_241119v3, cross-checked against AN7002Q specification Ver 1.2 page 9 (X 0.55/0.60 and 10.20/10.25, Y values including 0.50, 1.55, 12.35 and 16.55). Antenna keep-out: no ground in the 8.0x4.45 mm area, plus the two top-layer no-ground boxes."
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+			(effects
+				(font
+					(size 1.0 1.0)
+					(thickness 0.15)
+				)
+			)
+	)
+	(attr smd)
+	(fp_rect
+		(start -5.65 -8.8)
+		(end 5.65 8.8)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start -5.4 -8.15)
+		(end -5.4 8.55)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -5.4 8.55)
+		(end 5.4 8.55)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start 5.4 8.55)
+		(end 5.4 -8.55)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start 5.4 -8.55)
+		(end -5.0 -8.55)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -5.0 -8.55)
+		(end -5.4 -8.15)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.1)
+			)
+		)
+	)
+	(fp_line
+		(start -5.510000000000001 -8.66)
+		(end 5.510000000000001 -8.66)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -5.510000000000001 8.66)
+		(end 5.510000000000001 8.66)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -5.510000000000001 -8.66)
+		(end -5.510000000000001 8.66)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start 5.510000000000001 -8.66)
+		(end 5.510000000000001 8.66)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_circle
+		(center -5.75 -8.700000000000001)
+		(end -5.67 -8.700000000000001)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+	)
+	(fp_rect
+		(start -4.0 -8.55)
+		(end 4.0 -4.1000000000000005)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "Cmts.User")
+	)
+	(fp_rect
+		(start -4.1000000000000005 5.65)
+		(end -3.2 6.750000000000001)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "Cmts.User")
+	)
+	(fp_rect
+		(start 2.0 5.8500000000000005)
+		(end 2.9000000000000004 6.950000000000001)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "Cmts.User")
+	)
+	(fp_text user "NO GROUND / ANTENNA KEEP-OUT"
+		(at 0 -6.4 0)
+		(layer "Cmts.User")
+		(effects
+			(font
+				(size 0.5 0.5)
+				(thickness 0.1)
+			)
+		)
+	)
+	(fp_text user "ANTENNA END"
+		(at 0 -9.05 0)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.1)
+			)
+		)
+	)
+	(pad "1" smd rect
+		(at -4.8 -3.8)
+		(size 0.5 0.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "2" smd rect
+		(at -4.8 -2.6)
+		(size 0.5 0.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "3" smd rect
+		(at -4.8 -1.8)
+		(size 0.5 0.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "4" smd rect
+		(at -4.8 7)
+		(size 0.5 0.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "5" smd rect
+		(at -4.85 8.05)
+		(size 0.4 0.5)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "6" smd rect
+		(at -4 8.05)
+		(size 0.4 0.5)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "7" smd rect
+		(at -0.8 8.05)
+		(size 0.4 0.5)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "8" smd rect
+		(at 0 8.05)
+		(size 0.4 0.5)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "9" smd rect
+		(at 0.8 8.05)
+		(size 0.4 0.5)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "10" smd rect
+		(at 4 8.05)
+		(size 0.4 0.5)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "11" smd rect
+		(at 4.85 8.05)
+		(size 0.4 0.5)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "12" smd rect
+		(at 4.8 7)
+		(size 0.5 0.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "13" smd rect
+		(at 4.8 6.2)
+		(size 0.5 0.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "14" smd rect
+		(at 4.8 5.4)
+		(size 0.5 0.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "15" smd rect
+		(at 4.8 4.6)
+		(size 0.5 0.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "16" smd rect
+		(at 4.8 3.8)
+		(size 0.5 0.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "17" smd rect
+		(at 4.8 3)
+		(size 0.5 0.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "18" smd rect
+		(at 4.8 2.2)
+		(size 0.5 0.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "19" smd rect
+		(at 4.8 1.4)
+		(size 0.5 0.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "20" smd rect
+		(at 4.8 0.6)
+		(size 0.5 0.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "21" smd rect
+		(at 4.8 -0.2)
+		(size 0.5 0.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "22" smd rect
+		(at 4.8 -1)
+		(size 0.5 0.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "23" smd rect
+		(at 4.8 -1.8)
+		(size 0.5 0.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "24" smd rect
+		(at 4.8 -2.6)
+		(size 0.5 0.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "25" smd rect
+		(at 4.8 -3.8)
+		(size 0.5 0.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "26" smd rect
+		(at 4.8 -5.2)
+		(size 0.5 0.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "27" smd rect
+		(at 4.8 -6.6)
+		(size 0.5 0.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "28" smd rect
+		(at 4.8 -8)
+		(size 0.5 0.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "29" smd rect
+		(at -4.8 -8)
+		(size 0.5 0.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "30" smd rect
+		(at -4.8 -6.6)
+		(size 0.5 0.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "31" smd rect
+		(at -4.8 -5.2)
+		(size 0.5 0.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(zone
+		(net 0)
+		(net_name "")
+		(layers "*.Cu")
+		(name "AN7002Q no ground pad")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks allowed)
+			(vias allowed)
+			(pads allowed)
+			(copperpour not_allowed)
+			(footprints allowed)
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+		)
+		(polygon
+			(pts
+				(xy -4 -8.55) (xy 4 -8.55) (xy 4 -4.1) (xy -4 -4.1)
+			)
+		)
+	)
+	(zone
+		(net 0)
+		(net_name "")
+		(layers "F.Cu")
+		(name "AN7002Q top no ground left")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks allowed)
+			(vias allowed)
+			(pads allowed)
+			(copperpour not_allowed)
+			(footprints allowed)
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+		)
+		(polygon
+			(pts
+				(xy -4.1 5.65) (xy -3.2 5.65) (xy -3.2 6.75) (xy -4.1 6.75)
+			)
+		)
+	)
+	(zone
+		(net 0)
+		(net_name "")
+		(layers "F.Cu")
+		(name "AN7002Q top no ground right")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks allowed)
+			(vias allowed)
+			(pads allowed)
+			(copperpour not_allowed)
+			(footprints allowed)
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+		)
+		(polygon
+			(pts
+				(xy 2 5.85) (xy 2.9 5.85) (xy 2.9 6.95) (xy 2 6.95)
+			)
+		)
+	)
+	(embedded_fonts no)
+	(model "../../3dmodels/KiCADLib_Modules.3dshapes/Raytac_AN7002Q_10.8x17.1mm.step"
+		(offset
+			(xyz 0 0 0.81)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 90 0 0)
+		)
+	)
+)

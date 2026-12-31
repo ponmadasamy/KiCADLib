@@ -1,0 +1,204 @@
+(footprint "Melexis_MLX90632_SFN_3x3mm_P0.5mm"
+	(version 20241229)
+	(generator "kicadlib_gen")
+	(generator_version "1.0")
+	(layer "F.Cu")
+	(descr "Melexis MLX90632 SFN 3.0x3.0 mm, height 1.00 mm max. PCB footprint from datasheet figure 26: five left-side pads, pad length 0.30 mm, pad width 0.25 mm, pin 1 at the top. Pitch 0.50 mm from package dimension e1. The footprint drawing places the pad 0.1 mm inside the left package edge, so the pad centre is 1.25 mm left of the body centre. Central copper land is 2.10x2.55 mm with a mask opening. Thermal vias are 8x0.2 mm on 0.5 mm pitch and stencil openings are 0.25x0.25 mm; neither centre is dimensioned on the drawing, so vias and central paste apertures are omitted.")
+	(tags "Melexis MLX90632 IR temperature sensor")
+	(property "Reference" "REF**"
+		(at 0 -2.05 0)
+		(layer "F.SilkS")
+			(effects
+				(font
+					(size 1.0 1.0)
+					(thickness 0.15)
+				)
+			)
+	)
+	(property "Value" "Melexis_MLX90632_SFN_3x3mm_P0.5mm"
+		(at 0 2.05 0)
+		(layer "F.Fab")
+			(effects
+				(font
+					(size 1.0 1.0)
+					(thickness 0.15)
+				)
+			)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+			(effects
+				(font
+					(size 1.0 1.0)
+					(thickness 0.15)
+				)
+			)
+	)
+	(property "Description" "Melexis MLX90632 SFN 3.0x3.0 mm, height 1.00 mm max. PCB footprint from datasheet figure 26: five left-side pads, pad length 0.30 mm, pad width 0.25 mm, pin 1 at the top. Pitch 0.50 mm from package dimension e1. The footprint drawing places the pad 0.1 mm inside the left package edge, so the pad centre is 1.25 mm left of the body centre. Central copper land is 2.10x2.55 mm with a mask opening. Thermal vias are 8x0.2 mm on 0.5 mm pitch and stencil openings are 0.25x0.25 mm; neither centre is dimensioned on the drawing, so vias and central paste apertures are omitted."
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+			(effects
+				(font
+					(size 1.0 1.0)
+					(thickness 0.15)
+				)
+			)
+	)
+	(attr smd)
+	(fp_rect
+		(start -1.75 -1.75)
+		(end 1.75 1.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start -1.5 -1.125)
+		(end -1.5 1.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -1.5 1.5)
+		(end 1.5 1.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start 1.5 1.5)
+		(end 1.5 -1.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start 1.5 -1.5)
+		(end -1.125 -1.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -1.125 -1.5)
+		(end -1.5 -1.125)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 0.5 0.5)
+				(thickness 0.1)
+			)
+		)
+	)
+	(fp_line
+		(start -1.61 -1.61)
+		(end 1.61 -1.61)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -1.61 1.61)
+		(end 1.61 1.61)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -1.61 -1.61)
+		(end -1.61 1.61)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start 1.61 -1.61)
+		(end 1.61 1.61)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_circle
+		(center -1.85 -1.65)
+		(end -1.77 -1.65)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+	)
+	(pad "1" smd rect
+		(at -1.25 -1)
+		(size 0.3 0.25)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "2" smd rect
+		(at -1.25 -0.5)
+		(size 0.3 0.25)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "3" smd rect
+		(at -1.25 0)
+		(size 0.3 0.25)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "4" smd rect
+		(at -1.25 0.5)
+		(size 0.3 0.25)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "5" smd rect
+		(at -1.25 1)
+		(size 0.3 0.25)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "" smd rect
+		(at 0.15 0)
+		(size 2.1 2.55)
+		(layers "F.Cu" "F.Mask")
+	)
+	(embedded_fonts no)
+	(model "../../3dmodels/KiCADLib_Sensors.3dshapes/Melexis_MLX90632_SFN_3x3mm_P0.5mm.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)
