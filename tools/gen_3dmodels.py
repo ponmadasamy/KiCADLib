@@ -79,6 +79,8 @@ HEIGHTS = {
     'TI_ADS1298_TQFP-64_10x10mm_P0.5mm': 1.20,
     'TI_ADS1298R_NFBGA-64_8x8mm_P0.8mm': 1.45,
     'TI_ADS1292R_TQFP-32_5x5mm_P0.5mm': 1.20,
+    'ADI_MAX30009_WLP-25_2.03x2.03mm_Layout5x5_P0.4mm': 0.50,  # 21-100494 A max
+    'ADI_MAX86176_WLP-36_2.728x2.708mm_Layout6x6_P0.4mm': 0.50,  # 21-100413 A max
 }
 
 C = {
