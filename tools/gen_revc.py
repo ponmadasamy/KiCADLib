@@ -11,6 +11,7 @@ symbol in those libraries unchanged, so the script can be re-run. Pass
 --append to keep the old append-only behaviour, which stops if a generated
 symbol name is already present.
 """
+import math
 import os
 import re
 import shutil
@@ -316,6 +317,11 @@ def write_fp(lib, name, descr, tags, pads, body, silk_extra="", model_rotate=(0,
         cy0 = min(cy0, py - ph / 2 - 0.25)
         cx1 = max(cx1, px + pw / 2 + 0.25)
         cy1 = max(cy1, py + ph / 2 + 0.25)
+    # Style guide: courtyard on the 0.01 mm grid. Round outward so clearance stays >= 0.25 mm.
+    cx0 = math.floor(cx0 / 0.01 + 1e-8) * 0.01
+    cy0 = math.floor(cy0 / 0.01 + 1e-8) * 0.01
+    cx1 = math.ceil(cx1 / 0.01 - 1e-8) * 0.01
+    cy1 = math.ceil(cy1 / 0.01 - 1e-8) * 0.01
     out.append(fp_rect(cx0, cy0, cx1, cy1, "F.CrtYd", 0.05))
     # fab body with pin-1 chamfer. Default is top-left; IM69D130 pin 1 is top-right in top view.
     c = min(0.4, hx * 0.25, hy * 0.25)
@@ -851,7 +857,7 @@ def sym_pin(name, number, etype, x, y, rot):
     )
 
 
-def symbol(name, value, footprint, datasheet, descr, mfr, mpn, pins, width, height):
+def symbol(name, value, footprint, datasheet, descr, mfr, mpn, pins, width, height, grid=False):
     """pins: list of (name, number, etype, side) side in left/right/top/bottom."""
     left = [p for p in pins if p[3] == "left"]
     right = [p for p in pins if p[3] == "right"]
@@ -861,6 +867,10 @@ def symbol(name, value, footprint, datasheet, descr, mfr, mpn, pins, width, heig
     need_w = max(len(top), len(bot), 2) * 2.54 + 10.16
     height = max(height, need_h)
     width = max(width, need_w)
+    if grid:
+        # Half-size must be a multiple of 2.54 mm so every pin end lands on the grid.
+        width = math.ceil(width / 5.08 - 1e-9) * 5.08
+        height = math.ceil(height / 5.08 - 1e-9) * 5.08
     hw = width / 2
     hh = height / 2
     body = (
@@ -885,9 +895,13 @@ def symbol(name, value, footprint, datasheet, descr, mfr, mpn, pins, width, heig
                 pin_s.append(sym_pin(pname, num, etype, hw + 2.54, y, 180))
             elif side == "top":
                 x = -((n - 1) * 2.54) / 2 + i * 2.54
+                if grid and n % 2 == 0:
+                    x += 1.27
                 pin_s.append(sym_pin(pname, num, etype, x, hh + 2.54, 270))
             else:
                 x = -((n - 1) * 2.54) / 2 + i * 2.54
+                if grid and n % 2 == 0:
+                    x += 1.27
                 pin_s.append(sym_pin(pname, num, etype, x, -hh - 2.54, 90))
     place(left, "left")
     place(right, "right")
@@ -1461,10 +1475,212 @@ def remove_obsolete():
             os.remove(path)
 
 
+def wlp_pads(balls, diameter):
+    """Circular NSMD pads. balls is a list of (name, x, y)."""
+    return [pad(name, x, y, diameter, diameter, shape="circle") for name, x, y in balls]
+
+
+def max30009_balls():
+    """N252C2+1 / 21-100494: 5x5, 0.4 mm pitch, SD = SE = 0, A1 top-left."""
+    rows = "ABCDE"
+    xs = [-0.8, -0.4, 0.0, 0.4, 0.8]
+    ys = [-0.8, -0.4, 0.0, 0.4, 0.8]
+    balls = []
+    for r, y in enumerate(ys):
+        for c, x in enumerate(xs):
+            balls.append(("%s%d" % (rows[r], c + 1), x, y))
+    return balls
+
+
+def max86176_balls():
+    """N362D2+1 / 21-100413 bottom view, then flipped to PCB top view.
+
+    Outline 21-100413 gives SD1 = 0.234, SD2 = 0.166, SE1 = 0.228, SE2 = 0.172.
+    Those BASIC dimensions are the distances from the package centre to the two
+    inner rows and columns, so the 6x6 array is not centred on the 2.728 x 2.708 mm
+    body. Bottom view: column 1 left, row F top, row A bottom.
+    PCB top view flips the package top-to-bottom: column 1 stays left, row A moves
+    to the top. KiCad Y increases downward, so row A is negative Y and A1 is top-left.
+    """
+    se1, se2 = 0.228, 0.172
+    sd1, sd2 = 0.234, 0.166
+    pitch = 0.4
+    # Bottom-view X of columns 1..6 (X right), and bottom-view Y-up of rows A..F.
+    xs = [-se1 - 2 * pitch, -se1 - pitch, -se1, se2, se2 + pitch, se2 + 2 * pitch]
+    ys_bottom = [
+        -sd2 - 2 * pitch,  # A, below centre in bottom view
+        -sd2 - pitch,  # B
+        -sd2,  # C
+        sd1,  # D
+        sd1 + pitch,  # E
+        sd1 + 2 * pitch,  # F, above centre in bottom view
+    ]
+    rows = "ABCDEF"
+    balls = []
+    for r, yb in enumerate(ys_bottom):
+        # Top-bottom flip then KiCad Y-down leaves the numeric Y unchanged:
+        # row A stays at -0.966 and lands at the top of the footprint.
+        y = yb
+        for c, x in enumerate(xs):
+            balls.append(("%s%d" % (rows[r], c + 1), x, y))
+    return balls
+
+
+def adi_afe_footprints():
+    pad_d = 0.25  # AN1891 Table 1 recommended NSMD diameter for 0.4 mm pitch
+    write_fp(
+        "KiCADLib_Sensors",
+        "ADI_MAX30009_WLP-25_2.03x2.03mm_Layout5x5_P0.4mm",
+        "Analog Devices MAX30009 N252C2+1 25-bump thin WLP, 2.03x2.03 mm, 0.4 mm pitch, "
+        "outline 21-100494 (D = E = 2.028 mm, A = 0.50 mm max, bump 0.27 mm). "
+        "A1 top-left, rows A-E top to bottom, columns 1-5 left to right. "
+        "Land: AN1891 Table 1 recommended 0.25 mm NSMD circular pads, 1:1 paste, "
+        "no exposed pad. Height 0.50 mm from outline 21-100494.",
+        "ADI MAX30009 WLP-25 BioZ AFE",
+        wlp_pads(max30009_balls(), pad_d),
+        (1.015, 1.015),
+        ref_y=-2.10,
+    )
+    # Outline D = 2.728 mm is the vertical body, E = 2.708 mm is the horizontal body.
+    write_fp(
+        "KiCADLib_Sensors",
+        "ADI_MAX86176_WLP-36_2.728x2.708mm_Layout6x6_P0.4mm",
+        "Analog Devices MAX86176 N362D2+1 36-bump thin WLP, 2.728x2.708 mm, 0.4 mm pitch, "
+        "outline 21-100413 (D = 2.728 mm, E = 2.708 mm, A = 0.50 mm max, bump 0.27 mm). "
+        "A1 top-left, rows A-F top to bottom, columns 1-6 left to right. "
+        "Pad centres follow 21-100413 SD1/SD2/SE1/SE2: the array is offset from the body centre "
+        "(SD1 = 0.234 mm, SD2 = 0.166 mm, SE1 = 0.228 mm, SE2 = 0.172 mm). "
+        "Land: AN1891 Table 1 recommended 0.25 mm NSMD circular pads, 1:1 paste, "
+        "no exposed pad. Height 0.50 mm from outline 21-100413.",
+        "ADI MAX86176 WLP-36 PPG ECG AFE",
+        wlp_pads(max86176_balls(), pad_d),
+        (1.354, 1.364),
+        ref_y=-2.45,
+    )
+
+
+def max30009_pins():
+    return [
+        P("AVDD", "C1", "power_in", "top"),
+        P("DVDD", "D1", "power_in", "top"),
+        P("AGND", "C3", "power_in", "bottom"),
+        P("DGND", "E1", "power_in", "bottom"),
+        P("EL1", "A1", "passive", "left"),
+        P("EL2A", "A2", "passive", "left"),
+        P("EL2B", "A3", "passive", "left"),
+        P("EL4", "B1", "passive", "left"),
+        P("EL3A", "B2", "passive", "left"),
+        P("EL3B", "B3", "passive", "left"),
+        P("CAL1", "A4", "passive", "left"),
+        P("CAL2", "A5", "passive", "left"),
+        P("CAL4", "B4", "passive", "left"),
+        P("CAL3", "B5", "passive", "left"),
+        P("CSB/I2C_SEL", "D2", "input", "left"),
+        P("FCLK", "D3", "input", "left"),
+        P("TRIG", "D4", "input", "left"),
+        P("SCLK/SCL", "E4", "input", "left"),
+        P("SDI/SDA", "E3", "bidirectional", "left"),
+        P("SDO/ADDR", "E2", "bidirectional", "left"),
+        P("VREF", "C2", "output", "right"),
+        P("INT", "E5", "output", "right"),
+        P("DRVSJ", "C4", "passive", "right"),
+        P("DRVXR", "C5", "passive", "right"),
+        P("DRVXC", "D5", "passive", "right"),
+    ]
+
+
+def max86176_pins():
+    return [
+        P("AVDD", "D6", "power_in", "top"),
+        P("DVDD", "E6", "power_in", "top"),
+        P("VLED", "D1", "power_in", "top"),
+        P("PD_GND", "C1", "power_in", "bottom"),
+        P("AGND", "C3", "power_in", "bottom"),
+        P("AGND", "C6", "power_in", "bottom"),
+        P("PGND", "F4", "power_in", "bottom"),
+        P("DGND", "F6", "power_in", "bottom"),
+        P("PD1_IN", "A1", "input", "left"),
+        P("PD2_IN", "A2", "input", "left"),
+        P("PD3_IN", "B1", "input", "left"),
+        P("PD4_IN", "B2", "input", "left"),
+        P("ECGP", "A5", "input", "left"),
+        P("ECGN", "A6", "input", "left"),
+        P("I2C_SEL", "D2", "input", "left"),
+        P("CSB/ADDR", "D5", "input", "left"),
+        P("SCLK/SCL", "E4", "input", "left"),
+        P("FCLK", "E5", "input", "left"),
+        P("TRIG", "F5", "input", "left"),
+        P("SDI/SDA", "D4", "bidirectional", "left"),
+        P("RLD_INV", "A3", "passive", "left"),
+        P("CAPP", "B5", "passive", "left"),
+        P("CAPN", "B6", "passive", "left"),
+        P("RLD", "A4", "output", "right"),
+        P("VMID_ECG", "B3", "output", "right"),
+        P("VREF_ECG", "B4", "output", "right"),
+        P("VREF_PPG", "C2", "output", "right"),
+        P("INT1", "C4", "output", "right"),
+        P("INT2", "C5", "output", "right"),
+        P("SDO", "D3", "output", "right"),
+        P("LED1_DRV", "E1", "output", "right"),
+        P("LED2_DRV", "F1", "output", "right"),
+        P("LED3_DRV", "E2", "output", "right"),
+        P("LED4_DRV", "F2", "output", "right"),
+        P("LED5_DRV", "E3", "output", "right"),
+        P("LED6_DRV", "F3", "output", "right"),
+    ]
+
+
+def adi_afe_symbols(replace=True):
+    write_symbols(
+        "KiCADLib_Sensors.kicad_sym",
+        [
+            symbol(
+                "MAX30009",
+                "MAX30009",
+                "KiCADLib_Sensors:ADI_MAX30009_WLP-25_2.03x2.03mm_Layout5x5_P0.4mm",
+                "https://www.analog.com/en/products/max30009.html",
+                "Ultra-low-power high-performance bioimpedance (BioZ) AFE, SPI/I2C, 25-bump WLP. "
+                "Ball names from the MAX30009 datasheet pin configuration.",
+                "Analog Devices (Maxim Integrated)",
+                "MAX30009ENA+T",
+                max30009_pins(),
+                20.32,
+                30.48,
+                grid=True,
+            ),
+            symbol(
+                "MAX86176",
+                "MAX86176",
+                "KiCADLib_Sensors:ADI_MAX86176_WLP-36_2.728x2.708mm_Layout6x6_P0.4mm",
+                "https://www.analog.com/en/products/max86176.html",
+                "Ultra-low-power optical PPG + ECG biometric AFE, SPI/I2C, 36-bump WLP. "
+                "Ball names match the public SamacSys MAX86176ENX+T symbol.",
+                "Analog Devices (Maxim Integrated)",
+                "MAX86176ENX+T",
+                max86176_pins(),
+                22.86,
+                35.56,
+                grid=True,
+            ),
+        ],
+        replace=replace,
+    )
+
+
+def adi_afe_parts(replace=True):
+    adi_afe_footprints()
+    adi_afe_symbols(replace=replace)
+
+
 def main():
     replace = "--append" not in sys.argv[1:]
+    if "--adi-afe" in sys.argv[1:]:
+        adi_afe_parts(replace=replace)
+        print("ADI AFE symbols and footprints written")
+        return
     raytac_footprints()
     ic_footprints()
+    adi_afe_parts(replace=replace)
     build_symbols(replace=replace)
     remove_obsolete()
     copy_steps()
