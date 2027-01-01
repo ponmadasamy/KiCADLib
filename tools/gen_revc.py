@@ -11,6 +11,7 @@ symbol in those libraries unchanged, so the script can be re-run. Pass
 --append to keep the old append-only behaviour, which stops if a generated
 symbol name is already present.
 """
+import math
 import os
 import re
 import shutil
@@ -316,6 +317,11 @@ def write_fp(lib, name, descr, tags, pads, body, silk_extra="", model_rotate=(0,
         cy0 = min(cy0, py - ph / 2 - 0.25)
         cx1 = max(cx1, px + pw / 2 + 0.25)
         cy1 = max(cy1, py + ph / 2 + 0.25)
+    # Style guide: courtyard on the 0.01 mm grid. Round outward so clearance stays >= 0.25 mm.
+    cx0 = math.floor(cx0 / 0.01 + 1e-8) * 0.01
+    cy0 = math.floor(cy0 / 0.01 + 1e-8) * 0.01
+    cx1 = math.ceil(cx1 / 0.01 - 1e-8) * 0.01
+    cy1 = math.ceil(cy1 / 0.01 - 1e-8) * 0.01
     out.append(fp_rect(cx0, cy0, cx1, cy1, "F.CrtYd", 0.05))
     # fab body with pin-1 chamfer. Default is top-left; IM69D130 pin 1 is top-right in top view.
     c = min(0.4, hx * 0.25, hy * 0.25)
@@ -851,7 +857,7 @@ def sym_pin(name, number, etype, x, y, rot):
     )
 
 
-def symbol(name, value, footprint, datasheet, descr, mfr, mpn, pins, width, height):
+def symbol(name, value, footprint, datasheet, descr, mfr, mpn, pins, width, height, grid=False):
     """pins: list of (name, number, etype, side) side in left/right/top/bottom."""
     left = [p for p in pins if p[3] == "left"]
     right = [p for p in pins if p[3] == "right"]
@@ -861,6 +867,10 @@ def symbol(name, value, footprint, datasheet, descr, mfr, mpn, pins, width, heig
     need_w = max(len(top), len(bot), 2) * 2.54 + 10.16
     height = max(height, need_h)
     width = max(width, need_w)
+    if grid:
+        # Half-size must be a multiple of 2.54 mm so every pin end lands on the grid.
+        width = math.ceil(width / 5.08 - 1e-9) * 5.08
+        height = math.ceil(height / 5.08 - 1e-9) * 5.08
     hw = width / 2
     hh = height / 2
     body = (
@@ -885,9 +895,13 @@ def symbol(name, value, footprint, datasheet, descr, mfr, mpn, pins, width, heig
                 pin_s.append(sym_pin(pname, num, etype, hw + 2.54, y, 180))
             elif side == "top":
                 x = -((n - 1) * 2.54) / 2 + i * 2.54
+                if grid and n % 2 == 0:
+                    x += 1.27
                 pin_s.append(sym_pin(pname, num, etype, x, hh + 2.54, 270))
             else:
                 x = -((n - 1) * 2.54) / 2 + i * 2.54
+                if grid and n % 2 == 0:
+                    x += 1.27
                 pin_s.append(sym_pin(pname, num, etype, x, -hh - 2.54, 90))
     place(left, "left")
     place(right, "right")
@@ -1632,6 +1646,7 @@ def adi_afe_symbols(replace=True):
                 max30009_pins(),
                 20.32,
                 30.48,
+                grid=True,
             ),
             symbol(
                 "MAX86176",
@@ -1645,6 +1660,7 @@ def adi_afe_symbols(replace=True):
                 max86176_pins(),
                 22.86,
                 35.56,
+                grid=True,
             ),
         ],
         replace=replace,

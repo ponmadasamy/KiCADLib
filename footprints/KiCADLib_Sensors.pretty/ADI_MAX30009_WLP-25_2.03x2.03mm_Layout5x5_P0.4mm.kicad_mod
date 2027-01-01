@@ -49,8 +49,8 @@
 	)
 	(attr smd)
 	(fp_rect
-		(start -1.265 -1.265)
-		(end 1.265 1.265)
+		(start -1.27 -1.27)
+		(end 1.27 1.27)
 		(stroke
 			(width 0.05)
 			(type solid)
